@@ -86,6 +86,13 @@ while :; do
   fi
 
   step 'Wait for GitHub CI and verify the tested commit'
+  registered_check=
+  for attempt in {1..30}; do
+    registered_check=$(gh pr checks "$number" --json name --jq '.[] | select(.name == "check") | .name' 2>/dev/null) || true
+    [[ $registered_check == check ]] && break
+    sleep 2
+  done
+  [[ $registered_check == check ]] || die 'GitHub did not register the check job. Rerun task:finish after checking Actions.'
   gh pr checks "$number" --watch --required || {
     # GitHub Free private repositories can lack required checks.
     gh pr checks "$number" --watch || die 'CI failed. Fix, commit and rerun task:finish.'

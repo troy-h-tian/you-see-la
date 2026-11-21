@@ -36,6 +36,13 @@ case "$2" in
     fi
     ;;
   checks)
+    if [[ $* == *'--json name --jq'* ]]; then
+      head=$(git rev-parse "@{upstream}")
+      if ! grep -Fxq "registration $head" "$WORKFLOW_TEST_LOG"; then
+        printf 'registration %s\n' "$head" >> "$WORKFLOW_TEST_LOG"
+        exit 1
+      fi
+    fi
     if [[ $* == *--json* ]]; then
       printf 'check\n'
     else
@@ -101,4 +108,4 @@ rebased=${last_locale_check##* }
 grep -Fxq "npm ci | task/locale | $rebased" "$WORKFLOW_TEST_LOG"
 grep -Fxq "ci $rebased" "$WORKFLOW_TEST_LOG"
 grep -Fxq "npm run check | main | $(git rev-parse HEAD)" "$WORKFLOW_TEST_LOG"
-printf 'PASS: both tasks merged. The second task rebased and CI verified its new SHA.\n'
+printf 'PASS: both tasks retried check registration and merged. The second task rebased and CI verified its new SHA.\n'
