@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "You See LA",
+    "slug": "you-see-la",
+    "scheme": "youseela",
+    "plugins": ["expo-router"],
+    "platforms": ["ios", "android"]
+  }
+}

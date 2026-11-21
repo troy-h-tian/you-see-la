@@ -1,0 +1,13 @@
+{
+  "placeholderRoutes": {
+    "welcome": "Welcome",
+    "nearby": "LA28 is happening near you",
+    "tickets": "Add your event tickets",
+    "interests": "Pick interests",
+    "myDay": "My Day",
+    "map": "Map",
+    "you": "You",
+    "shop": "Shop",
+    "gallery": "UI Gallery"
+  }
+}
