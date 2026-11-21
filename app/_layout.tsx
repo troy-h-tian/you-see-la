@@ -2,7 +2,7 @@
 import { Stack } from 'expo-router';
 import en from '@/i18n/locales/en.json';
 
-export const unstable_settings = { initialRouteName: '(onboarding)' };
+export const unstable_settings = { anchor: '(onboarding)' };
 
 export default function RootLayout() {
   return (
