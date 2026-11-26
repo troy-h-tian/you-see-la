@@ -99,7 +99,19 @@
     "removeStopNamed": "Remove {{shop}} from my day",
     "moveUp": "Move {{shop}} earlier",
     "moveDown": "Move {{shop}} later",
-    "estimate": "Walking times are estimates."
+    "estimate": "Walking times are estimates.",
+    "now": "Now, {{time}}",
+    "leaveNow": "Leave now",
+    "behind": "You'll reach {{venue}} at {{time}}, with less than {{minutes}} minutes to spare.",
+    "matches": "Matches: {{interests}}",
+    "nothingOpen": "Nothing open on your route before the event.",
+    "noShopData": "No shops to suggest yet. The shop list for the corridor isn't loaded.",
+    "undo": "Undo",
+    "undoNamed": "Undo adding {{shop}}",
+    "openShop": "Open {{shop}}",
+    "earlier": "Earlier",
+    "later": "Later",
+    "forEvent": "{{event}} at {{venue}}"
   },
   "map": {
     "title": "Map",
@@ -111,7 +123,10 @@
     "inRoute": "In your route",
     "routeUpdated": "Route updated. Leave by {{time}}.",
     "noShops": "No shops to show yet.",
-    "showList": "Show list"
+    "showList": "Show list",
+    "suggestion_one": "{{shop}}, about {{count}} min extra",
+    "suggestion_other": "{{shop}}, about {{count}} min extra",
+    "routeNote": "Lines join your stops in order. They aren't walking routes."
   },
   "alert": {
     "title": "{{shop}} is right here!",
