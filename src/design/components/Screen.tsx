@@ -1,0 +1,48 @@
+import type { ReactNode } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
+import { color, space } from '../tokens';
+
+export interface ScreenProps {
+  children: ReactNode;
+  /** Scrolling is on by default so content survives the largest text sizes. */
+  scroll?: boolean;
+  /** Pinned below the scrolling content, for a screen's main action. */
+  footer?: ReactNode;
+  /** Tab screens pass ['top'] because the tab bar handles the bottom inset. */
+  edges?: Edge[];
+}
+
+export function Screen({
+  children,
+  scroll = true,
+  footer,
+  edges = ['top', 'bottom'],
+}: ScreenProps) {
+  return (
+    <SafeAreaView edges={edges} style={styles.root}>
+      {scroll ? (
+        <ScrollView
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+        >
+          {children}
+        </ScrollView>
+      ) : (
+        <View style={[styles.content, styles.fill]}>{children}</View>
+      )}
+      {footer ? <View style={styles.footer}>{footer}</View> : null}
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: color.bg },
+  fill: { flex: 1 },
+  content: { padding: space.lg, gap: space.lg },
+  footer: {
+    paddingHorizontal: space.lg,
+    paddingVertical: space.md,
+    gap: space.sm,
+  },
+});

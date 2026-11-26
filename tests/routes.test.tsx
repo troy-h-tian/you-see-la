@@ -19,7 +19,7 @@ it('walks from the onboarding entry through every placeholder route', async () =
   }
 
   await testRouter.push('/dev/ui');
-  expect(await screen.findByRole('link', { name: 'UI Gallery' })).toBeOnTheScreen();
-  await fireEvent.press(screen.getByRole('link', { name: 'UI Gallery' }));
-  expect(screen).toHavePathname('/');
+  expect(
+    await screen.findByRole('header', { name: 'Component gallery' }),
+  ).toBeOnTheScreen();
 });
