@@ -1,0 +1,212 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Linking, Platform, StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import {
+  Button,
+  Chip,
+  Divider,
+  ListRow,
+  PhotoOrPlaceholder,
+  Screen,
+  Text,
+} from '@/design/components';
+import { space } from '@/design/tokens';
+import { useLoaded } from '@/data/hooks';
+import { shopImage } from '@/data/photos';
+import {
+  eventRepository,
+  interestRepository,
+  shopRepository,
+  venueRepository,
+} from '@/data/repository';
+import type { Shop } from '@/domain/types';
+import { formatLanguages, localized } from '@/i18n/format';
+import { demoClock, useNow } from '@/location/session';
+import {
+  selectInterests,
+  selectLocale,
+  selectPlan,
+  useAppStore,
+} from '@/state/store';
+import { interestIcon } from '../my-day/icons';
+import { reasonLabels, reasonsFor } from '../my-day/reasons';
+import { directionsUrl } from './directions';
+import { HoursBlock } from './HoursBlock';
+
+async function load(id: string) {
+  const [shop, interests, events, venues] = await Promise.all([
+    shopRepository.getById(id),
+    interestRepository.getAll(),
+    eventRepository.getAll(),
+    venueRepository.getAll(),
+  ]);
+  return { shop, interests, events, venues };
+}
+
+export function ShopScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const loaded = useLoaded(() => load(id ?? ''), [id]);
+
+  if (loaded.status !== 'ready' || !loaded.data.shop) {
+    const message =
+      loaded.status === 'loading'
+        ? t('common.loading')
+        : loaded.status === 'error'
+          ? t('common.error')
+          : t('shop.notFound');
+    return (
+      <Screen>
+        <Text variant="body">{message}</Text>
+        {loaded.status === 'ready' ? (
+          <Button
+            variant="secondary"
+            label={t('common.back')}
+            onPress={() =>
+              router.canGoBack() ? router.back() : router.replace('/(tabs)')
+            }
+          />
+        ) : null}
+      </Screen>
+    );
+  }
+  const { shop, interests, events, venues } = loaded.data;
+  return (
+    <ShopCard
+      shop={shop}
+      interests={interests}
+      events={events}
+      venues={venues}
+    />
+  );
+}
+
+function ShopCard({
+  shop,
+  interests,
+  events,
+  venues,
+}: Omit<Awaited<ReturnType<typeof load>>, 'shop'> & { shop: Shop }) {
+  const { t } = useTranslation();
+  const locale = useAppStore(selectLocale);
+  const chosen = useAppStore(selectInterests);
+  const plan = useAppStore(selectPlan);
+  const now = useNow();
+  const planned = plan?.stops.some((stop) => stop.shopId === shop.id) ?? false;
+  const venue = venues.find(
+    (candidate) =>
+      candidate.id ===
+      events.find((event) => event.id === plan?.eventId)?.venueId,
+  );
+  const reasons = reasonLabels(
+    shop,
+    reasonsFor(shop, chosen),
+    chosen,
+    interests,
+    locale,
+    t,
+  );
+
+  const toggle = () => {
+    const store = useAppStore.getState();
+    if (planned) store.removeStop(shop.id);
+    else if (venue)
+      store.addStop(
+        {
+          shopId: shop.id,
+          location: shop.location,
+          addedAt: demoClock.now().toISOString(),
+        },
+        venue.location,
+      );
+  };
+
+  return (
+    <Screen>
+      <PhotoOrPlaceholder
+        image={shopImage(shop.photo)}
+        icon={interestIcon(interests, shop.category)}
+        accessibilityLabel={shop.name}
+      />
+      <View style={styles.group}>
+        <Text variant="title">{shop.name}</Text>
+        <Text variant="body" color="textMuted">
+          {shop.neighborhood}
+        </Text>
+        <Text variant="caption" color="textMuted">
+          {shop.address}
+        </Text>
+      </View>
+      {reasons.length > 0 ? (
+        <View style={styles.chips}>
+          {reasons.map((label) => (
+            <Chip key={label} label={label} />
+          ))}
+        </View>
+      ) : null}
+
+      <View style={styles.actions}>
+        {plan && (planned || venue) ? (
+          <Button
+            variant={planned ? 'secondary' : 'primary'}
+            icon={planned ? 'minus' : 'plus'}
+            label={planned ? t('shop.remove') : t('shop.addToDay')}
+            onPress={toggle}
+          />
+        ) : null}
+        <Button
+          variant="secondary"
+          icon="navigation"
+          label={t('shop.directions')}
+          accessibilityLabel={t('shop.directionsTo', { shop: shop.name })}
+          onPress={() =>
+            void Linking.openURL(directionsUrl(Platform.OS, shop.location))
+          }
+        />
+      </View>
+
+      <HoursBlock shop={shop} now={now} locale={locale} />
+
+      {shop.ownersPick ? (
+        <View style={styles.group}>
+          <Text variant="heading">{t('shop.ownersPick')}</Text>
+          <Text variant="body">{localized(shop.ownersPick, locale)}</Text>
+        </View>
+      ) : null}
+
+      {shop.priceLevel !== null ? (
+        <ListRow
+          title={t('shop.price')}
+          detail={t(`shop.price_${shop.priceLevel}`)}
+        />
+      ) : null}
+
+      {shop.languagesSpoken.length > 0 ? (
+        <Text variant="body">
+          {t('shop.languages', {
+            languages: formatLanguages(shop.languagesSpoken, locale, (code) =>
+              t(`common.language.${code}`, { defaultValue: code }),
+            ),
+          })}
+        </Text>
+      ) : null}
+
+      <Divider />
+      <View style={styles.group}>
+        <Text variant="caption" color="textMuted">
+          {t('shop.sourceNote')}
+        </Text>
+        <Text variant="caption" color="textMuted">
+          {t('shop.osmCredit')}
+        </Text>
+      </View>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  group: { gap: space.xs },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  actions: { gap: space.sm },
+});

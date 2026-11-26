@@ -10,7 +10,7 @@ it('opens onboarding on first launch', async () => {
   expect(screen).toHavePathname('/welcome');
 });
 
-it('opens My Day once onboarding is done, and walks the placeholder routes', async () => {
+it('opens My Day once onboarding is done, and reaches the remaining routes', async () => {
   useAppStore.getState().completeOnboarding();
   await renderRouter('./app', { initialUrl: '/' });
   expect(
@@ -18,13 +18,11 @@ it('opens My Day once onboarding is done, and walks the placeholder routes', asy
   ).toBeOnTheScreen();
 
   await testRouter.push('/you');
-  for (const [label, nextPath] of [
-    ['You', '/shop/placeholder'],
-    ['Shop', '/'],
-  ] as const) {
-    await fireEvent.press(await screen.findByRole('link', { name: label }));
-    expect(screen).toHavePathname(nextPath);
-  }
+  await fireEvent.press(await screen.findByRole('link', { name: 'You' }));
+  expect(screen).toHavePathname('/shop/placeholder');
+  expect(
+    await screen.findByText("We couldn't find this shop."),
+  ).toBeOnTheScreen();
 
   await testRouter.push('/dev/ui');
   expect(

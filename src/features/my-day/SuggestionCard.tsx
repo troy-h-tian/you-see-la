@@ -44,9 +44,11 @@ export function SuggestionCard({
         accessibilityLabel={t('myDay.openShop', { shop: shop.name })}
       />
       <View style={styles.chips}>
-        {reasonLabels(stop, chosen, interests, locale, t).map((label) => (
-          <Chip key={label} label={label} />
-        ))}
+        {reasonLabels(shop, stop.reasons, chosen, interests, locale, t).map(
+          (label) => (
+            <Chip key={label} label={label} />
+          ),
+        )}
       </View>
       <Text variant="body">
         {t('myDay.detour', { count: stop.detourMinutes })}
