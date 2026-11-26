@@ -1,14 +1,20 @@
 import { fireEvent } from '@testing-library/react-native';
 import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
+import { useAppStore } from '@/state/store';
 
-it('walks from the onboarding entry through every placeholder route', async () => {
+beforeEach(() => useAppStore.getState().reset());
+
+it('opens onboarding on first launch', async () => {
+  await renderRouter('./app', { initialUrl: '/' });
+  expect(await screen.findByText('Choose your language')).toBeOnTheScreen();
+  expect(screen).toHavePathname('/welcome');
+});
+
+it('opens the tabs once onboarding is done, and walks the placeholder routes', async () => {
+  useAppStore.getState().completeOnboarding();
   await renderRouter('./app', { initialUrl: '/' });
 
   for (const [label, nextPath] of [
-    ['Welcome', '/nearby'],
-    ['LA28 is happening near you', '/tickets'],
-    ['Add your event tickets', '/interests'],
-    ['Pick interests', '/'],
     ['My Day', '/map'],
     ['Map', '/you'],
     ['You', '/shop/placeholder'],

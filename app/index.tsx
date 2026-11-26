@@ -1,6 +1,8 @@
-// P5 owns the onboarding entry decision.
+// First launch goes to onboarding; once it's finished, the app opens on My Day.
 import { Redirect } from 'expo-router';
+import { selectOnboardingComplete, useAppStore } from '@/state/store';
 
 export default function EntryRoute() {
-  return <Redirect href="/(onboarding)/welcome" />;
+  const done = useAppStore(selectOnboardingComplete);
+  return <Redirect href={done ? '/(tabs)' : '/(onboarding)/welcome'} />;
 }
