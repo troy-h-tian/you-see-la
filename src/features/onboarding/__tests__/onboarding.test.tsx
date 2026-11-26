@@ -1,0 +1,192 @@
+import { act, fireEvent } from '@testing-library/react-native';
+import { Dimensions } from 'react-native';
+import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
+import { setLocale } from '@/i18n';
+import { resetDemoSession } from '@/location/session';
+import { useAppStore } from '@/state/store';
+import { unlabeledPressables } from '../../../../tests/a11y';
+
+jest.mock('@/data/repository', () => {
+  const actual = jest.requireActual('@/data/repository');
+  const schema = jest.requireActual('@/data/schema');
+  return {
+    ...actual,
+    shopRepository: actual.createJsonRepository(
+      'shop',
+      schema.shopSchema,
+      jest.requireActual('@/data/__fixtures__/shops.json'),
+    ),
+    eventRepository: actual.createJsonRepository(
+      'event',
+      schema.eventSchema,
+      jest.requireActual('@/data/__fixtures__/events.json'),
+    ),
+  };
+});
+
+const initialWindow = Dimensions.get('window');
+const initialScreen = Dimensions.get('screen');
+
+beforeEach(() => {
+  useAppStore.getState().reset();
+  resetDemoSession();
+});
+
+afterEach(async () => {
+  Dimensions.set({ window: initialWindow, screen: initialScreen });
+  await act(async () => setLocale('en'));
+});
+
+const isDisabled = (label: string) =>
+  screen.getByRole('button', { name: label }).props.accessibilityState
+    ?.disabled === true;
+
+describe('Welcome', () => {
+  it('switches the whole screen to Spanish at once', async () => {
+    await renderRouter('./app', { initialUrl: '/' });
+    expect(await screen.findByText('Choose your language')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('checkbox', { name: 'Español' }));
+    expect(screen.getByText('Elige tu idioma')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Empezar' })).toBeOnTheScreen();
+    expect(useAppStore.getState().locale).toBe('es');
+  });
+
+  it('has no sign-in and goes on to LA28 near you', async () => {
+    await renderRouter('./app', { initialUrl: '/' });
+    expect(screen.queryByText(/sign in/i)).toBeNull();
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Get started' }),
+    );
+    expect(screen).toHavePathname('/nearby');
+  });
+});
+
+describe('LA28 near you', () => {
+  it('shows the nearest venue and counts shops from the data', async () => {
+    await renderRouter('./app', { initialUrl: '/nearby' });
+    expect(
+      await screen.findByText('Kia Forum is 3.5 km from you'),
+    ).toBeOnTheScreen();
+    expect(
+      await screen.findByText('6 local shops on the corridor'),
+    ).toBeOnTheScreen();
+  });
+});
+
+describe('Tickets', () => {
+  it('keeps Continue disabled, with a reason, until an event is picked', async () => {
+    await renderRouter('./app', { initialUrl: '/tickets' });
+    const event = await screen.findByRole('checkbox', {
+      name: 'Fixture demo event, afternoon',
+    });
+    expect(isDisabled('Continue')).toBe(true);
+    expect(
+      screen.getByText('Pick at least one event to continue.'),
+    ).toBeOnTheScreen();
+    await fireEvent.press(event);
+    expect(isDisabled('Continue')).toBe(false);
+    expect(screen.getByText('1 event added')).toBeOnTheScreen();
+    expect(useAppStore.getState().eventIds).toEqual(['fixture-demo-afternoon']);
+  });
+
+  it('shows the venue and the local date and time', async () => {
+    await renderRouter('./app', { initialUrl: '/tickets' });
+    expect(await screen.findByText('Saturday, July 22')).toBeOnTheScreen();
+    expect(screen.getByText(/^SoFi Stadium, 6:00\sPM$/)).toBeOnTheScreen();
+  });
+});
+
+describe('Interests', () => {
+  it('needs one interest, allows up to five, and saves them', async () => {
+    await renderRouter('./app', { initialUrl: '/interests' });
+    const coffee = await screen.findByRole('checkbox', { name: 'Coffee' });
+    expect(isDisabled('Show my day')).toBe(true);
+    expect(
+      screen.getByText('Pick at least one to continue.'),
+    ).toBeOnTheScreen();
+    for (const name of [
+      'Coffee',
+      'Bookstores',
+      'Vintage and thrift',
+      'Records and music gear',
+      'Art galleries',
+    ]) {
+      await fireEvent.press(screen.getByRole('checkbox', { name }));
+    }
+    expect(coffee.props.accessibilityState).toMatchObject({ checked: true });
+    expect(
+      screen.getByText("That's 5, the most you can pick."),
+    ).toBeOnTheScreen();
+    expect(
+      screen.getByRole('checkbox', { name: 'Bakeries and sweets' }).props
+        .accessibilityState,
+    ).toMatchObject({
+      disabled: true,
+    });
+    expect(useAppStore.getState().interests).toHaveLength(5);
+    expect(isDisabled('Show my day')).toBe(false);
+  });
+
+  it('finishes onboarding on My Day, and Back cannot return', async () => {
+    useAppStore.getState().toggleEvent('fixture-demo-afternoon');
+    await renderRouter('./app', { initialUrl: '/interests' });
+    await fireEvent.press(
+      await screen.findByRole('checkbox', { name: 'Coffee' }),
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Show my day' }));
+    expect(screen).toHavePathname('/');
+    expect(useAppStore.getState().onboardingComplete).toBe(true);
+    expect(useAppStore.getState().plan?.eventId).toBe('fixture-demo-afternoon');
+    expect(screen.queryByText('What are you into?')).toBeNull();
+  });
+});
+
+describe('the whole flow', () => {
+  it('walks from Welcome to My Day, and Back cannot return to onboarding', async () => {
+    await renderRouter('./app', { initialUrl: '/' });
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Get started' }),
+    );
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Continue' }),
+    );
+    await fireEvent.press(
+      await screen.findByRole('checkbox', {
+        name: 'Fixture demo event, afternoon',
+      }),
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Continue' }));
+    await fireEvent.press(
+      await screen.findByRole('checkbox', { name: 'Coffee' }),
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Show my day' }));
+    expect(screen).toHavePathname('/');
+    expect(testRouter.canGoBack()).toBe(false);
+  });
+});
+
+describe('accessibility', () => {
+  it.each(['/', '/nearby', '/tickets', '/interests'])(
+    'labels every pressable on %s',
+    async (url) => {
+      await renderRouter('./app', { initialUrl: url });
+      await screen.findAllByRole('button');
+      expect(unlabeledPressables()).toEqual([]);
+    },
+  );
+
+  it.each(['/', '/nearby', '/tickets', '/interests'])(
+    'renders %s at the largest text size',
+    async (url) => {
+      Dimensions.set({
+        window: { ...initialWindow, fontScale: 3.1 },
+        screen: { ...initialScreen, fontScale: 3.1 },
+      });
+      const error = jest.spyOn(console, 'error').mockImplementation(() => {});
+      await renderRouter('./app', { initialUrl: url });
+      expect((await screen.findAllByRole('button')).length).toBeGreaterThan(0);
+      expect(error).not.toHaveBeenCalled();
+      error.mockRestore();
+    },
+  );
+});
