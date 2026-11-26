@@ -133,7 +133,8 @@
     "body": "About {{meters}} m away, and it matches what you picked.",
     "view": "See the shop",
     "add": "Add to my day",
-    "dismiss": "Not now"
+    "dismiss": "Not now",
+    "bodyMatched": "About {{meters}} m away. Matches: {{interest}}."
   },
   "shop": {
     "openNow": "Open now",
@@ -160,7 +161,14 @@
     "reasonBestInTown": "Best in town at what it does",
     "photoCredit": "Photo: {{credit}}",
     "noPhoto": "No photo yet",
-    "notFound": "We couldn't find this shop."
+    "notFound": "We couldn't find this shop.",
+    "closingSoon": "Closes soon, at {{time}}",
+    "opensToday": "Opens today at {{time}}",
+    "sourceNote": "Info from OpenStreetMap and LA City records. May be out of date.",
+    "osmCredit": "© OpenStreetMap contributors",
+    "remove": "Remove from my day",
+    "directionsTo": "Walking directions to {{shop}}",
+    "websiteNamed": "Open {{shop}}'s website"
   },
   "you": {
     "title": "You",

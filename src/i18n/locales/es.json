@@ -141,7 +141,8 @@
     "body": "A unos {{meters}} m, y coincide con lo que elegiste.",
     "view": "Ver el comercio",
     "add": "Agregar a mi día",
-    "dismiss": "Ahora no"
+    "dismiss": "Ahora no",
+    "bodyMatched": "A unos {{meters}} m. Coincide con: {{interest}}."
   },
   "shop": {
     "openNow": "Abierto ahora",
@@ -168,7 +169,14 @@
     "reasonBestInTown": "El mejor de la zona en lo suyo",
     "photoCredit": "Foto: {{credit}}",
     "noPhoto": "Todavía no hay foto",
-    "notFound": "No encontramos este comercio."
+    "notFound": "No encontramos este comercio.",
+    "closingSoon": "Cierra pronto, a las {{time}}",
+    "opensToday": "Abre hoy a las {{time}}",
+    "sourceNote": "Datos de OpenStreetMap y del registro de negocios de LA. Pueden estar desactualizados.",
+    "osmCredit": "© colaboradores de OpenStreetMap",
+    "remove": "Quitar de mi día",
+    "directionsTo": "Cómo llegar a pie a {{shop}}",
+    "websiteNamed": "Abrir el sitio web de {{shop}}"
   },
   "you": {
     "title": "Tú",
