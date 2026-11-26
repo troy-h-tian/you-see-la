@@ -20,7 +20,8 @@
     "data:fetch": "tsx scripts/data/fetch-osm.ts && tsx scripts/data/fetch-lacity.ts",
     "data:candidates": "tsx scripts/data/build-candidates.ts",
     "data:import": "tsx scripts/data/import-shops.ts",
-    "data:check": "tsx scripts/validate-data.ts"
+    "data:check": "tsx scripts/validate-data.ts",
+    "test:coverage": "jest --runInBand --coverage"
   },
   "dependencies": {
     "@expo-google-fonts/archivo": "^0.4.2",
@@ -38,7 +39,8 @@
     "react-native": "~0.88.0",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@testing-library/react-native": "^14.0.0",
@@ -57,6 +59,19 @@
     "preset": "jest-expo",
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/src/$1"
+    },
+    "collectCoverageFrom": [
+      "src/domain/**/*.ts",
+      "!src/domain/__testutils__/**",
+      "!src/domain/types.ts"
+    ],
+    "coverageThreshold": {
+      "./src/domain/": {
+        "statements": 90,
+        "branches": 90,
+        "functions": 90,
+        "lines": 90
+      }
     }
   }
 }
