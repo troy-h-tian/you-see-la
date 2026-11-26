@@ -12,14 +12,15 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "jest --runInBand",
-    "check": "npm run typecheck && npm run lint && npm run check:design && npm test",
+    "check": "npm run typecheck && npm run lint && npm run check:design && npm run data:check && npm test",
     "task:start": "bash scripts/git/start.sh",
     "task:finish": "bash scripts/git/finish.sh",
     "test:git": "bash scripts/git/test.sh",
     "check:design": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-design.ts",
     "data:fetch": "tsx scripts/data/fetch-osm.ts && tsx scripts/data/fetch-lacity.ts",
     "data:candidates": "tsx scripts/data/build-candidates.ts",
-    "data:import": "tsx scripts/data/import-shops.ts"
+    "data:import": "tsx scripts/data/import-shops.ts",
+    "data:check": "tsx scripts/validate-data.ts"
   },
   "dependencies": {
     "@expo-google-fonts/archivo": "^0.4.2",
