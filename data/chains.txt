@@ -1,0 +1,57 @@
+# Names of national and regional chains, one per line. Matching ignores case, punctuation and "the".
+# A shop whose normalized name equals a line here is dropped as a chain.
+7-Eleven
+Albertsons
+Arby's
+AutoZone
+Baskin-Robbins
+Big 5 Sporting Goods
+Burger King
+Carl's Jr.
+Chipotle
+Chick-fil-A
+CVS
+Del Taco
+Denny's
+Dollar Tree
+Domino's
+Dunkin'
+El Pollo Loco
+Family Dollar
+Foot Locker
+GameStop
+Ross
+Food 4 Less
+Golden Krust
+Hot Topic
+IHOP
+In-N-Out Burger
+Jack in the Box
+Jamba
+Jersey Mike's
+KFC
+Little Caesars
+Marshalls
+McDonald's
+Panda Express
+Papa John's
+Pizza Hut
+Popeyes
+Ralphs
+Rite Aid
+Sally Beauty
+Starbucks
+Subway
+Taco Bell
+T.J. Maxx
+Target
+The Coffee Bean & Tea Leaf
+Walgreens
+Walmart
+Wendy's
+Wingstop
+
+# Grocery chains
+Vons
+Smart & Final
+Superior Grocers

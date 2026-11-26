@@ -16,7 +16,8 @@
     "task:start": "bash scripts/git/start.sh",
     "task:finish": "bash scripts/git/finish.sh",
     "test:git": "bash scripts/git/test.sh",
-    "check:design": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-design.ts"
+    "check:design": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-design.ts",
+    "data:fetch": "tsx scripts/data/fetch-osm.ts && tsx scripts/data/fetch-lacity.ts"
   },
   "dependencies": {
     "@expo-google-fonts/archivo": "^0.4.2",
