@@ -77,15 +77,15 @@ An OpenStreetMap row links to an LA City record when a business or DBA name norm
 
 ### Fields
 
-| Column             | Source                                                                                                                                                                             |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `hours`            | OSM `opening_hours`, parsed with the `opening_hours` package and rewritten in the team format. Anything it can't parse is left empty, with the original in `raw_hours` and a note. |
-| `tags`             | Always empty from the builder. Quality tags (best-in-town, novel, family-owned) need a source record that supports them, so only a reviewer adds them.                             |
-| `price_level`      | Always empty. OpenStreetMap has no price tag we can map reliably, so we don't map one.                                                                                             |
-| `languages`        | Only OSM `language:xx=yes` or `main` tags                                                                                                                                          |
-| `website`, `phone` | OSM `website` / `contact:website` and `phone` / `contact:phone`                                                                                                                    |
-| `neighborhood`     | The nearest of ten reference points in `scripts/data/config.ts`                                                                                                                    |
-| `boost`            | The community boost rubric below                                                                                                                                                   |
+| Column             | Source                                                                                                                                                                                    |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hours`            | OSM `opening_hours`, parsed with the `opening_hours` package and rewritten in the team format. Anything it can't parse is left empty, with the original in `raw_hours` and a note.        |
+| `tags`             | Always empty from the builder. Quality tags (best-in-town, novel, family-owned) need a source record that supports them, so only a reviewer adds them.                                    |
+| `price_level`      | Always empty. OpenStreetMap has no price tag we can map reliably, so we don't map one.                                                                                                    |
+| `languages`        | Only OSM `language:xx=yes` or `main` tags                                                                                                                                                 |
+| `website`, `phone` | OSM `website` / `contact:website` and `phone` / `contact:phone`. The importer keeps `website` (http or https only) for the shop card's "Hours not listed" link; `phone` stays in the CSV. |
+| `neighborhood`     | The nearest of ten reference points in `scripts/data/config.ts`                                                                                                                           |
+| `boost`            | The community boost rubric below                                                                                                                                                          |
 
 The owner's pick and the photo are never filled by the pipeline.
 

@@ -88,6 +88,8 @@ export interface Shop {
   ownersPick: LocalizedText | null;
   /** Languages reported as spoken at the shop. */
   languagesSpoken: string[];
+  /** The shop's own website from its source record, or null. */
+  website: string | null;
   /** Photo with permission, or null if unavailable. */
   photo: Photo | null;
   /** Internal ranking boost from 0 to 1. */

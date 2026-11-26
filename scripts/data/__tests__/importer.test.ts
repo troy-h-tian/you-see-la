@@ -30,9 +30,24 @@ describe('importShops', () => {
       priceLevel: null,
       ownersPick: null,
       photo: null,
+      website: null,
       reviewed: { by: 'auto-pipeline', on: '2026-11-27' },
       source: { osmId: 'node/1', retrievedOn: '2026-11-26' },
     });
+  });
+
+  it('keeps a web address from the source record and rejects anything else', () => {
+    const [shop] = importShops(
+      [{ ...base, website: 'https://example.com/fixture-records' }],
+      { knownInterests, reviewedOn: '2026-11-27' },
+    );
+    expect(shop?.website).toBe('https://example.com/fixture-records');
+    expect(() =>
+      importShops([{ ...base, website: 'javascript:alert(1)' }], {
+        knownInterests,
+        reviewedOn: '2026-11-27',
+      }),
+    ).toThrow(/fixture-records-co-n1.*website/);
   });
 
   it('rejects a row with bad hours, naming the row and the field', () => {
