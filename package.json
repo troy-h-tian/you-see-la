@@ -12,7 +12,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "jest --runInBand",
-    "check": "npm run typecheck && npm run lint && npm run check:design && npm run check:hidden && npm run data:check && npm test",
+    "check": "npm run typecheck && npm run lint && npm run check:design && npm run check:hidden && npm run check:i18n && npm run data:check && npm test",
     "task:start": "bash scripts/git/start.sh",
     "task:finish": "bash scripts/git/finish.sh",
     "test:git": "bash scripts/git/test.sh",
@@ -22,7 +22,8 @@
     "data:import": "tsx scripts/data/import-shops.ts",
     "data:check": "tsx scripts/validate-data.ts",
     "check:hidden": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-hidden-fields.ts",
-    "test:coverage": "jest --runInBand --coverage"
+    "test:coverage": "jest --runInBand --coverage",
+    "check:i18n": "tsx scripts/check-i18n.ts"
   },
   "dependencies": {
     "@expo-google-fonts/archivo": "^0.4.2",
