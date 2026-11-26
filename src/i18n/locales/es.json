@@ -106,7 +106,19 @@
     "removeStopNamed": "Quitar {{shop}} de mi día",
     "moveUp": "Mover {{shop}} antes",
     "moveDown": "Mover {{shop}} después",
-    "estimate": "Los tiempos a pie son aproximados."
+    "estimate": "Los tiempos a pie son aproximados.",
+    "now": "Ahora, {{time}}",
+    "leaveNow": "Sal ahora",
+    "behind": "Llegarás a {{venue}} a las {{time}}, con menos de {{minutes}} minutos de margen.",
+    "matches": "Coincide con: {{interests}}",
+    "nothingOpen": "No hay nada abierto en tu ruta antes del evento.",
+    "noShopData": "Todavía no hay comercios que sugerir. La lista de comercios del corredor no está cargada.",
+    "undo": "Deshacer",
+    "undoNamed": "Deshacer: quitar {{shop}}",
+    "openShop": "Abrir {{shop}}",
+    "earlier": "Antes",
+    "later": "Después",
+    "forEvent": "{{event}} en {{venue}}"
   },
   "map": {
     "title": "Mapa",
@@ -118,7 +130,11 @@
     "inRoute": "En tu ruta",
     "routeUpdated": "Ruta actualizada. Sal antes de las {{time}}.",
     "noShops": "Todavía no hay comercios que mostrar.",
-    "showList": "Ver lista"
+    "showList": "Ver lista",
+    "suggestion_one": "{{shop}}, unos {{count}} min más",
+    "suggestion_many": "{{shop}}, unos {{count}} min más",
+    "suggestion_other": "{{shop}}, unos {{count}} min más",
+    "routeNote": "Las líneas unen tus paradas en orden. No son rutas a pie."
   },
   "alert": {
     "title": "¡{{shop}} está aquí mismo!",

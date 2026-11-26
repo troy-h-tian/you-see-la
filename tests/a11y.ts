@@ -6,7 +6,7 @@ interface JsonNode {
   children: (JsonNode | string)[] | null;
 }
 
-/** Labels of pressable host elements that lack an accessibilityRole or accessibilityLabel. */
+/** Labels of pressable host elements that lack a role (accessibilityRole or role) or an accessibilityLabel. */
 export function unlabeledPressables(): string[] {
   const problems: string[] = [];
   const walk = (node: unknown): void => {
@@ -18,7 +18,7 @@ export function unlabeledPressables(): string[] {
     const { props, children } = node as JsonNode;
     if (
       (props.onClick || props.onResponderRelease) &&
-      (!props.accessibilityRole || !props.accessibilityLabel)
+      (!(props.accessibilityRole ?? props.role) || !props.accessibilityLabel)
     ) {
       problems.push(
         String(props.accessibilityLabel ?? props.testID ?? 'unnamed'),
