@@ -48,7 +48,12 @@
   "nearby": {
     "title": "LA28 está pasando cerca de ti",
     "body": "SoFi Stadium y el Kia Forum están cerca del extremo sur de la línea K. Crenshaw, Leimert Park e Inglewood quedan de camino.",
-    "plan": "Dinos a qué eventos vas y qué te gusta, y te sugerimos comercios que puedes visitar antes de tomar tu asiento."
+    "plan": "Dinos a qué eventos vas y qué te gusta, y te sugerimos comercios que puedes visitar antes de tomar tu asiento.",
+    "nearestVenue": "{{venue}} está a {{distance}} km de ti",
+    "shopCount_one": "{{count}} comercio local en el corredor",
+    "shopCount_many": "{{count}} comercios locales en el corredor",
+    "shopCount_other": "{{count}} comercios locales en el corredor",
+    "noShops": "La lista de comercios del corredor todavía no está cargada."
   },
   "tickets": {
     "title": "Agrega tus boletos",
@@ -61,7 +66,8 @@
     "empty": "No hay eventos de demostración por ahora.",
     "selected_one": "{{count}} evento agregado",
     "selected_many": "{{count}} eventos agregados",
-    "selected_other": "{{count}} eventos agregados"
+    "selected_other": "{{count}} eventos agregados",
+    "needOne": "Elige al menos un evento para continuar."
   },
   "interests": {
     "title": "¿Qué te gusta?",
@@ -73,7 +79,8 @@
     "selected_many": "{{count}} elegidos",
     "selected_other": "{{count}} elegidos",
     "needOne": "Elige al menos uno para continuar.",
-    "done": "Ver mi día"
+    "done": "Ver mi día",
+    "limit": "Son {{count}}, el máximo que puedes elegir."
   },
   "myDay": {
     "title": "Mi día",

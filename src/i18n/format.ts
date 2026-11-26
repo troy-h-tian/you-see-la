@@ -1,4 +1,4 @@
-import type { LocaleCode } from '../domain/types';
+import type { LocaleCode, LocalizedText } from '../domain/types';
 import { DISPLAY_TIME_ZONE } from './config';
 
 /** "6:00 PM" or "18:00", in Los Angeles time. */
@@ -45,4 +45,9 @@ export function formatLanguages(
     }).format(names);
   }
   return names.join(', ');
+}
+
+/** Data text in the active locale, falling back to English, which every record has. */
+export function localized(text: LocalizedText, locale: LocaleCode): string {
+  return text[locale] ?? text.en;
 }
