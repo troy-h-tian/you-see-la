@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "swimming-finals-2028-07-22",
+    "name": {
+      "en": "Swimming finals, day 1",
+      "es": "Natación, finales del día 1"
+    },
+    "venueId": "sofi-stadium",
+    "startsAt": "2028-07-22T18:00:00-07:00",
+    "isDemo": true
+  }
+]

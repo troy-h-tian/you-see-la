@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "sofi-stadium",
+    "name": "SoFi Stadium",
+    "location": { "lat": 33.9535, "lng": -118.3392 }
+  },
+  {
+    "id": "kia-forum",
+    "name": "Kia Forum",
+    "location": { "lat": 33.9583, "lng": -118.3419 }
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "fixture-demo-afternoon",
+    "name": {
+      "en": "Fixture demo event, afternoon",
+      "es": "Evento de prueba, tarde"
+    },
+    "venueId": "sofi-stadium",
+    "startsAt": "2028-07-22T18:00:00-07:00",
+    "isDemo": true
+  },
+  {
+    "id": "fixture-demo-morning",
+    "name": { "en": "Fixture demo event, morning" },
+    "venueId": "sofi-stadium",
+    "startsAt": "2028-07-23T09:30:00-07:00",
+    "isDemo": true
+  }
+]

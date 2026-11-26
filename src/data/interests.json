@@ -1,1 +1,110 @@
-[]
+[
+  {
+    "id": "coffee",
+    "group": "food",
+    "name": { "en": "Coffee", "es": "Café" },
+    "icon": "coffee"
+  },
+  {
+    "id": "bakeries-sweets",
+    "group": "food",
+    "name": { "en": "Bakeries and sweets", "es": "Panaderías y dulces" },
+    "icon": "gift"
+  },
+  {
+    "id": "mexican",
+    "group": "food",
+    "name": {
+      "en": "Mexican and Latin American",
+      "es": "Comida mexicana y latinoamericana"
+    },
+    "icon": "sun"
+  },
+  {
+    "id": "soul-food-bbq",
+    "group": "food",
+    "name": { "en": "Soul food and barbecue", "es": "Soul food y barbacoa" },
+    "icon": "heart"
+  },
+  {
+    "id": "caribbean-african",
+    "group": "food",
+    "name": {
+      "en": "Caribbean and African",
+      "es": "Comida caribeña y africana"
+    },
+    "icon": "globe"
+  },
+  {
+    "id": "local-eats",
+    "group": "food",
+    "name": {
+      "en": "Neighborhood restaurants",
+      "es": "Restaurantes del barrio"
+    },
+    "icon": "map-pin"
+  },
+  {
+    "id": "vintage",
+    "group": "shopping",
+    "name": { "en": "Vintage and thrift", "es": "Vintage y segunda mano" },
+    "icon": "tag"
+  },
+  {
+    "id": "records",
+    "group": "shopping",
+    "name": { "en": "Records and music gear", "es": "Discos y música" },
+    "icon": "disc"
+  },
+  {
+    "id": "books",
+    "group": "shopping",
+    "name": { "en": "Bookstores", "es": "Librerías" },
+    "icon": "book-open"
+  },
+  {
+    "id": "rare-coins",
+    "group": "shopping",
+    "name": {
+      "en": "Rare coins and collectibles",
+      "es": "Monedas raras y coleccionables"
+    },
+    "icon": "award"
+  },
+  {
+    "id": "fashion",
+    "group": "shopping",
+    "name": { "en": "Clothing and shoes", "es": "Ropa y zapatos" },
+    "icon": "shopping-bag"
+  },
+  {
+    "id": "beauty",
+    "group": "shopping",
+    "name": { "en": "Beauty supply", "es": "Productos de belleza" },
+    "icon": "feather"
+  },
+  {
+    "id": "gifts",
+    "group": "shopping",
+    "name": { "en": "Gifts and crafts", "es": "Regalos y artesanías" },
+    "icon": "package"
+  },
+  {
+    "id": "galleries",
+    "group": "experiences",
+    "name": { "en": "Art galleries", "es": "Galerías de arte" },
+    "icon": "image"
+  },
+  {
+    "id": "barbershops-salons",
+    "group": "experiences",
+    "name": { "en": "Barbershops and salons", "es": "Barberías y salones" },
+    "icon": "scissors"
+  },
+  {
+    "id": "bars-live-music",
+    "group": "experiences",
+    "name": { "en": "Bars and live music", "es": "Bares y música en vivo" },
+    "icon": "music"
+  }
+]

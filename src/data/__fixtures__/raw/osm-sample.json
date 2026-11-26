@@ -1,0 +1,147 @@
+{
+  "version": 0.6,
+  "generator": "hand-made test sample, not real data",
+  "elements": [
+    {
+      "type": "node",
+      "id": 101,
+      "lat": 34.0049,
+      "lon": -118.3308,
+      "tags": {
+        "name": "Fixture Records Co.",
+        "shop": "music",
+        "opening_hours": "Mo-Fr 11:00-19:00; Sa 10:00-22:00",
+        "addr:housenumber": "1",
+        "addr:street": "Fixture Place",
+        "language:es": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 102,
+      "lat": 34.005,
+      "lon": -118.3309,
+      "tags": {
+        "name": "Fixture Record Shop",
+        "shop": "music",
+        "addr:housenumber": "2",
+        "addr:street": "Fixture Place"
+      }
+    },
+    {
+      "type": "node",
+      "id": 103,
+      "lat": 33.99,
+      "lon": -118.335,
+      "tags": {
+        "name": "Starbucks",
+        "amenity": "cafe",
+        "brand": "Starbucks",
+        "brand:wikidata": "Q37158",
+        "addr:housenumber": "3",
+        "addr:street": "Fixture Place"
+      }
+    },
+    {
+      "type": "node",
+      "id": 104,
+      "lat": 33.98,
+      "lon": -118.34,
+      "tags": {
+        "name": "McDonald's",
+        "amenity": "fast_food",
+        "addr:housenumber": "4",
+        "addr:street": "Fixture Place"
+      }
+    },
+    {
+      "type": "node",
+      "id": 105,
+      "lat": 34.1,
+      "lon": -118.33,
+      "tags": {
+        "name": "Fixture Far Away Cafe",
+        "amenity": "cafe",
+        "addr:housenumber": "5",
+        "addr:street": "Fixture Place"
+      }
+    },
+    {
+      "type": "node",
+      "id": 106,
+      "lat": 33.97,
+      "lon": -118.34,
+      "tags": { "shop": "clothes" }
+    },
+    {
+      "type": "node",
+      "id": 107,
+      "lat": 33.9861,
+      "lon": -118.3309,
+      "tags": {
+        "name": "Fixture Taco Stand",
+        "amenity": "restaurant",
+        "cuisine": "mexican",
+        "opening_hours": "Tu-Th 18:00-02:00; Fr-Su 18:00-03:00; Mo off",
+        "addr:housenumber": "7",
+        "addr:street": "Fixture Place"
+      }
+    },
+    {
+      "type": "node",
+      "id": 108,
+      "lat": 33.975,
+      "lon": -118.345,
+      "tags": {
+        "name": "Fixture Unparsed Bakery",
+        "shop": "bakery",
+        "opening_hours": "call ahead, usually mornings",
+        "addr:housenumber": "8",
+        "addr:street": "Fixture Place"
+      }
+    },
+    {
+      "type": "node",
+      "id": 109,
+      "lat": 33.965,
+      "lon": -118.35,
+      "tags": {
+        "name": "Fixture Multi Mart",
+        "shop": "gift",
+        "addr:housenumber": "9",
+        "addr:street": "Fixture Place"
+      }
+    },
+    {
+      "type": "node",
+      "id": 110,
+      "lat": 33.96,
+      "lon": -118.35,
+      "tags": {
+        "name": "Fixture Auto Repair",
+        "shop": "car_repair",
+        "addr:housenumber": "10",
+        "addr:street": "Fixture Place"
+      }
+    },
+    {
+      "type": "node",
+      "id": 111,
+      "lat": 33.955,
+      "lon": -118.35,
+      "tags": { "name": "Fixture Coin Exchange", "shop": "collector" }
+    },
+    {
+      "type": "way",
+      "id": 112,
+      "center": { "lat": 34.0131, "lon": -118.3384 },
+      "tags": {
+        "name": "Fixture Vintage Threads",
+        "shop": "second_hand",
+        "website": "https://example.com/fixture-vintage",
+        "addr:housenumber": "12",
+        "addr:street": "Crenshaw Boulevard"
+      }
+    }
+  ]
+}

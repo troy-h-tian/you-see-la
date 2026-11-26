@@ -20,6 +20,18 @@ export type LocalizedText = { en: string } & Partial<Record<LocaleCode, string>>
 /** Identifier from the interests data. */
 export type InterestId = string;
 
+/** A visitor interest, as listed in src/data/interests.json. */
+export interface Interest {
+  /** Stable identifier, used in shop data and the store. */
+  id: InterestId;
+  /** Onboarding group the interest appears under. */
+  group: 'food' | 'shopping' | 'experiences';
+  /** Display name by locale. */
+  name: LocalizedText;
+  /** Feather icon name used for chips and the photo placeholder. */
+  icon: string;
+}
+
 /** Editorial criteria that can appear in visitor-facing recommendations. */
 export type QualityTag = 'best-in-town' | 'novel' | 'family-owned';
 
