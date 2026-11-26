@@ -23,6 +23,7 @@
       "es": "Recomendación de prueba: la caja de un dólar junto a la puerta."
     },
     "languagesSpoken": ["en", "es"],
+    "website": null,
     "photo": null,
     "communityBoost": 0.8,
     "source": { "osmId": "node/1", "retrievedOn": "2026-11-26" },
@@ -49,6 +50,7 @@
     },
     "ownersPick": null,
     "languagesSpoken": ["es"],
+    "website": null,
     "photo": null,
     "communityBoost": 0.4,
     "source": {
@@ -79,6 +81,7 @@
     },
     "ownersPick": { "en": "Fixture pick: the local history shelf." },
     "languagesSpoken": [],
+    "website": null,
     "photo": null,
     "communityBoost": 0.2,
     "source": { "osmId": "way/3", "retrievedOn": "2026-11-26" },
@@ -97,6 +100,7 @@
     "hours": null,
     "ownersPick": null,
     "languagesSpoken": [],
+    "website": "https://example.com/fixture-unknown-hours-coffee",
     "photo": null,
     "communityBoost": 1,
     "source": { "osmId": "node/4", "retrievedOn": "2026-11-26" },
@@ -123,6 +127,7 @@
     },
     "ownersPick": { "en": "Fixture pick: the denim wall." },
     "languagesSpoken": ["en"],
+    "website": null,
     "photo": null,
     "communityBoost": 0,
     "source": {
@@ -152,6 +157,7 @@
     },
     "ownersPick": null,
     "languagesSpoken": [],
+    "website": null,
     "photo": null,
     "communityBoost": 0.6,
     "source": { "osmId": "node/6", "retrievedOn": "2026-11-26" },

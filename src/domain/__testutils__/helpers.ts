@@ -45,6 +45,7 @@ export function fixtureShop(overrides: Partial<Shop> & { id: string }): Shop {
     hours: everyDay(540, 1260),
     ownersPick: null,
     languagesSpoken: [],
+    website: null,
     photo: null,
     communityBoost: 0,
     source: { osmId: `node/${overrides.id}`, retrievedOn: '2026-11-26' },

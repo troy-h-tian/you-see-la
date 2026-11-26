@@ -83,6 +83,7 @@ export const shopSchema = z.object({
   hours: weeklyHoursSchema.nullable(),
   ownersPick: localizedTextSchema.nullable(),
   languagesSpoken: z.array(z.string().min(2)),
+  website: z.url({ protocol: /^https?$/ }).nullable(),
   photo: z
     .object({
       asset: z.string().min(1),

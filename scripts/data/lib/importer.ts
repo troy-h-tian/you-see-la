@@ -52,6 +52,7 @@ export function importShops(
         .split('|')
         .map((item) => item.trim())
         .filter(Boolean),
+      website: row.website?.trim() || null,
       photo: null,
       communityBoost: row.boost?.trim() ? Number(row.boost) : 0,
       source: {
