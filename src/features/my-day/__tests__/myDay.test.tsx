@@ -242,6 +242,9 @@ describe('My Day', () => {
       screen.getByText(leaveByText(expectedLeaveBy([records!, vintage!]))),
     ).toBeOnTheScreen();
 
+    // The arithmetic in the PR: 6:00 PM − (30 early + 2 × 20 dwell + 66 walking) = 3:44 PM.
+    expect(screen.getByText(/^Leave by 3:44\sPM$/)).toBeOnTheScreen();
+
     await fireEvent.press(
       screen.getByRole('button', {
         name: 'Move Fixture Vintage Threads earlier',
