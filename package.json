@@ -18,7 +18,8 @@
     "test:git": "bash scripts/git/test.sh",
     "check:design": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-design.ts",
     "data:fetch": "tsx scripts/data/fetch-osm.ts && tsx scripts/data/fetch-lacity.ts",
-    "data:candidates": "tsx scripts/data/build-candidates.ts"
+    "data:candidates": "tsx scripts/data/build-candidates.ts",
+    "data:import": "tsx scripts/data/import-shops.ts"
   },
   "dependencies": {
     "@expo-google-fonts/archivo": "^0.4.2",
