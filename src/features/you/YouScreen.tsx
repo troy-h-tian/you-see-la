@@ -1,4 +1,5 @@
 import { Alert, StyleSheet, View } from 'react-native';
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import {
   Button,
@@ -137,6 +138,12 @@ export function YouScreen() {
         <Text variant="caption" color="textMuted">
           {t('common.dataCredit')}
         </Text>
+        <ListRow
+          icon="info"
+          title={t('you.privacy')}
+          subtitle={t('you.privacyHint')}
+          onPress={() => router.push('/privacy')}
+        />
       </View>
 
       <View style={styles.section}>

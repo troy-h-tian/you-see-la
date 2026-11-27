@@ -190,7 +190,9 @@
     "startOver": "Empezar de nuevo",
     "startOverBody": "Esto borra tus eventos, intereses y paradas.",
     "about": "Sobre esta app",
-    "aboutBody": "Un proyecto estudiantil de UCLA para visitantes de LA28. No está afiliado con LA28 ni con los Juegos Olímpicos y Paralímpicos."
+    "aboutBody": "Un proyecto estudiantil de UCLA para visitantes de LA28. No está afiliado con LA28 ni con los Juegos Olímpicos y Paralímpicos.",
+    "privacy": "Privacidad",
+    "privacyHint": "Lo que esta app guarda y lo que envía"
   },
   "demo": {
     "title": "Controles de la demo",
@@ -216,5 +218,26 @@
     "nextStepHint": "Cierra estos controles y luego da un paso.",
     "liveLocation": "La app usa la ubicación de este teléfono o una estación elegida. Los controles del paseo y del reloj vuelven al paseo de demostración.",
     "useWalk": "Usar el paseo de demostración"
+  },
+  "privacy": {
+    "title": "Tu privacidad",
+    "locationTitle": "Tu ubicación",
+    "locationBody": "Tu ubicación se queda en este teléfono. La usamos para las distancias, el aviso cercano y el botón Fui, y todo se calcula en el teléfono. Nunca la enviamos a ningún lado, y se borra cuando cierras la app.",
+    "alertsBody": "El aviso cercano solo funciona mientras la app está abierta en tu pantalla. Nunca pedimos tu ubicación en segundo plano.",
+    "checkinTitle": "Cuando tocas Fui",
+    "checkinBody": "Enviamos el comercio y un código que cambia cada día. El código no dice quién eres ni dónde estás.",
+    "countsTitle": "Lo que contamos",
+    "countsBody": "Para saber si la app lleva visitantes a los comercios locales, contamos algunas cosas: abrir la app, terminar la configuración, las paradas que sugerimos, las paradas que agregas o quitas, los avisos, los toques en Fui y los fallos. Cada conteo lleva el mismo código diario y, cuando trata de un comercio, ese comercio. Nunca tu ubicación.",
+    "keptTitle": "Cuánto tiempo lo guardamos",
+    "keptBody": "Guardamos las visitas y los conteos hasta escribir el informe del piloto, y luego los borramos.",
+    "neverTitle": "Lo que nunca recopilamos",
+    "neverBody": "Ninguna cuenta, nombre, correo, número de teléfono, contactos, fotos ni identificador de anuncios, y ningún rastreador externo.",
+    "servicesTitle": "Quién lo guarda",
+    "servicesBody": "Los datos de los comercios, las visitas y los conteos se guardan en Supabase. La app funciona dentro de Expo Go, que tiene su propia política de privacidad."
+  },
+  "errorScreen": {
+    "title": "Algo salió mal",
+    "body": "La app tuvo un problema que no pudo resolver sola. Tu plan sigue aquí.",
+    "retry": "Intentar de nuevo"
   }
 }
