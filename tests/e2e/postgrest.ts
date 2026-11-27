@@ -4,7 +4,7 @@
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 
-export const psqlArgs = process.env.OWNER_E2E_PSQL?.split(' ').filter(Boolean);
+const psqlArgs = process.env.OWNER_E2E_PSQL?.split(' ').filter(Boolean);
 /** describe, when db:test provides the database, and describe.skip otherwise. */
 export const describeWithDatabase = psqlArgs ? describe : describe.skip;
 

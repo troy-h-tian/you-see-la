@@ -6,7 +6,7 @@ import { dailyInstallHash } from '@/features/shop/checkin';
 import { appClock } from '@/location/session';
 import { eventPayload, type AppEvent } from './events';
 
-export interface TrackerOptions {
+interface TrackerOptions {
   config: SupabaseConfig | null;
   /** Off in development and demo builds, so rehearsals don't count as pilot visitors. */
   enabled: boolean;

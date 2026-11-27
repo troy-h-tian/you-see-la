@@ -11,10 +11,10 @@ export const EVENT_NAMES = [
   'checkin',
   'error',
 ] as const;
-export type EventName = (typeof EVENT_NAMES)[number];
+type EventName = (typeof EVENT_NAMES)[number];
 
 /** Events about one shop, which carry its id. */
-export type ShopEventName = Extract<
+type ShopEventName = Extract<
   EventName,
   'stop_recommended' | 'stop_added' | 'stop_removed' | 'alert_shown' | 'checkin'
 >;
@@ -24,7 +24,7 @@ export type AppEvent =
   | { name: ShopEventName; shopId: string }
   | { name: 'error'; error: unknown };
 
-export interface EventPayload {
+interface EventPayload {
   p_name: EventName;
   p_install_hash: string;
   p_shop_id?: string;

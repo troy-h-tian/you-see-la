@@ -138,7 +138,7 @@ From the MVP on, the app reads shops, events and venues from Supabase when `EXPO
 - **Seeding:** `npm run db:seed` writes `supabase/seed.sql` (venues, events, the ranking weights from `rankingConfig`, and one `import_shop` call per record), then loads the same data into the hosted project if `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are set in your shell. Without them it says so and stops after the local file.
 - **Edits win over imports:** every change to a shop goes in `shop_updates` with its source (`web-link` for an owner, `team`, or `open-data`). `import_shop` changes a field only when its latest change came from the import or it has none, so rerunning the pipeline never overwrites an owner's or the team's edit. It never republishes a shop the team hid.
 - **Hiding a shop:** set `published` to false (with a `team` row in `shop_updates`). The app stops seeing it on the next launch.
-- **Tests:** `npm run db:test` applies the migrations to a throwaway local Postgres, runs the pgTAP tests in `supabase/tests/database`, loads `supabase/seed.sql`, and checks that the shops anon reads from the database equal the bundled fixture shops. It needs Postgres 15 or later and pgTAP, not Docker. With Docker and the Supabase CLI, `supabase test db` runs the same pgTAP files. CI doesn't run either yet.
+- **Tests:** `npm run db:test` applies the migrations to a throwaway local Postgres, runs the pgTAP tests in `supabase/tests/database`, loads `supabase/seed.sql`, and checks that the shops anon reads from the database equal the bundled fixture shops. It needs Postgres 15 or later and pgTAP, not Docker. With Docker and the Supabase CLI, `supabase test db` runs the same pgTAP files. CI runs `npm run db:test` on every pull request.
 
 ### Before the pilot
 
