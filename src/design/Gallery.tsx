@@ -22,8 +22,10 @@ import {
   type TypeToken,
 } from './tokens';
 
+export const GALLERY_TITLE = 'Component gallery';
+
 const sample = {
-  title: 'Component gallery',
+  title: GALLERY_TITLE,
   typeScale: 'Type scale',
   colors: 'Colors',
   buttons: 'Buttons',

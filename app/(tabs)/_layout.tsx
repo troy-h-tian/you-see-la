@@ -1,14 +1,43 @@
 import { Tabs } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { Icon, type IconName } from '@/design/components';
+import { color, fontFamily } from '@/design/tokens';
 import { AlertHost } from '@/features/alerts/AlertHost';
-import en from '@/i18n/locales/en.json';
+
+function tabIcon(name: IconName) {
+  return function TabIcon({ focused }: { focused: boolean }) {
+    return <Icon name={name} color={focused ? 'accent' : 'textMuted'} />;
+  };
+}
 
 export default function TabLayout() {
+  const { t } = useTranslation();
   return (
     <>
-      <Tabs screenOptions={{ headerShown: false }}>
-        <Tabs.Screen name="index" options={{ title: en.placeholderRoutes.myDay }} />
-        <Tabs.Screen name="map" options={{ title: en.placeholderRoutes.map }} />
-        <Tabs.Screen name="you" options={{ title: en.placeholderRoutes.you }} />
+      <Tabs
+        screenOptions={{
+          headerShown: false,
+          tabBarActiveTintColor: color.accent,
+          tabBarInactiveTintColor: color.textMuted,
+          tabBarStyle: {
+            backgroundColor: color.surface,
+            borderTopColor: color.border,
+          },
+          tabBarLabelStyle: { fontFamily: fontFamily.bodySemiBold },
+        }}
+      >
+        <Tabs.Screen
+          name="index"
+          options={{ title: t('myDay.title'), tabBarIcon: tabIcon('calendar') }}
+        />
+        <Tabs.Screen
+          name="map"
+          options={{ title: t('map.title'), tabBarIcon: tabIcon('map') }}
+        />
+        <Tabs.Screen
+          name="you"
+          options={{ title: t('you.title'), tabBarIcon: tabIcon('user') }}
+        />
       </Tabs>
       <AlertHost />
     </>

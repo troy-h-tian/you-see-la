@@ -12,7 +12,6 @@ import {
 } from '@/design/components';
 import { space } from '@/design/tokens';
 import { useLoaded } from '@/data/hooks';
-import { shopImage } from '@/data/photos';
 import {
   eventRepository,
   interestRepository,
@@ -32,6 +31,7 @@ import { interestIcon } from '../my-day/icons';
 import { reasonLabels, reasonsFor } from '../my-day/reasons';
 import { directionsUrl } from './directions';
 import { HoursBlock } from './HoursBlock';
+import { useShopImage } from './useShopImage';
 
 async function load(id: string) {
   const [shop, interests, events, venues] = await Promise.all([
@@ -93,6 +93,7 @@ function ShopCard({
   const chosen = useAppStore(selectInterests);
   const plan = useAppStore(selectPlan);
   const now = useNow();
+  const image = useShopImage(shop.photo);
   const planned = plan?.stops.some((stop) => stop.shopId === shop.id) ?? false;
   const venue = venues.find(
     (candidate) =>
@@ -125,7 +126,7 @@ function ShopCard({
   return (
     <Screen>
       <PhotoOrPlaceholder
-        image={shopImage(shop.photo)}
+        image={image}
         icon={interestIcon(interests, shop.category)}
         accessibilityLabel={shop.name}
       />
