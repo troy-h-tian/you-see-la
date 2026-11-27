@@ -20,7 +20,7 @@ import {
 } from '@/data/repository';
 import type { Shop } from '@/domain/types';
 import { formatLanguages, localized } from '@/i18n/format';
-import { demoClock, useNow } from '@/location/session';
+import { appClock, useNow } from '@/location/session';
 import {
   selectInterests,
   selectLocale,
@@ -29,6 +29,7 @@ import {
 } from '@/state/store';
 import { interestIcon } from '../my-day/icons';
 import { reasonLabels, reasonsFor } from '../my-day/reasons';
+import { CheckinButton } from './CheckinButton';
 import { directionsUrl } from './directions';
 import { HoursBlock } from './HoursBlock';
 import { useShopImage } from './useShopImage';
@@ -117,7 +118,7 @@ function ShopCard({
         {
           shopId: shop.id,
           location: shop.location,
-          addedAt: demoClock.now().toISOString(),
+          addedAt: appClock.now().toISOString(),
         },
         venue.location,
       );
@@ -165,6 +166,7 @@ function ShopCard({
             void Linking.openURL(directionsUrl(Platform.OS, shop.location))
           }
         />
+        <CheckinButton shop={shop} />
       </View>
 
       <HoursBlock shop={shop} now={now} locale={locale} />
