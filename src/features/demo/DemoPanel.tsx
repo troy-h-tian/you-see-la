@@ -10,7 +10,9 @@ import { formatTime, localized } from '@/i18n/format';
 import {
   demoLocation,
   setDemoTime,
+  startDemoWalk,
   useCurrentLocation,
+  useLocationMode,
   useNow,
 } from '@/location/session';
 import { useStartOver } from '@/state/startOver';
@@ -34,6 +36,7 @@ export function DemoPanel({
   const script = useDemoScript();
   const startOver = useStartOver();
   const now = useNow();
+  const mode = useLocationMode();
   // Re-renders on every step, so the step count stays current.
   useCurrentLocation();
   const names: Record<LocaleCode, string> = {
@@ -94,7 +97,10 @@ export function DemoPanel({
                 key={preset.getTime()}
                 label={formatTime(preset, locale)}
                 selected={preset.getTime() === now.getTime()}
-                onToggle={() => setDemoTime(preset)}
+                onToggle={() => {
+                  startDemoWalk();
+                  setDemoTime(preset);
+                }}
               />
             ))}
           </View>
@@ -102,6 +108,11 @@ export function DemoPanel({
 
         <View style={styles.section}>
           <Text variant="heading">{t('demo.walkTitle')}</Text>
+          {mode === 'demo' ? null : (
+            <Text variant="body" color="textMuted">
+              {t('demo.liveLocation')}
+            </Text>
+          )}
           <Text variant="body">
             {t('demo.walkStep', {
               step: demoLocation.stepIndex + 1,
@@ -114,6 +125,7 @@ export function DemoPanel({
             disabled={beforeAlert === null}
             onPress={() => {
               if (beforeAlert === null) return;
+              startDemoWalk();
               demoLocation.jumpTo(beforeAlert);
               onClose(() => demoLocation.step());
             }}
@@ -123,13 +135,19 @@ export function DemoPanel({
             label={t('demo.nextStep')}
             accessibilityHint={t('demo.nextStepHint')}
             disabled={demoLocation.atEnd}
-            onPress={() => onClose(() => demoLocation.step())}
+            onPress={() => {
+              startDemoWalk();
+              onClose(() => demoLocation.step());
+            }}
           />
           <Button
             variant="quiet"
             icon="rotate-ccw"
             label={t('demo.restartWalk')}
-            onPress={() => demoLocation.jumpTo(0)}
+            onPress={() => {
+              startDemoWalk();
+              demoLocation.jumpTo(0);
+            }}
           />
         </View>
 

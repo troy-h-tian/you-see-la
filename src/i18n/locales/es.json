@@ -38,6 +38,18 @@
     "languageEs": "Español",
     "start": "Empezar"
   },
+  "location": {
+    "title": "¿Usar tu ubicación?",
+    "body": "Con ella podemos mostrarte los comercios cerca de ti y avisarte cuando pases junto a uno que te guste.",
+    "privacy": "Tu ubicación se queda en este teléfono. Nunca la enviamos a ningún lado ni la guardamos después de cerrar la app.",
+    "allow": "Usar mi ubicación",
+    "pick": "Elegir mi zona",
+    "pickTitle": "¿Desde dónde sales?",
+    "pickBody": "Elige la estación de la línea K más cercana. Todo funciona igual, y nunca te pedimos tu ubicación.",
+    "denied": "No pasa nada. Elige la estación más cercana.",
+    "blocked": "La ubicación está desactivada para esta app. Puedes activarla en Ajustes o elegir la estación más cercana.",
+    "pickFirst": "Elige una estación para continuar."
+  },
   "nearby": {
     "title": "LA28 está pasando cerca de ti",
     "body": "SoFi Stadium y el Kia Forum están cerca del extremo sur de la línea K. Crenshaw, Leimert Park e Inglewood quedan de camino.",
@@ -118,7 +130,8 @@
     "suggestion_one": "{{shop}}, unos {{count}} min más",
     "suggestion_many": "{{shop}}, unos {{count}} min más",
     "suggestion_other": "{{shop}}, unos {{count}} min más",
-    "routeNote": "Las líneas unen tus paradas en orden. No son rutas a pie."
+    "routeNote": "Las líneas unen tus paradas en orden. No son rutas a pie.",
+    "routeNoteWalking": "Las líneas continuas siguen las calles. Las discontinuas son rectas, donde aún no tenemos una ruta a pie."
   },
   "alert": {
     "title": "¡{{shop}} está aquí mismo!",
@@ -155,7 +168,15 @@
     "osmCredit": "© colaboradores de OpenStreetMap",
     "remove": "Quitar de mi día",
     "directionsTo": "Cómo llegar a pie a {{shop}}",
-    "websiteNamed": "Abrir el sitio web de {{shop}}"
+    "websiteNamed": "Abrir el sitio web de {{shop}}",
+    "checkin": {
+      "button": "Fui",
+      "hint": "Nos dice que visitaste este comercio. No se envía tu ubicación.",
+      "far": "Puedes registrar tu visita cuando estés en el comercio.",
+      "done": "Gracias. Contamos tu visita.",
+      "already": "Ya registraste tu visita aquí hoy.",
+      "failed": "No se pudo enviar. Inténtalo de nuevo."
+    }
   },
   "you": {
     "title": "Tú",
@@ -192,6 +213,8 @@
     "resetTitle": "Empezar la demo de nuevo",
     "reset": "Volver al primer inicio",
     "resetBody": "Borra todas las elecciones y abre la pantalla de bienvenida.",
-    "nextStepHint": "Cierra estos controles y luego da un paso."
+    "nextStepHint": "Cierra estos controles y luego da un paso.",
+    "liveLocation": "La app usa la ubicación de este teléfono o una estación elegida. Los controles del paseo y del reloj vuelven al paseo de demostración.",
+    "useWalk": "Usar el paseo de demostración"
   }
 }

@@ -85,6 +85,9 @@ async function onboard() {
     await screen.findByRole('button', { name: 'Get started' }),
   );
   await fireEvent.press(
+    await screen.findByRole('button', { name: 'Use the demo walk' }),
+  );
+  await fireEvent.press(
     await screen.findByRole('button', { name: 'Continue' }),
   );
   await fireEvent.press(

@@ -37,6 +37,18 @@
     "languageEs": "Español",
     "start": "Get started"
   },
+  "location": {
+    "title": "Use your location?",
+    "body": "With it, we can show the shops near you and tell you when you walk past one you'd like.",
+    "privacy": "Your location stays on this phone. We never send it anywhere or keep it after you close the app.",
+    "allow": "Use my location",
+    "pick": "Pick my area instead",
+    "pickTitle": "Where are you starting from?",
+    "pickBody": "Pick the K Line station nearest you. Everything works the same, and we never ask for your location.",
+    "denied": "No problem. Pick the station nearest you instead.",
+    "blocked": "Location is off for this app. You can turn it on in Settings, or pick the station nearest you.",
+    "pickFirst": "Pick a station to continue."
+  },
   "nearby": {
     "title": "LA28 is happening near you",
     "body": "SoFi Stadium and the Kia Forum sit near the south end of the K Line. Crenshaw, Leimert Park and Inglewood are on the way.",
@@ -111,7 +123,8 @@
     "noShops": "No shops to show yet.",
     "suggestion_one": "{{shop}}, about {{count}} min extra",
     "suggestion_other": "{{shop}}, about {{count}} min extra",
-    "routeNote": "Lines join your stops in order. They aren't walking routes."
+    "routeNote": "Lines join your stops in order. They aren't walking routes.",
+    "routeNoteWalking": "Solid lines follow the streets. Dashed lines are straight, where we don't have a walking route yet."
   },
   "alert": {
     "title": "{{shop}} is right here!",
@@ -148,7 +161,15 @@
     "osmCredit": "© OpenStreetMap contributors",
     "remove": "Remove from my day",
     "directionsTo": "Walking directions to {{shop}}",
-    "websiteNamed": "Open {{shop}}'s website"
+    "websiteNamed": "Open {{shop}}'s website",
+    "checkin": {
+      "button": "I went",
+      "hint": "Tells us you visited this shop. Your location isn't sent.",
+      "far": "You can check in once you're at the shop.",
+      "done": "Thanks. We counted your visit.",
+      "already": "You already checked in here today.",
+      "failed": "That didn't go through. Try again."
+    }
   },
   "you": {
     "title": "You",
@@ -184,6 +205,8 @@
     "resetTitle": "Start the demo over",
     "reset": "Reset to first launch",
     "resetBody": "Clears every choice and opens the welcome screen.",
-    "nextStepHint": "Closes these controls, then takes one step."
+    "nextStepHint": "Closes these controls, then takes one step.",
+    "liveLocation": "The app is following this phone's location or a picked station. The walk and clock controls switch it back to the demo walk.",
+    "useWalk": "Use the demo walk"
   }
 }

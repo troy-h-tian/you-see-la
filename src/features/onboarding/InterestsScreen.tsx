@@ -13,7 +13,7 @@ import { space } from '@/design/tokens';
 import { useLoaded } from '@/data/hooks';
 import { interestRepository } from '@/data/repository';
 import type { Interest } from '@/domain/types';
-import { demoLocation } from '@/location/session';
+import { appLocation } from '@/location/session';
 import { selectInterests, selectLocale, useAppStore } from '@/state/store';
 import { localized } from '@/i18n/format';
 import { BackButton } from './BackButton';
@@ -53,7 +53,7 @@ export function InterestsScreen() {
     const state = useAppStore.getState();
     const firstEvent = state.eventIds[0];
     if (!state.plan && firstEvent)
-      state.startPlan(firstEvent, demoLocation.current());
+      state.startPlan(firstEvent, appLocation.current());
     state.completeOnboarding();
     // Replace, not push, so Back from My Day can't return to onboarding.
     router.replace('/(tabs)');

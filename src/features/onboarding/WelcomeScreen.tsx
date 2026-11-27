@@ -23,7 +23,7 @@ export function WelcomeScreen() {
       footer={
         <Button
           label={t('welcome.start')}
-          onPress={() => router.push('/(onboarding)/nearby')}
+          onPress={() => router.push('/(onboarding)/location')}
         />
       }
     >

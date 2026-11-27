@@ -51,13 +51,13 @@ describe('Welcome', () => {
     expect(useAppStore.getState().locale).toBe('es');
   });
 
-  it('has no sign-in and goes on to LA28 near you', async () => {
+  it('has no sign-in and goes on to the location question', async () => {
     await renderRouter('./app', { initialUrl: '/' });
     expect(screen.queryByText(/sign in/i)).toBeNull();
     await fireEvent.press(
       await screen.findByRole('button', { name: 'Get started' }),
     );
-    expect(screen).toHavePathname('/nearby');
+    expect(screen).toHavePathname('/location');
   });
 });
 
@@ -148,6 +148,11 @@ describe('the whole flow', () => {
       await screen.findByRole('button', { name: 'Get started' }),
     );
     await fireEvent.press(
+      await screen.findByRole('button', { name: 'Pick my area instead' }),
+    );
+    await fireEvent.press(screen.getByRole('checkbox', { name: 'Hyde Park' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Continue' }));
+    await fireEvent.press(
       await screen.findByRole('button', { name: 'Continue' }),
     );
     await fireEvent.press(
@@ -166,7 +171,7 @@ describe('the whole flow', () => {
 });
 
 describe('accessibility', () => {
-  it.each(['/', '/nearby', '/tickets', '/interests'])(
+  it.each(['/', '/location', '/nearby', '/tickets', '/interests'])(
     'labels every pressable on %s',
     async (url) => {
       await renderRouter('./app', { initialUrl: url });
@@ -175,7 +180,7 @@ describe('accessibility', () => {
     },
   );
 
-  it.each(['/', '/nearby', '/tickets', '/interests'])(
+  it.each(['/', '/location', '/nearby', '/tickets', '/interests'])(
     'renders %s at the largest text size',
     async (url) => {
       Dimensions.set({
