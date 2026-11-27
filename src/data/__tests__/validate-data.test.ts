@@ -7,7 +7,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { validateData } from '../../../scripts/validate-data';
+import { validateData, validateRecords } from '../../../scripts/validate-data';
 
 const dataDir = join(__dirname, '..');
 
@@ -81,5 +81,39 @@ describe('validateData', () => {
         warning.includes('aim for 15'),
       ),
     ).toBe(true);
+  });
+});
+
+describe('validateRecords', () => {
+  const records = JSON.parse(
+    readFileSync('supabase/tests/fixtures/shops.json', 'utf8'),
+  ) as Record<string, unknown>[];
+  const shops = JSON.parse(
+    readFileSync(join(dataDir, '__fixtures__/shops.json'), 'utf8'),
+  ) as Record<string, unknown>[];
+
+  it('passes the seed records and the bundle they build', () => {
+    expect(validateRecords(records, shops)).toEqual([]);
+    expect(
+      validateRecords(
+        JSON.parse(readFileSync('supabase/seed/shops.json', 'utf8')),
+        JSON.parse(readFileSync(join(dataDir, 'shops.json'), 'utf8')),
+      ),
+    ).toEqual([]);
+  });
+
+  it('fails when the bundle drifts from the records', () => {
+    const drifted = shops.map((shop, index) =>
+      index === 0 ? { ...shop, baseScore: 2 } : shop,
+    );
+    expect(validateRecords(records, drifted.slice(0, 5))).toEqual([
+      'shop fixture-records-co: src/data/shops.json differs from its seed record; rerun npm run data:import',
+      'shop fixture-coin-exchange: in supabase/seed/shops.json only',
+    ]);
+  });
+
+  it('fails on a record without a boost', () => {
+    const { communityBoost: _omit, ...record } = records[0]!;
+    expect(validateRecords([record], [])[0]).toMatch(/communityBoost/);
   });
 });

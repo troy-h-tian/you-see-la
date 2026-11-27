@@ -1,6 +1,7 @@
 // npm run data:check: validates the bundled data in src/data. Errors fail the run; warnings only print.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import {
   eventSchema,
@@ -8,7 +9,9 @@ import {
   shopSchema,
   venueSchema,
 } from '../src/data/schema';
+import type { Shop } from '../src/domain/types';
 import { CORRIDOR_BBOX } from './data/config';
+import { shopRecordSchema, toPublicShop } from './data/lib/record';
 
 export interface ValidationResult {
   errors: string[];
@@ -124,10 +127,49 @@ export function validateData(dataDir: string, root: string): ValidationResult {
   return { errors, warnings };
 }
 
+/** The full records the database is seeded from must be valid and match the bundled public shops. */
+export function validateRecords(records: unknown, shops: unknown): string[] {
+  const parsedRecords = z.array(shopRecordSchema).safeParse(records);
+  if (!parsedRecords.success)
+    return parsedRecords.error.issues.map(
+      (issue) =>
+        `supabase/seed/shops.json [${issue.path.join('.')}]: ${issue.message}`,
+    );
+  const bundled = new Map(
+    z
+      .array(shopSchema)
+      .catch([])
+      .parse(shops)
+      .map((shop: Shop) => [shop.id, shop]),
+  );
+  const errors: string[] = [];
+  for (const record of parsedRecords.data) {
+    const shop = bundled.get(record.id);
+    if (shop === undefined)
+      errors.push(`shop ${record.id}: in supabase/seed/shops.json only`);
+    else if (!isDeepStrictEqual(shop, toPublicShop(record)))
+      errors.push(
+        `shop ${record.id}: src/data/shops.json differs from its seed record; rerun npm run data:import`,
+      );
+    bundled.delete(record.id);
+  }
+  for (const id of bundled.keys())
+    errors.push(
+      `shop ${id}: in src/data/shops.json but not in supabase/seed/shops.json`,
+    );
+  return errors;
+}
+
 if (process.argv[1]?.endsWith('validate-data.ts')) {
-  const { errors, warnings } = validateData(
-    process.argv[2] ?? 'src/data',
-    process.cwd(),
+  const dataDir = process.argv[2] ?? 'src/data';
+  const { errors, warnings } = validateData(dataDir, process.cwd());
+  const read = (path: string): unknown =>
+    JSON.parse(readFileSync(path, 'utf8'));
+  errors.push(
+    ...validateRecords(
+      read('supabase/seed/shops.json'),
+      read(join(dataDir, 'shops.json')),
+    ),
   );
   for (const warning of warnings) console.warn(`warning: ${warning}`);
   for (const error of errors) console.error(`error: ${error}`);
