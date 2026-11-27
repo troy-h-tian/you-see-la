@@ -1,0 +1,98 @@
+// Watches the visitor's position and shows the nearby alert whenever shouldAlert picks a shop.
+import { useRouter } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { useLoaded } from '@/data/hooks';
+import {
+  eventRepository,
+  interestRepository,
+  shopRepository,
+  venueRepository,
+} from '@/data/repository';
+import { shouldAlert } from '@/domain/alerts';
+import type { Clock } from '@/domain/clock';
+import { distanceMeters } from '@/domain/geo';
+import type { LatLng } from '@/domain/types';
+import type { LocationSource } from '@/location/LocationSource';
+import { demoClock, demoLocation } from '@/location/session';
+import { selectPlan, useAppStore } from '@/state/store';
+import { NearbySheet, type NearbyAlert } from './NearbySheet';
+
+async function loadAll() {
+  const [shops, interests, events, venues] = await Promise.all([
+    shopRepository.getAll(),
+    interestRepository.getAll(),
+    eventRepository.getAll(),
+    venueRepository.getAll(),
+  ]);
+  return { shops, interests, events, venues };
+}
+
+type Data = Awaited<ReturnType<typeof loadAll>>;
+
+export function AlertHost({
+  location = demoLocation,
+  clock = demoClock,
+}: {
+  location?: LocationSource;
+  clock?: Clock;
+}) {
+  const router = useRouter();
+  const loaded = useLoaded(loadAll, []);
+  const plan = useAppStore(selectPlan);
+  const data = useRef<Data | null>(null);
+  const [active, setActive] = useState<NearbyAlert | null>(null);
+
+  useEffect(() => {
+    data.current = loaded.status === 'ready' ? loaded.data : null;
+  }, [loaded]);
+
+  useEffect(() => {
+    const check = (position: LatLng) => {
+      if (!data.current) return;
+      const state = useAppStore.getState();
+      const now = clock.now();
+      const shop = shouldAlert(position, now, data.current.shops, {
+        interests: state.interests,
+        plannedShopIds: state.plan?.stops.map((stop) => stop.shopId) ?? [],
+        alertsShown: state.alertsShown,
+        lastAlertAt: state.lastAlertAt,
+      });
+      if (!shop) return;
+      state.recordAlert(shop.id, now.toISOString());
+      setActive({ shop, meters: distanceMeters(position, shop.location) });
+    };
+    return location.subscribe(check);
+  }, [location, clock]);
+
+  if (!active || loaded.status !== 'ready') return null;
+  const { events, venues, interests } = loaded.data;
+  const event = events.find((candidate) => candidate.id === plan?.eventId);
+  const venue = venues.find((candidate) => candidate.id === event?.venueId);
+  const { shop } = active;
+
+  return (
+    <NearbySheet
+      key={shop.id}
+      alert={active}
+      interests={interests}
+      canAdd={Boolean(plan && venue)}
+      onView={() => {
+        setActive(null);
+        router.push({ pathname: '/shop/[id]', params: { id: shop.id } });
+      }}
+      onAdd={() => {
+        if (venue)
+          useAppStore.getState().addStop(
+            {
+              shopId: shop.id,
+              location: shop.location,
+              addedAt: clock.now().toISOString(),
+            },
+            venue.location,
+          );
+        setActive(null);
+      }}
+      onDismiss={() => setActive(null)}
+    />
+  );
+}
