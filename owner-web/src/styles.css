@@ -1,0 +1,205 @@
+/* Layout only. Every color, size and duration is a variable from tokens.ts. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+}
+#app {
+  /* A phone-width column, also on a laptop. */
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
+h1,
+h2,
+legend {
+  font-family: Archivo, system-ui, sans-serif;
+  margin: 0 0 var(--space-sm);
+}
+h1 {
+  font-weight: 700;
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-line);
+}
+h2,
+legend {
+  font-weight: 600;
+  font-size: var(--type-heading-size);
+  line-height: var(--type-heading-line);
+}
+p {
+  margin: 0 0 var(--space-sm);
+}
+.top {
+  margin-bottom: var(--space-lg);
+}
+.languages,
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.shop {
+  margin-bottom: var(--space-lg);
+}
+.shop-name {
+  font-family: Archivo, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: var(--type-heading-size);
+  line-height: var(--type-heading-line);
+  margin: 0;
+}
+.card {
+  background: var(--color-surface);
+  border: var(--border-hairline) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+.card-missing {
+  border-color: var(--color-accent);
+}
+.hint,
+footer {
+  color: var(--color-text-muted);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+}
+.now {
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-weight: 600;
+}
+.pending {
+  color: var(--color-text-muted);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-control);
+  min-width: var(--size-touch-target);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-md);
+  border: var(--border-hairline) solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+  cursor: pointer;
+  transition: background-color var(--motion-quick);
+  margin-top: var(--space-sm);
+}
+.button:active {
+  background: var(--color-surface-pressed);
+}
+.button-primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.button-primary:active {
+  background: var(--color-accent-pressed);
+}
+.button-quiet {
+  border-color: var(--color-border);
+}
+.button[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 var(--border-hairline) var(--color-accent);
+}
+.button:disabled {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+.button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: calc(2 * var(--border-hairline)) solid var(--color-accent);
+  outline-offset: calc(2 * var(--border-hairline));
+}
+.day {
+  border: 0;
+  border-top: var(--border-hairline) solid var(--color-border);
+  padding: var(--space-md) 0;
+  margin: 0;
+}
+.period {
+  padding: var(--space-sm) 0;
+}
+.period-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+}
+input[type='time'],
+textarea {
+  min-height: var(--size-control);
+  padding: var(--space-sm);
+  border: var(--border-hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--size-touch-target);
+}
+.check input {
+  width: var(--space-xl);
+  height: var(--space-xl);
+  accent-color: var(--color-accent);
+}
+.period-error input[type='time'] {
+  border-color: var(--color-danger);
+}
+.field-error,
+.status-error {
+  color: var(--color-danger);
+}
+.status-ok {
+  color: var(--color-success);
+}
+.status:empty {
+  display: none;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
