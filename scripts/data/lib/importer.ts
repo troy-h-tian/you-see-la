@@ -1,14 +1,14 @@
-// Pure conversion of candidate rows into Shop records. Throws one Error listing every bad row.
+// Pure conversion of candidate rows into shop records. Throws one Error listing every bad row.
 import type { Shop } from '../../../src/domain/types';
-import { shopSchema } from '../../../src/data/schema';
 import { parseHoursText } from './hours';
+import { shopRecordSchema, type ShopRecord } from './record';
 
 export function importShops(
   rows: readonly Record<string, string>[],
   options: { knownInterests: ReadonlySet<string>; reviewedOn: string },
-): Shop[] {
+): ShopRecord[] {
   const problems: string[] = [];
-  const shops: Shop[] = [];
+  const shops: ShopRecord[] = [];
   rows.forEach((row, index) => {
     if ((row.keep ?? '').trim().toLowerCase() !== 'y') return;
     const line = index + 2;
@@ -62,7 +62,7 @@ export function importShops(
       },
       reviewed: { by: 'auto-pipeline', on: options.reviewedOn },
     };
-    const parsed = shopSchema.safeParse(candidate);
+    const parsed = shopRecordSchema.safeParse(candidate);
     if (!parsed.success) {
       for (const issue of parsed.error.issues)
         problems.push(

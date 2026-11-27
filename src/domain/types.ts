@@ -92,8 +92,8 @@ export interface Shop {
   website: string | null;
   /** Photo with permission, or null if unavailable. */
   photo: Photo | null;
-  /** Internal ranking boost from 0 to 1. */
-  communityBoost: number;
+  /** Ranking base from the quality tags and the internal boost, combined and rounded. Never shown. */
+  baseScore: number;
   /** Origin and recency of the open-data record. */
   source: ShopSource;
   /** Team review details, or null until reviewed. */

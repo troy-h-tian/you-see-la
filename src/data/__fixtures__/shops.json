@@ -25,7 +25,7 @@
     "languagesSpoken": ["en", "es"],
     "website": null,
     "photo": null,
-    "communityBoost": 0.8,
+    "baseScore": 0.8,
     "source": { "osmId": "node/1", "retrievedOn": "2026-11-26" },
     "reviewed": { "by": "fixture", "on": "2026-11-26" }
   },
@@ -52,7 +52,7 @@
     "languagesSpoken": ["es"],
     "website": null,
     "photo": null,
-    "communityBoost": 0.4,
+    "baseScore": 0.2,
     "source": {
       "osmId": "node/2",
       "lacityAccount": "0000002-0001-0",
@@ -83,7 +83,7 @@
     "languagesSpoken": [],
     "website": null,
     "photo": null,
-    "communityBoost": 0.2,
+    "baseScore": 0.6,
     "source": { "osmId": "way/3", "retrievedOn": "2026-11-26" },
     "reviewed": { "by": "fixture", "on": "2026-11-26" }
   },
@@ -102,7 +102,7 @@
     "languagesSpoken": [],
     "website": "https://example.com/fixture-unknown-hours-coffee",
     "photo": null,
-    "communityBoost": 1,
+    "baseScore": 0.4,
     "source": { "osmId": "node/4", "retrievedOn": "2026-11-26" },
     "reviewed": null
   },
@@ -129,7 +129,7 @@
     "languagesSpoken": ["en"],
     "website": null,
     "photo": null,
-    "communityBoost": 0,
+    "baseScore": 0.5,
     "source": {
       "lacityAccount": "0000005-0001-0",
       "retrievedOn": "2026-11-26"
@@ -159,7 +159,7 @@
     "languagesSpoken": [],
     "website": null,
     "photo": null,
-    "communityBoost": 0.6,
+    "baseScore": 1.2,
     "source": { "osmId": "node/6", "retrievedOn": "2026-11-26" },
     "reviewed": { "by": "fixture", "on": "2026-11-26" }
   }

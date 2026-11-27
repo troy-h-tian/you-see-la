@@ -91,7 +91,7 @@ export const shopSchema = z.object({
       permission: z.enum(['owner-provided', 'team-taken-with-consent']),
     })
     .nullable(),
-  communityBoost: z.number().min(0).max(1),
+  baseScore: z.number().min(0),
   source: z.object({
     osmId: z.string().optional(),
     lacityAccount: z.string().optional(),
