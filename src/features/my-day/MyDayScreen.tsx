@@ -23,7 +23,7 @@ export function MyDayScreen() {
 
   if (state.status === 'loading' || state.status === 'error') {
     return (
-      <Screen>
+      <Screen edges={['top']}>
         <DemoTitle>{t('myDay.title')}</DemoTitle>
         <Text variant="body" color="textMuted">
           {state.status === 'loading' ? t('common.loading') : t('common.error')}
@@ -33,7 +33,7 @@ export function MyDayScreen() {
   }
   if (state.status === 'no-event') {
     return (
-      <Screen>
+      <Screen edges={['top']}>
         <DemoTitle>{t('myDay.title')}</DemoTitle>
         <Text variant="body">{t('myDay.noEvent')}</Text>
       </Screen>
@@ -57,6 +57,7 @@ function DayContent({
 
   return (
     <Screen
+      edges={['top']}
       footer={
         actions.pending ? (
           <UndoSnackbar pending={actions.pending} onUndo={actions.undo} />

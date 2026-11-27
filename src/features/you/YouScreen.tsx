@@ -67,7 +67,7 @@ export function YouScreen() {
     ]);
 
   return (
-    <Screen>
+    <Screen edges={['top']}>
       <Text variant="title">{t('you.title')}</Text>
 
       <View style={styles.section}>
