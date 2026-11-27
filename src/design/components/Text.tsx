@@ -9,7 +9,7 @@ const headerVariants: readonly TypeToken[] = ['display', 'title', 'heading'];
 
 export interface TextProps extends Pick<
   NativeTextProps,
-  'numberOfLines' | 'accessibilityLabel' | 'testID'
+  'numberOfLines' | 'accessibilityLabel' | 'accessible' | 'testID'
 > {
   variant?: TypeToken;
   color?: ColorToken;
