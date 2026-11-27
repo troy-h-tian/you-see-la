@@ -1,0 +1,14 @@
+# Supabase CLI settings for local development (`supabase start`, `supabase db reset`,
+# `supabase test db`). Anything not set here uses the CLI's defaults.
+project_id = "you-see-la"
+
+[api]
+schemas = ["public"]
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+# The app has no accounts; it reads with the anon key only.
+enable_signup = false
