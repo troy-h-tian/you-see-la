@@ -4,3 +4,6 @@ node_modules/
 coverage/
 dist/
 !.env.example
+
+# Printable owner link cards: they hold live tokens (scripts/make-owner-links.ts).
+owner-links/
