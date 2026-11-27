@@ -45,10 +45,12 @@ Run these on a normal connection, from the repo root.
 1. `npm run data:fetch` downloads `data/raw/osm-<date>.json` and `data/raw/lacity-<date>.csv` and prints counts.
 2. `npm run data:candidates` turns the newest raw files into `data/candidates.csv` and prints a summary: fetched per source, matched across sources, dropped per reason, kept, and kept with hours. It never touches the network, and the same input always gives a byte-identical file.
 3. Review `data/candidates.csv` (see below).
-4. `npm run data:import` (or `npm run data:import -- path/to/other.csv`) writes `src/data/shops.json` from the rows with `keep` = `y`. Any bad row stops the import, the error names the row, the field and the problem, and nothing is written.
+4. `npm run data:import` (or `npm run data:import -- path/to/other.csv`) writes the full records, boost included, to `supabase/seed/shops.json`, and the public shape the app bundles (with `baseScore` in place of the boost) to `src/data/shops.json`, from the rows with `keep` = `y`. Any bad row stops the import, the error names the row, the field and the problem, and nothing is written.
 5. `npm run data:check` validates everything in `src/data`. It also runs inside `npm run check`.
 
-Commit the raw files, `data/candidates.csv` and `src/data/shops.json` together, so anyone can see where each shop came from.
+Then `npm run db:seed` loads the records into the database (see "The database" below).
+
+Commit the raw files, `data/candidates.csv`, `supabase/seed/shops.json`, `supabase/seed.sql` and `src/data/shops.json` together, so anyone can see where each shop came from.
 
 ## How a candidate is kept or dropped
 
@@ -91,7 +93,7 @@ The owner's pick and the photo are never filled by the pipeline.
 
 ### Community boost rubric
 
-An internal ranking nudge from 0 to 1. Only `src/domain/ranking.ts` reads it, and the app never shows it. It uses only fields the pipeline has, never guesses about a shop's finances.
+An internal ranking nudge from 0 to 1. The app never sees it: the database's `public_shops` view and the importer fold it into `baseScore` (quality tags and boost, rounded to one decimal), which is what `src/domain/ranking.ts` reads. `npm run check:hidden` fails if the boost appears anywhere in `app/` or `src/` outside tests. It uses only fields the pipeline has, never guesses about a shop's finances.
 
 - +0.4 if there's no website on record
 - +0.4 if the address is not on a main commercial strip (Crenshaw, La Brea, Manchester, Century, Slauson, Jefferson, Martin Luther King Jr, Florence, La Cienega)
@@ -126,7 +128,21 @@ A shop photo is allowed only when the owner provided it or the team took it with
 
 ## What `npm run data:check` checks
 
-Errors fail the check: schema problems, duplicate ids, unknown interests, events pointing at unknown venues, coordinates outside the corridor, listed photos missing on disk, shops with no OSM or LA City source, and any shop named "Fixture…". Warnings only print: shops with no hours, missing Spanish text, and fewer than 15 shops.
+Errors fail the check: schema problems, a record in `supabase/seed/shops.json` that is invalid or doesn't match its public shop in `src/data/shops.json`, duplicate ids, unknown interests, events pointing at unknown venues, coordinates outside the corridor, listed photos missing on disk, shops with no OSM or LA City source, and any shop named "Fixture…". Warnings only print: shops with no hours, missing Spanish text, and fewer than 15 shops.
+
+## The database
+
+From the MVP on, the app reads shops, events and venues from Supabase when `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` are set (see `.env.example` and `docs/decisions/0002-backend.md`). Without them it uses the bundled JSON. With them, it caches each good response on the phone and falls back to that cache, then to the bundled JSON, when the network fails.
+
+- **Schema:** `supabase/migrations`. Never change the hosted schema in the dashboard.
+- **Seeding:** `npm run db:seed` writes `supabase/seed.sql` (venues, events, the ranking weights from `rankingConfig`, and one `import_shop` call per record), then loads the same data into the hosted project if `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are set in your shell. Without them it says so and stops after the local file.
+- **Edits win over imports:** every change to a shop goes in `shop_updates` with its source (`web-link` for an owner, `team`, or `open-data`). `import_shop` changes a field only when its latest change came from the import or it has none, so rerunning the pipeline never overwrites an owner's or the team's edit. It never republishes a shop the team hid.
+- **Hiding a shop:** set `published` to false (with a `team` row in `shop_updates`). The app stops seeing it on the next launch.
+- **Tests:** `npm run db:test` applies the migrations to a throwaway local Postgres, runs the pgTAP tests in `supabase/tests/database`, loads `supabase/seed.sql`, and checks that the shops anon reads from the database equal the bundled fixture shops. It needs Postgres 15 or later and pgTAP, not Docker. With Docker and the Supabase CLI, `supabase test db` runs the same pgTAP files. CI doesn't run either yet.
+
+### Before the pilot
+
+Free Supabase projects pause after about a week with little activity. Open the dashboard and check the project is active before the pilot and before every demo that uses it. A paused project makes the app fall back to cached or bundled data; resume it from the project's page in the dashboard.
 
 ## Test samples
 

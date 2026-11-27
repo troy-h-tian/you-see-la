@@ -17,13 +17,13 @@ Move shops, events and venues from bundled JSON to one Supabase project on the F
 
 Read from supabase.com/pricing and the project-pausing guide on 2026-11-27:
 
-| Limit | Free plan | What it means for us |
-| --- | --- | --- |
-| Database size | 500 MB | The corridor (40 shops, a few events, a season of check-ins) is far below this. |
-| File storage | 1 GB, 50 MB per upload | Owner photos (P12) must be resized in the browser before upload. |
-| Egress | 5 GB a month | Each launch downloads a few kilobytes of shop data. |
-| Active projects | 2 | One project for the pilot; local development uses the CLI, not a second hosted project. |
-| Pausing | Paused after about 7 days of low activity; restorable for a year | **Before the pilot, open the dashboard and confirm the project is active.** A paused project returns errors, and the app falls back to cached or bundled data. Resume it from the dashboard (organization, project, "Resume project"). |
+| Limit           | Free plan                                                        | What it means for us                                                                                                                                                                                                                   |
+| --------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Database size   | 500 MB                                                           | The corridor (40 shops, a few events, a season of check-ins) is far below this.                                                                                                                                                        |
+| File storage    | 1 GB, 50 MB per upload                                           | Owner photos (P12) must be resized in the browser before upload.                                                                                                                                                                       |
+| Egress          | 5 GB a month                                                     | Each launch downloads a few kilobytes of shop data.                                                                                                                                                                                    |
+| Active projects | 2                                                                | One project for the pilot; local development uses the CLI, not a second hosted project.                                                                                                                                                |
+| Pausing         | Paused after about 7 days of low activity; restorable for a year | **Before the pilot, open the dashboard and confirm the project is active.** A paused project returns errors, and the app falls back to cached or bundled data. Resume it from the dashboard (organization, project, "Resume project"). |
 
 ## Alternatives considered
 
@@ -33,5 +33,8 @@ Read from supabase.com/pricing and the project-pausing guide on 2026-11-27:
 
 ## Consequences
 
-- The team needs a Supabase account and one Free project for the hosted steps; local development needs Docker for the Supabase CLI.
+- The team needs a Supabase account and one Free project for the hosted steps. The Supabase CLI needs Docker; `npm run db:test` runs the same migrations and pgTAP tests on a plain local Postgres for machines without it.
+- `public_shops` is a view with its owner's rights (the Postgres default), which Supabase's security advisor flags. That is deliberate: it is how anon reads the score without reading the boost. The pgTAP tests prove anon can't read the boost by any column, table or function.
+- Supabase grants new tables and functions in `public` to anon by default. The first migration turns that default off, so every later migration has to grant access explicitly.
+- Events and venues are read from their tables (with a select-all policy), not through views: every row in them is public.
 - `communityBoost` is now read only by the data pipeline (`scripts/data`), the seed and the database. `src/domain/ranking.ts` reads `baseScore`. AGENTS.md still says "only src/domain/ranking.ts may read it" and should be updated to match.
