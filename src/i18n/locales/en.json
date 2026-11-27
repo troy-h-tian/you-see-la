@@ -182,7 +182,9 @@
     "startOver": "Start over",
     "startOverBody": "This clears your events, interests and stops.",
     "about": "About this app",
-    "aboutBody": "A UCLA student project for LA28 visitors. It isn't affiliated with LA28 or the Olympic and Paralympic Games."
+    "aboutBody": "A UCLA student project for LA28 visitors. It isn't affiliated with LA28 or the Olympic and Paralympic Games.",
+    "privacy": "Privacy",
+    "privacyHint": "What this app keeps and what it sends"
   },
   "demo": {
     "title": "Demo controls",
@@ -208,5 +210,26 @@
     "nextStepHint": "Closes these controls, then takes one step.",
     "liveLocation": "The app is following this phone's location or a picked station. The walk and clock controls switch it back to the demo walk.",
     "useWalk": "Use the demo walk"
+  },
+  "privacy": {
+    "title": "Your privacy",
+    "locationTitle": "Your location",
+    "locationBody": "Your location stays on this phone. We use it for distances, the nearby alert and the I went button, all worked out on the phone. We never send it anywhere, and it's gone when you close the app.",
+    "alertsBody": "The nearby alert works only while the app is open on your screen. We never ask for your location in the background.",
+    "checkinTitle": "When you tap I went",
+    "checkinBody": "We send the shop and a code that changes every day. The code doesn't say who you are or where you are.",
+    "countsTitle": "What we count",
+    "countsBody": "To learn whether the app brings visitors to local shops, we count a few things: opening the app, finishing setup, the stops we suggest, stops you add or remove, alerts, I went taps and crashes. Each count carries the same daily code and, when it's about a shop, that shop. Never your location.",
+    "keptTitle": "How long we keep it",
+    "keptBody": "We keep check-ins and counts until we've written up the pilot, then delete them.",
+    "neverTitle": "What we never collect",
+    "neverBody": "No account, name, email, phone number, contacts, photos or ad id, and no outside trackers.",
+    "servicesTitle": "Who stores it",
+    "servicesBody": "Shop details, check-ins and counts are stored with Supabase. The app runs inside Expo Go, which has its own privacy policy."
+  },
+  "errorScreen": {
+    "title": "Something went wrong",
+    "body": "The app hit a problem it couldn't fix on its own. Your plan is still here.",
+    "retry": "Try again"
   }
 }
