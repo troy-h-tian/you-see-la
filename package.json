@@ -26,7 +26,10 @@
     "check:i18n": "tsx scripts/check-i18n.ts",
     "db:test": "bash scripts/db/test.sh",
     "db:seed": "tsx scripts/seed/build-seed.ts && tsx scripts/seed/seed-hosted.ts",
-    "routes:precompute": "tsx scripts/precompute-routes.ts"
+    "routes:precompute": "tsx scripts/precompute-routes.ts",
+    "owner-web:dev": "vite owner-web",
+    "owner-web:build": "vite build owner-web",
+    "owner-links": "tsx scripts/make-owner-links.ts"
   },
   "dependencies": {
     "@expo-google-fonts/archivo": "^0.4.2",
@@ -60,15 +63,20 @@
   "devDependencies": {
     "@testing-library/react-native": "^14.0.0",
     "@types/jest": "^30.0.0",
+    "@types/jsdom": "30.0.0",
+    "@types/qrcode": "1.5.6",
     "@types/react": "^19.0.0",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~58.0.0",
     "jest": "^30.0.0",
     "jest-expo": "~58.0.0",
+    "jsdom": "26.1.0",
     "opening_hours": "^3.16.0",
     "prettier": "^3.0.0",
+    "qrcode": "1.5.4",
     "tsx": "^4.23.15",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vite": "8.4.0"
   },
   "jest": {
     "preset": "jest-expo",
