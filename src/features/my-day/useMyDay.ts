@@ -24,6 +24,7 @@ import {
   selectPlan,
   useAppStore,
 } from '@/state/store';
+import { walkingRoutes } from './routes';
 import { buildTimeline, type TimelineEntry } from './timeline';
 
 /** How many recommendations "On your way" lists. */
@@ -100,6 +101,7 @@ export function useMyDay(): MyDayState {
           stops: stops.map((shop) => shop.location),
           destination: venue.location,
           startsAt: new Date(event.startsAt),
+          walk: walkingRoutes.minutes,
         }),
         timeline: buildTimeline({
           now,
@@ -107,6 +109,7 @@ export function useMyDay(): MyDayState {
           stops,
           venue,
           event,
+          walk: walkingRoutes.minutes,
         }),
         suggestions: rankStops(shops, context).slice(0, SUGGESTION_LIMIT),
         shopCount: shops.length,

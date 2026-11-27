@@ -16,7 +16,7 @@ A Maestro flow wasn't added: Maestro drives a simulator or a USB phone, and the 
 | ---- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --- | ------- |
 | 1.1  | Open the app                                                                       | Welcome, with English and Español. No sign-in.                                                                         | ☐   | ☐       |
 | 1.2  | Tap **Español**, then **English**                                                  | Every word on the screen switches at once, both ways.                                                                  | ☐   | ☐       |
-| 1.3  | **Get started**                                                                    | LA28 is happening near you: nearest venue with its distance, and the shop count.                                       | ☐   | ☐       |
+| 1.3  | **Get started**, then **Use the demo walk**                                        | LA28 is happening near you: nearest venue with its distance, and the shop count.                                       | ☐   | ☐       |
 | 1.4  | **Back**, then **Get started** again                                               | Back returns to Welcome.                                                                                               | ☐   | ☐       |
 | 1.5  | **Continue**                                                                       | Tickets. Continue is disabled, and the reason shows above it.                                                          | ☐   | ☐       |
 | 1.6  | Pick **Swimming finals, day 1**, **Continue**                                      | Interests, with "0 picked".                                                                                            | ☐   | ☐       |
@@ -64,3 +64,19 @@ A Maestro flow wasn't added: Maestro drives a simulator or a USB phone, and the 
 | 3.5 | Touch targets                                                 | Every button, chip and row is easy to hit with a thumb (at least 44 pt).                                                                                 | ☐   | ☐       |
 | 3.6 | Contrast                                                      | Text is readable in bright light at full brightness. `npm test` checks every token pair against WCAG AA.                                                 | ☐   | ☐       |
 | 3.7 | Data credit                                                   | "© OpenStreetMap contributors" shows on My Day, Map and every shop card.                                                                                 | ☐   | ☐       |
+
+## 4. Real location and check-ins
+
+Run these on a phone outside the demo walk, after **Get started**.
+
+| #   | Step                                                                  | Expected                                                                                              | iOS | Android |
+| --- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --- | ------- |
+| 4.1 | **Use my location**, then **Allow** on the phone's prompt             | LA28 is happening near you, with the venue nearest where you stand.                                   | ☐   | ☐       |
+| 4.2 | Reset, **Use my location**, then **Don't allow**                      | The station list, with "No problem. Pick the station nearest you instead." Continue waits for a pick. | ☐   | ☐       |
+| 4.3 | Pick a station, finish onboarding                                     | My Day and Map work from that station. The app never asks for location again in this session.         | ☐   | ☐       |
+| 4.4 | Turn location off for Expo Go in Settings, reset, **Use my location** | The station list says location is off and how to turn it on.                                          | ☐   | ☐       |
+| 4.5 | With location on, walk past a shop that matches an interest, app open | The nearby alert opens within about 150 m. It doesn't fire again for the same shop.                   | ☐   | ☐       |
+| 4.6 | Lock the phone while walking past another match                       | No alert while locked or in the background (Expo Go can't, docs/PRIVACY.md).                          | ☐   | ☐       |
+| 4.7 | With the backend set up, open a shop card far from it                 | **I went** is off, with "You can check in once you're at the shop."                                   | ☐   | ☐       |
+| 4.8 | At the shop, **I went**, then **I went** again                        | "Thanks. We counted your visit.", then "You already checked in here today."                           | ☐   | ☐       |
+| 4.9 | Demo controls while on real location                                  | They say the app follows this phone; a clock or walk button switches back to the demo walk.           | ☐   | ☐       |
