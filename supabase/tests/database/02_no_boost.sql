@@ -1,8 +1,8 @@
--- The boost can't reach the app by any path: no readable column holds it, and the only function
--- the app may call returns a boolean.
+-- The boost can't reach the app by any path: no readable column holds it, and none of the
+-- functions anon may call returns it.
 begin;
 set local search_path = public, extensions;
-select plan(5);
+select plan(6);
 
 select is_empty($$
   select c.relname || '.' || a.attname
@@ -24,14 +24,23 @@ select is(array(
   from pg_proc p join pg_namespace n on n.oid = p.pronamespace
   where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute')
   order by 1
-), array['record_checkin'], 'anon can call record_checkin and nothing else');
+), array['owner_add_photo', 'owner_page', 'owner_set_hours', 'owner_set_today', 'owner_suggest_pick', 'record_checkin'],
+  'anon can call the check-in and the owner-link functions, and nothing else');
 
 select is(array(
   select p.proname::text
   from pg_proc p join pg_namespace n on n.oid = p.pronamespace
   where n.nspname = 'public' and has_function_privilege('authenticated', p.oid, 'execute')
   order by 1
-), array['record_checkin'], 'so can a signed-in user, and nothing else');
+), array['owner_add_photo', 'owner_page', 'owner_set_hours', 'owner_set_today', 'owner_suggest_pick', 'record_checkin'],
+  'so can a signed-in user, and nothing else');
+
+select is(array(
+  select n.nspname || '.' || p.proname
+  from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+  where n.nspname = 'private' and has_function_privilege('anon', p.oid, 'execute')
+  order by 1
+), array['private.can_upload_owner_photo'], 'of the private helpers, anon can run only the photo-folder check');
 
 select is_empty($$
   select c.relname
