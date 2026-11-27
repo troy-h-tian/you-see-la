@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { track } from '@/analytics/client';
 import { Button, Text } from '@/design/components';
 import { space } from '@/design/tokens';
 import { supabaseConfig } from '@/data/supabase';
@@ -42,7 +43,10 @@ export function CheckinButton({ shop }: { shop: Shop }) {
         disabled={!near || sending || finished}
         onPress={async () => {
           setSending(true);
-          setResult(await recordCheckin(shop.id, appClock.now(), config));
+          const outcome = await recordCheckin(shop.id, appClock.now(), config);
+          if (outcome === 'recorded')
+            void track({ name: 'checkin', shopId: shop.id });
+          setResult(outcome);
           setSending(false);
         }}
       />
