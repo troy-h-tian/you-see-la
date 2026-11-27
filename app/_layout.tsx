@@ -1,7 +1,8 @@
-// P0 defines the route tree. P5 and P8 extend it in their prompts.
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
+import { GALLERY_TITLE } from '@/design/Gallery';
 import { fontAssets } from '@/design/fonts';
+import { color } from '@/design/tokens';
 import { useTranslation } from 'react-i18next';
 import '@/i18n';
 import { selectOnboardingComplete, useAppStore } from '@/state/store';
@@ -25,14 +26,17 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
           name="shop/[id]"
-          options={{ title: t('placeholderRoutes.shop') }}
+          options={{
+            title: '',
+            headerBackTitle: t('common.back'),
+            headerTintColor: color.accent,
+            headerStyle: { backgroundColor: color.bg },
+            headerShadowVisible: false,
+          }}
         />
       </Stack.Protected>
       <Stack.Protected guard={__DEV__}>
-        <Stack.Screen
-          name="dev/ui"
-          options={{ title: t('placeholderRoutes.gallery') }}
-        />
+        <Stack.Screen name="dev/ui" options={{ title: GALLERY_TITLE }} />
       </Stack.Protected>
     </Stack>
   );

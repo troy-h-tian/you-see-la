@@ -9,11 +9,11 @@ import {
   Text,
 } from '@/design/components';
 import { space } from '@/design/tokens';
-import { shopImage } from '@/data/photos';
 import type { Interest, RecommendedStop } from '@/domain/types';
 import { selectInterests, selectLocale, useAppStore } from '@/state/store';
 import { interestIcon } from './icons';
 import { reasonLabels } from './reasons';
+import { useShopImage } from '@/features/shop/useShopImage';
 
 export function SuggestionCard({
   stop,
@@ -30,10 +30,11 @@ export function SuggestionCard({
   const locale = useAppStore(selectLocale);
   const chosen = useAppStore(selectInterests);
   const { shop } = stop;
+  const image = useShopImage(shop.photo);
   return (
     <Card>
       <PhotoOrPlaceholder
-        image={shopImage(shop.photo)}
+        image={image}
         icon={interestIcon(interests, shop.category)}
         accessibilityLabel={shop.name}
       />
