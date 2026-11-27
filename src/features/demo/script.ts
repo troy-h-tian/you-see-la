@@ -5,13 +5,22 @@ import { detourMinutes } from '@/domain/detour';
 import { distanceMeters, walkingMinutesExact } from '@/domain/geo';
 import { openStatusAt } from '@/domain/hours';
 import type { LatLng, Shop } from '@/domain/types';
+import { DEMO_START } from '@/location/session';
 import type { PathPoint } from '@/location/simulated';
 
 /** Spacing of walk steps. Under the alert radius, so a step can't jump past the alert shop. */
 export const STEP_METERS = alertConfig.radiusMeters - 20;
 
-/** Clock presets in the demo panel, as Los Angeles times on the demo day. */
-export const CLOCK_PRESETS = ['12:00', '15:00', '17:00'] as const;
+/** Clock presets in the demo panel: noon, 3 PM and 5 PM on the demo day, Los Angeles time. */
+export const CLOCK_PRESETS: readonly Date[] = [0, 3, 5].map(
+  (hours) => new Date(DEMO_START.getTime() + hours * 3_600_000),
+);
+
+/** How long the title is held to open the demo controls. */
+export const HOLD_TO_OPEN_MS = 2000;
+
+/** Pause between the controls closing and the walk's next step, so the audience sees the screen first. */
+export const STEP_PAUSE_MS = 1500;
 
 export interface DemoScript {
   /** The shop the walk passes, or null when no shop with hours is open on the way. */

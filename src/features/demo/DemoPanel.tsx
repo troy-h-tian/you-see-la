@@ -1,0 +1,177 @@
+import { Modal, StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Button, Chip, Divider, Screen, Text } from '@/design/components';
+import { space } from '@/design/tokens';
+import { useReduceMotion } from '@/design/useReduceMotion';
+import type { LocaleCode } from '@/domain/types';
+import { setLocale } from '@/i18n';
+import { LOCALES } from '@/i18n/config';
+import { formatTime, localized } from '@/i18n/format';
+import {
+  demoLocation,
+  setDemoTime,
+  useCurrentLocation,
+  useNow,
+} from '@/location/session';
+import { useStartOver } from '@/state/startOver';
+import { selectLocale, useAppStore } from '@/state/store';
+import { CLOCK_PRESETS } from './script';
+import { useDemoScript } from './useDemoScript';
+
+/**
+ * The presenter's controls. Steps that move the walk close the controls first, so the nearby
+ * alert never has to open on top of them.
+ */
+export function DemoPanel({
+  onClose,
+}: {
+  /** `then` runs a moment after the controls close. */
+  onClose: (then?: () => void) => void;
+}) {
+  const { t } = useTranslation();
+  const locale = useAppStore(selectLocale);
+  const reduceMotion = useReduceMotion();
+  const script = useDemoScript();
+  const startOver = useStartOver();
+  const now = useNow();
+  // Re-renders on every step, so the step count stays current.
+  useCurrentLocation();
+  const names: Record<LocaleCode, string> = {
+    en: t('welcome.languageEn'),
+    es: t('welcome.languageEs'),
+  };
+  const other = LOCALES.find((code) => code !== locale) ?? locale;
+  const beforeAlert = script?.beforeAlertStep ?? null;
+
+  return (
+    <Modal
+      visible
+      animationType={reduceMotion ? 'none' : 'slide'}
+      presentationStyle="pageSheet"
+      onRequestClose={() => onClose()}
+    >
+      <Screen>
+        <View style={styles.header}>
+          <Text variant="title">{t('demo.title')}</Text>
+          <Button
+            variant="quiet"
+            icon="x"
+            label={t('common.close')}
+            onPress={() => onClose()}
+          />
+        </View>
+
+        <View style={styles.section}>
+          <Text variant="heading">{t('demo.scriptTitle')}</Text>
+          {script?.alertShop ? (
+            <>
+              <Text variant="body">
+                {t('demo.alertShop', { shop: script.alertShop.name })}
+              </Text>
+              {script.interest ? (
+                <Text variant="body" color="textMuted">
+                  {t('demo.pickInterest', {
+                    interest: localized(script.interest.name, locale),
+                  })}
+                </Text>
+              ) : null}
+            </>
+          ) : (
+            <Text variant="body" color="textMuted">
+              {script ? t('demo.noAlertShop') : t('common.loading')}
+            </Text>
+          )}
+        </View>
+
+        <View style={styles.section}>
+          <Text variant="heading">{t('demo.clockTitle')}</Text>
+          <Text variant="body">
+            {t('demo.clockNow', { time: formatTime(now, locale) })}
+          </Text>
+          <View style={styles.chips}>
+            {CLOCK_PRESETS.map((preset) => (
+              <Chip
+                key={preset.getTime()}
+                label={formatTime(preset, locale)}
+                selected={preset.getTime() === now.getTime()}
+                onToggle={() => setDemoTime(preset)}
+              />
+            ))}
+          </View>
+        </View>
+
+        <View style={styles.section}>
+          <Text variant="heading">{t('demo.walkTitle')}</Text>
+          <Text variant="body">
+            {t('demo.walkStep', {
+              step: demoLocation.stepIndex + 1,
+              total: demoLocation.stepCount,
+            })}
+          </Text>
+          <Button
+            label={t('demo.beforeAlert')}
+            accessibilityHint={t('demo.beforeAlertHint')}
+            disabled={beforeAlert === null}
+            onPress={() => {
+              if (beforeAlert === null) return;
+              demoLocation.jumpTo(beforeAlert);
+              onClose(() => demoLocation.step());
+            }}
+          />
+          <Button
+            variant="secondary"
+            label={t('demo.nextStep')}
+            accessibilityHint={t('demo.nextStepHint')}
+            disabled={demoLocation.atEnd}
+            onPress={() => onClose(() => demoLocation.step())}
+          />
+          <Button
+            variant="quiet"
+            icon="rotate-ccw"
+            label={t('demo.restartWalk')}
+            onPress={() => demoLocation.jumpTo(0)}
+          />
+        </View>
+
+        <View style={styles.section}>
+          <Text variant="heading">{t('demo.languageTitle')}</Text>
+          <Button
+            variant="secondary"
+            icon="globe"
+            label={t('demo.switchLanguage', { language: names[other] })}
+            onPress={() => setLocale(other)}
+          />
+        </View>
+
+        <Divider />
+
+        <View style={styles.section}>
+          <Text variant="heading">{t('demo.resetTitle')}</Text>
+          <Text variant="body" color="textMuted">
+            {t('demo.resetBody')}
+          </Text>
+          <Button
+            variant="secondary"
+            label={t('demo.reset')}
+            onPress={() => {
+              onClose();
+              startOver();
+            }}
+          />
+        </View>
+      </Screen>
+    </Modal>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.sm,
+  },
+  section: { gap: space.sm },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+});

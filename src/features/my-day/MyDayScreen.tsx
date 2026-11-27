@@ -7,6 +7,7 @@ import { planConfig } from '@/domain/detour';
 import type { Shop } from '@/domain/types';
 import { formatTime, localized } from '@/i18n/format';
 import { selectLocale, useAppStore } from '@/state/store';
+import { DemoTitle } from '@/features/demo/DemoTitle';
 import { StopControls } from './StopControls';
 import { SuggestionCard } from './SuggestionCard';
 import type { TimelineEntry } from './timeline';
@@ -23,7 +24,7 @@ export function MyDayScreen() {
   if (state.status === 'loading' || state.status === 'error') {
     return (
       <Screen>
-        <Text variant="title">{t('myDay.title')}</Text>
+        <DemoTitle>{t('myDay.title')}</DemoTitle>
         <Text variant="body" color="textMuted">
           {state.status === 'loading' ? t('common.loading') : t('common.error')}
         </Text>
@@ -33,7 +34,7 @@ export function MyDayScreen() {
   if (state.status === 'no-event') {
     return (
       <Screen>
-        <Text variant="title">{t('myDay.title')}</Text>
+        <DemoTitle>{t('myDay.title')}</DemoTitle>
         <Text variant="body">{t('myDay.noEvent')}</Text>
       </Screen>
     );
@@ -63,7 +64,7 @@ function DayContent({
       }
     >
       <View style={styles.header}>
-        <Text variant="title">{t('myDay.title')}</Text>
+        <DemoTitle>{t('myDay.title')}</DemoTitle>
         <Text variant="body" color="textMuted">
           {t('myDay.forEvent', {
             event: localized(view.event.name, locale),
