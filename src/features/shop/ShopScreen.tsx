@@ -57,7 +57,7 @@ export function ShopScreen() {
           ? t('common.error')
           : t('shop.notFound');
     return (
-      <Screen>
+      <Screen edges={['bottom']}>
         <Text variant="body">{message}</Text>
         {loaded.status === 'ready' ? (
           <Button
@@ -124,7 +124,7 @@ function ShopCard({
   };
 
   return (
-    <Screen>
+    <Screen edges={['bottom']}>
       <PhotoOrPlaceholder
         image={image}
         icon={interestIcon(interests, shop.category)}

@@ -42,7 +42,7 @@ export function MapScreen() {
           ? t('common.error')
           : t('myDay.noEvent');
     return (
-      <Screen>
+      <Screen edges={['top']}>
         <Text variant="title">{t('map.title')}</Text>
         <Text variant="body">{message}</Text>
       </Screen>
@@ -77,6 +77,7 @@ function MapContent({
 
   return (
     <Screen
+      edges={['top']}
       scroll={false}
       footer={
         actions.pending ? (
