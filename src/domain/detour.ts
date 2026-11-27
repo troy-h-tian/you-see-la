@@ -1,4 +1,5 @@
 import { walkingMinutesExact } from './geo';
+import type { WalkMinutes } from './routes';
 import type { LatLng } from './types';
 
 export const planConfig = {
@@ -13,21 +14,28 @@ function roundUp(minutes: number): number {
   return Math.max(0, Math.ceil(minutes - 0.01));
 }
 
-function routeMinutesExact(points: readonly LatLng[]): number {
+function routeMinutesExact(
+  points: readonly LatLng[],
+  walk: WalkMinutes,
+): number {
   let total = 0;
   for (let index = 1; index < points.length; index += 1) {
-    total += walkingMinutesExact(points[index - 1]!, points[index]!);
+    total += walk(points[index - 1]!, points[index]!);
   }
   return total;
 }
 
-/** Walking minutes along origin → stops → destination, rounded up once. */
+/**
+ * Walking minutes along origin → stops → destination, rounded up once. `walk` defaults to the
+ * straight-line estimate; pass a route index's minutes to use real walking times.
+ */
 export function routeMinutes(
   origin: LatLng,
   stops: readonly LatLng[],
   destination: LatLng,
+  walk: WalkMinutes = walkingMinutesExact,
 ): number {
-  return roundUp(routeMinutesExact([origin, ...stops, destination]));
+  return roundUp(routeMinutesExact([origin, ...stops, destination], walk));
 }
 
 /**
@@ -83,10 +91,11 @@ export function leaveBy(input: {
   stops: readonly LatLng[];
   destination: LatLng;
   startsAt: Date;
+  walk?: WalkMinutes;
 }): Date {
   const minutes =
     planConfig.arriveEarlyMinutes +
-    routeMinutes(input.origin, input.stops, input.destination) +
+    routeMinutes(input.origin, input.stops, input.destination, input.walk) +
     planConfig.dwellMinutes * input.stops.length;
   return new Date(input.startsAt.getTime() - minutes * 60_000);
 }

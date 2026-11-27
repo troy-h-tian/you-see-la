@@ -14,12 +14,13 @@ import { formatTime } from '@/i18n/format';
 import { selectLocale, useAppStore } from '@/state/store';
 import { MarkerBadge } from './MarkerBadge';
 import { regionFor } from './region';
+import { walkingRoutes } from './routes';
 import { StopControls } from './StopControls';
 import { UndoSnackbar } from './UndoSnackbar';
 import { useMyDay, type DayView } from './useMyDay';
 import { usePlanActions } from './usePlanActions';
 
-/** Straight dashed lines between stops: real walking routes are MVP work. */
+/** Legs with a precomputed walking route follow the streets; the rest are straight and dashed. */
 const ROUTE_WIDTH = space.xs;
 const ROUTE_DASH = [space.sm, space.sm];
 
@@ -70,6 +71,11 @@ function MapContent({
     ...view.stops.map((shop) => shop.location),
     view.venue.location,
   ];
+  const legs = route.slice(1).map((point, index) => {
+    const from = route[index]!;
+    const path = walkingRoutes.path(from, point);
+    return { points: path ?? [from, point], walking: path !== null };
+  });
   const region = regionFor([
     ...route,
     ...view.suggestions.map((stop) => stop.shop.location),
@@ -95,13 +101,13 @@ function MapContent({
             count: view.stops.length,
           })}
         >
-          {route.slice(1).map((point, index) => (
+          {legs.map((leg, index) => (
             <Polyline
               key={`leg-${index}`}
-              coordinates={[coordinate(route[index]!), coordinate(point)]}
+              coordinates={leg.points.map(coordinate)}
               strokeColor={color.text}
               strokeWidth={ROUTE_WIDTH}
-              lineDashPattern={ROUTE_DASH}
+              lineDashPattern={leg.walking ? undefined : ROUTE_DASH}
             />
           ))}
           <Marker
@@ -161,7 +167,9 @@ function MapContent({
           {t('myDay.leaveBy', { time: formatTime(view.leaveBy, locale) })}
         </Text>
         <Text variant="caption" color="textMuted">
-          {t('map.routeNote')}
+          {legs.some((leg) => leg.walking)
+            ? t('map.routeNoteWalking')
+            : t('map.routeNote')}
         </Text>
 
         <Text variant="heading">{t('myDay.stopsTitle')}</Text>

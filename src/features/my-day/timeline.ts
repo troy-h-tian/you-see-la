@@ -1,6 +1,7 @@
 // The My Day timeline, worked out from the plan with the same walking and dwell rules as leaveBy.
 import { leaveBy, planConfig, routeMinutes } from '@/domain/detour';
 import { walkingMinutesExact } from '@/domain/geo';
+import type { WalkMinutes } from '@/domain/routes';
 import type { LA28Event, LatLng, Shop, Venue } from '@/domain/types';
 
 export type TimelineEntry =
@@ -17,6 +18,8 @@ export interface TimelineInput {
   stops: readonly Shop[];
   venue: Venue;
   event: LA28Event;
+  /** Walking minutes between two points; defaults to the straight-line estimate. */
+  walk?: WalkMinutes;
 }
 
 const MINUTE = 60_000;
@@ -27,6 +30,7 @@ const MINUTE = 60_000;
  */
 export function buildTimeline(input: TimelineInput): TimelineEntry[] {
   const { now, origin, stops, venue, event } = input;
+  const walk = input.walk ?? walkingMinutesExact;
   const startsAt = new Date(event.startsAt);
   const locations = stops.map((shop) => shop.location);
   const planned = leaveBy({
@@ -34,6 +38,7 @@ export function buildTimeline(input: TimelineInput): TimelineEntry[] {
     stops: locations,
     destination: venue.location,
     startsAt,
+    walk,
   });
   const late = planned.getTime() < now.getTime();
   const departure = late ? now : planned;
@@ -44,7 +49,7 @@ export function buildTimeline(input: TimelineInput): TimelineEntry[] {
   let elapsed = 0;
   let previous = origin;
   stops.forEach((shop, index) => {
-    elapsed += walkingMinutesExact(previous, shop.location);
+    elapsed += walk(previous, shop.location);
     entries.push({
       kind: 'stop',
       shop,
@@ -58,7 +63,7 @@ export function buildTimeline(input: TimelineInput): TimelineEntry[] {
   });
 
   const totalMinutes =
-    routeMinutes(origin, locations, venue.location) +
+    routeMinutes(origin, locations, venue.location, walk) +
     planConfig.dwellMinutes * stops.length;
   entries.push({
     kind: 'arrive',

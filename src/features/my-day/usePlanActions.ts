@@ -7,7 +7,7 @@ import { useReduceMotion } from '@/design/useReduceMotion';
 import { leaveBy } from '@/domain/detour';
 import type { Shop } from '@/domain/types';
 import { formatTime } from '@/i18n/format';
-import { demoClock } from '@/location/session';
+import { appClock } from '@/location/session';
 import { selectLocale, useAppStore } from '@/state/store';
 import type { DayView } from './useMyDay';
 
@@ -53,7 +53,7 @@ export function usePlanActions(view: DayView | null) {
         {
           shopId: shop.id,
           location: shop.location,
-          addedAt: demoClock.now().toISOString(),
+          addedAt: appClock.now().toISOString(),
         },
         view.venue.location,
       );
