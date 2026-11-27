@@ -47,7 +47,7 @@ export function fixtureShop(overrides: Partial<Shop> & { id: string }): Shop {
     languagesSpoken: [],
     website: null,
     photo: null,
-    communityBoost: 0,
+    baseScore: 0,
     source: { osmId: `node/${overrides.id}`, retrievedOn: '2026-11-26' },
     reviewed: null,
     ...overrides,

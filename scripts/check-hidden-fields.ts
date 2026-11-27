@@ -1,16 +1,15 @@
 /// <reference types="node" />
-// npm run check:hidden: communityBoost is internal. It may appear only where the data is defined,
-// built or ranked, and in tests. Anywhere else it could leak into the UI, logs or copy.
+// npm run check:hidden: the community boost is internal. The app (app/, src/) never sees it: it gets a
+// rounded baseScore instead. The boost may appear only in the data pipeline, the database scripts and
+// tests (and in supabase/, which isn't bundled). Anywhere else it could leak into the UI, logs or copy.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
-const FIELD = 'communityBoost';
+const FIELDS = ['communityBoost', 'community_boost'];
 const SCANNED = ['app', 'src', 'scripts'];
 const ALLOWED = [
-  /^src\/domain\/types\.ts$/,
-  /^src\/domain\/ranking\.ts$/,
-  /^src\/data\//,
   /^scripts\/data\//,
+  /^scripts\/db\//,
   /^scripts\/check-hidden-fields\.ts$/,
   /(^|\/)__tests__\//,
   /(^|\/)__testutils__\//,
@@ -44,7 +43,8 @@ export function findHiddenFieldUses(root: string): string[] {
       readFileSync(path, 'utf8')
         .split('\n')
         .forEach((line, index) => {
-          if (line.includes(FIELD)) problems.push(`${rel}:${index + 1}`);
+          if (FIELDS.some((field) => line.includes(field)))
+            problems.push(`${rel}:${index + 1}`);
         });
     }
   }
@@ -55,10 +55,10 @@ if (process.argv[1]?.endsWith('check-hidden-fields.ts')) {
   const problems = findHiddenFieldUses(process.argv[2] ?? process.cwd());
   if (problems.length > 0) {
     console.error(
-      `check-hidden-fields: ${FIELD} is internal; only src/domain/ranking.ts may read it.`,
+      'check-hidden-fields: the community boost is internal; the app reads baseScore instead.',
     );
     for (const problem of problems) console.error(`  ${problem}`);
     process.exit(1);
   }
-  console.log(`check-hidden-fields: ${FIELD} stays internal.`);
+  console.log('check-hidden-fields: communityBoost stays internal.');
 }

@@ -7,7 +7,12 @@ import {
   ORIGIN,
   SOFI,
 } from '../__testutils__/helpers';
-import { rankingConfig, rankStops, type RankContext } from '../ranking';
+import {
+  baseScore,
+  rankingConfig,
+  rankStops,
+  type RankContext,
+} from '../ranking';
 import type { Shop } from '../types';
 
 const context = (overrides: Partial<RankContext> = {}): RankContext => ({
@@ -76,20 +81,32 @@ describe('rankStops', () => {
     const boosted = fixtureShop({
       id: 'a-boosted',
       interests: ['records'],
-      communityBoost: 1,
+      baseScore: baseScore(0, 1),
     });
     const better = fixtureShop({
       id: 'b-better',
       interests: ['records', 'vintage'],
-      communityBoost: 0,
+      baseScore: baseScore(0, 0),
     });
     expect(ids([boosted, better])).toEqual(['b-better', 'a-boosted']);
     expect(rankingConfig.boostWeight).toBeLessThan(rankingConfig.interestMatch);
   });
 
+  it('combines tags and the boost into a base score rounded to one decimal', () => {
+    expect(baseScore(0, 0)).toBe(0);
+    expect(baseScore(2, 0)).toBe(1);
+    expect(baseScore(1, 0.8)).toBe(0.8);
+    expect(baseScore(2, 0.6)).toBe(1.2);
+    expect(baseScore(0, 0.125)).toBe(0.1);
+    expect(baseScore(0, 1)).toBeLessThan(rankingConfig.interestMatch);
+  });
+
   it('breaks an otherwise equal tie with the boost', () => {
     const plain = fixtureShop({ id: 'a-plain' });
-    const boosted = fixtureShop({ id: 'b-boosted', communityBoost: 0.8 });
+    const boosted = fixtureShop({
+      id: 'b-boosted',
+      baseScore: baseScore(0, 0.8),
+    });
     expect(ids([plain, boosted])).toEqual(['b-boosted', 'a-plain']);
   });
 
@@ -97,7 +114,7 @@ describe('rankStops', () => {
     const unmatched = fixtureShop({
       id: 'unmatched',
       interests: ['coffee'],
-      communityBoost: 1,
+      baseScore: baseScore(0, 1),
     });
     expect(ids([unmatched])).toEqual([]);
     expect(
@@ -117,7 +134,7 @@ describe('rankStops', () => {
         fixtureShop({
           id: 'shop',
           tags: ['novel', 'family-owned'],
-          communityBoost: 1,
+          baseScore: baseScore(2, 1),
         }),
       ],
       context(),

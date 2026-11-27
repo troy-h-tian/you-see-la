@@ -12,7 +12,8 @@ import type {
 } from './types';
 
 /**
- * Ranking weights. Only this module reads communityBoost.
+ * Ranking weights. The app never sees the community boost itself: shops arrive with a baseScore
+ * that the database (or the import, for the bundled data) works out with baseScore() below.
  * The boost is small by design: its maximum (boostWeight) is worth less than one interest match,
  * and it only counts for a shop that already matches an interest or a quality tag.
  */
@@ -26,6 +27,16 @@ export const rankingConfig = {
   /** Shops that add more walking than this are left out. */
   maxDetourMinutes: 15,
 } as const;
+
+/**
+ * Quality tags and the boost combined, rounded to one decimal so the boost can't be read back
+ * exactly. The public_shops view in supabase/migrations computes the same number.
+ */
+export function baseScore(tagCount: number, boost: number): number {
+  const raw = tagCount * rankingConfig.qualityTag + boost * rankingConfig.boostWeight;
+  // The small nudge keeps halves rounding up, as Postgres does, despite floating-point error.
+  return Math.round(raw * 10 + 1e-9) / 10;
+}
 
 export interface RankContext {
   /** The visitor's chosen interests. */
@@ -105,8 +116,7 @@ export function rankStops(
 
     const score =
       matched.length * rankingConfig.interestMatch +
-      shop.tags.length * rankingConfig.qualityTag +
-      shop.communityBoost * rankingConfig.boostWeight -
+      shop.baseScore -
       insertion.addedMinutes * rankingConfig.detourPenaltyPerMinute -
       (status === 'unknown' ? rankingConfig.unknownHoursPenalty : 0);
 
