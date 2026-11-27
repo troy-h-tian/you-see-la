@@ -23,12 +23,15 @@
     "data:check": "tsx scripts/validate-data.ts",
     "check:hidden": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-hidden-fields.ts",
     "test:coverage": "jest --runInBand --coverage",
-    "check:i18n": "tsx scripts/check-i18n.ts"
+    "check:i18n": "tsx scripts/check-i18n.ts",
+    "db:test": "bash scripts/db/test.sh",
+    "db:seed": "tsx scripts/seed/build-seed.ts && tsx scripts/seed/seed-hosted.ts"
   },
   "dependencies": {
     "@expo-google-fonts/archivo": "^0.4.2",
     "@expo-google-fonts/ibm-plex-sans": "^0.4.1",
     "@expo/vector-icons": "^15.0.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.0.0",
     "expo-asset": "~58.0.21",
     "expo-constants": "~58.0.16",
@@ -81,6 +84,9 @@
         "functions": 90,
         "lines": 90
       }
-    }
+    },
+    "setupFiles": [
+      "<rootDir>/tests/setup.ts"
+    ]
   }
 }
