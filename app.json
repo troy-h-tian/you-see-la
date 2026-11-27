@@ -2,8 +2,23 @@
   "expo": {
     "name": "You See LA",
     "slug": "you-see-la",
+    "version": "0.1.0",
     "scheme": "youseela",
-    "plugins": ["expo-router"],
+    "runtimeVersion": { "policy": "sdkVersion" },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "You See LA uses your location while the app is open, to show how far shops are and when one is close. It stays on your phone.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false,
+          "motionUsagePermission": false,
+          "isIosBackgroundLocationEnabled": false,
+          "isAndroidBackgroundLocationEnabled": false
+        }
+      ]
+    ],
     "platforms": ["ios", "android"]
   }
 }
