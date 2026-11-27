@@ -19,3 +19,17 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run test:git
+
+  database:
+    # The migrations' pgTAP tests and the end-to-end tests against them (npm run db:test). The
+    # runner image ships PostgreSQL 16; pgTAP comes from apt.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-16-pgtap
+      - run: npm ci
+      - run: npm run db:test

@@ -80,3 +80,14 @@ Run these on a phone outside the demo walk, after **Get started**.
 | 4.7 | With the backend set up, open a shop card far from it                 | **I went** is off, with "You can check in once you're at the shop."                                   | ☐   | ☐       |
 | 4.8 | At the shop, **I went**, then **I went** again                        | "Thanks. We counted your visit.", then "You already checked in here today."                           | ☐   | ☐       |
 | 4.9 | Demo controls while on real location                                  | They say the app follows this phone; a clock or walk button switches back to the demo walk.           | ☐   | ☐       |
+
+## 5. Pilot build
+
+Run these on the published pilot update (docs/PILOT.md), not a development build, with the backend set up.
+
+| #   | Step                                                                            | Expected                                                                                                                               | iOS | Android |
+| --- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --- | ------- |
+| 5.1 | Install Expo Go and scan the flyer's code, following only the flyer             | The app opens on the welcome screen, then reaches My Day.                                                                              | ☐   | ☐       |
+| 5.2 | You tab, **Privacy**                                                            | Your privacy, with location, I went, what we count, how long we keep it, what we never collect and who stores it. Back returns to You. | ☐   | ☐       |
+| 5.3 | Open the app, add a stop, remove it, then check `pilot.daily` in the SQL editor | Today's row counts one more visitor, one stop added and one removed.                                                                   | ☐   | ☐       |
+| 5.4 | Unpublish a test shop in the dashboard, then close and reopen the app           | The shop is gone from My Day and Map. Publish it again afterwards.                                                                     | ☐   | ☐       |

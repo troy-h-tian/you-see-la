@@ -13,10 +13,7 @@ const stopIds = (state: AppState) =>
   new Set(state.plan?.stops.map((stop) => stop.shopId) ?? []);
 
 /** Events for one state change. Starting a new plan or starting over removes nothing by hand. */
-export function eventsForChange(
-  state: AppState,
-  previous: AppState,
-): AppEvent[] {
+function eventsForChange(state: AppState, previous: AppState): AppEvent[] {
   const events: AppEvent[] = [];
   if (state.onboardingComplete && !previous.onboardingComplete)
     events.push({ name: 'onboarding_complete' });
