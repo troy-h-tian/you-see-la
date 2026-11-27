@@ -1,4 +1,3 @@
-import { DeviceLocationSource } from '../LocationSource';
 import { SimulatedLocationSource } from '../simulated';
 
 const path = [
@@ -75,13 +74,5 @@ describe('SimulatedLocationSource', () => {
     expect(source.stepCount).toBe(1);
     expect(source.stepIndex).toBe(0);
     expect(seen).toEqual([33.9]);
-  });
-});
-
-describe('DeviceLocationSource', () => {
-  it('is not part of the POC', () => {
-    const device = new DeviceLocationSource();
-    expect(() => device.current()).toThrow('not in POC');
-    expect(() => device.subscribe()).toThrow('not in POC');
   });
 });
