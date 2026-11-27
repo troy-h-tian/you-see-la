@@ -24,7 +24,7 @@ select is(array(
   from pg_proc p join pg_namespace n on n.oid = p.pronamespace
   where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute')
   order by 1
-), array['owner_add_photo', 'owner_page', 'owner_set_hours', 'owner_set_today', 'owner_suggest_pick', 'record_checkin'],
+), array['owner_add_photo', 'owner_page', 'owner_set_hours', 'owner_set_today', 'owner_suggest_pick', 'record_checkin', 'record_event'],
   'anon can call the check-in and the owner-link functions, and nothing else');
 
 select is(array(
@@ -32,7 +32,7 @@ select is(array(
   from pg_proc p join pg_namespace n on n.oid = p.pronamespace
   where n.nspname = 'public' and has_function_privilege('authenticated', p.oid, 'execute')
   order by 1
-), array['owner_add_photo', 'owner_page', 'owner_set_hours', 'owner_set_today', 'owner_suggest_pick', 'record_checkin'],
+), array['owner_add_photo', 'owner_page', 'owner_set_hours', 'owner_set_today', 'owner_suggest_pick', 'record_checkin', 'record_event'],
   'so can a signed-in user, and nothing else');
 
 select is(array(
