@@ -12,10 +12,10 @@ export class SimulatedLocationSource implements LocationSource {
   private index = 0;
   private timer: ReturnType<typeof setTimeout> | null = null;
   private readonly listeners = new Set<(position: LatLng) => void>();
+  private path: readonly PathPoint[];
 
-  constructor(private readonly path: readonly PathPoint[]) {
-    if (path.length === 0)
-      throw new Error('SimulatedLocationSource needs at least one point');
+  constructor(path: readonly PathPoint[]) {
+    this.path = checked(path);
   }
 
   current(): LatLng {
@@ -35,6 +35,28 @@ export class SimulatedLocationSource implements LocationSource {
 
   get atEnd(): boolean {
     return this.index === this.path.length - 1;
+  }
+
+  /** Where on the path the walk is, counting from 0. */
+  get stepIndex(): number {
+    return this.index;
+  }
+
+  get stepCount(): number {
+    return this.path.length;
+  }
+
+  /** Swaps in another walk and starts it from its first point. */
+  setPath(path: readonly PathPoint[]): void {
+    this.path = checked(path);
+    this.reset();
+  }
+
+  /** Moves straight to a point on the path, clamped to its ends. */
+  jumpTo(index: number): void {
+    this.pause();
+    this.index = Math.min(Math.max(0, index), this.path.length - 1);
+    this.emit();
   }
 
   /** Moves to the next point. Returns false at the end of the path. */
@@ -77,4 +99,10 @@ export class SimulatedLocationSource implements LocationSource {
     const position = this.current();
     for (const listener of this.listeners) listener(position);
   }
+}
+
+function checked(path: readonly PathPoint[]): readonly PathPoint[] {
+  if (path.length === 0)
+    throw new Error('SimulatedLocationSource needs at least one point');
+  return path;
 }
