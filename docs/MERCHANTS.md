@@ -6,7 +6,7 @@ How the team signs up owners in person, gives each a private link, and checks wh
 
 - **Live at once:** set their usual weekly hours, close for today, or set different hours for today.
 - **After the team checks it:** their owner's pick (one line, up to 280 characters) and a photo.
-- **See this week:** how many visitors checked in at their shop. How many added them to their day comes with the anonymous counts in P13. A corridor total appears only when 5 or more shops had check-ins that week, so no other single shop's number can be worked out.
+- **See this week:** how many visitors checked in at their shop, and how many added it to their day (from the anonymous counts in docs/PRIVACY.md). A corridor total appears only when 5 or more shops had check-ins that week, so no other single shop's number can be worked out.
 
 The page lists what the open-data import left empty (hours, pick, photo) first.
 
