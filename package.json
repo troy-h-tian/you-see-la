@@ -25,7 +25,8 @@
     "test:coverage": "jest --runInBand --coverage",
     "check:i18n": "tsx scripts/check-i18n.ts",
     "db:test": "bash scripts/db/test.sh",
-    "db:seed": "tsx scripts/seed/build-seed.ts && tsx scripts/seed/seed-hosted.ts"
+    "db:seed": "tsx scripts/seed/build-seed.ts && tsx scripts/seed/seed-hosted.ts",
+    "routes:precompute": "tsx scripts/precompute-routes.ts"
   },
   "dependencies": {
     "@expo-google-fonts/archivo": "^0.4.2",
@@ -35,10 +36,12 @@
     "expo": "~58.0.0",
     "expo-asset": "~58.0.21",
     "expo-constants": "~58.0.16",
+    "expo-crypto": "~58.0.8",
     "expo-font": "~58.0.12",
     "expo-haptics": "~58.0.8",
     "expo-linking": "~58.0.17",
     "expo-localization": "~58.0.5",
+    "expo-location": "~58.0.22",
     "expo-router": "~58.0.32",
     "expo-status-bar": "~58.0.5",
     "i18next": "^27.2.9",
