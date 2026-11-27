@@ -2,7 +2,8 @@
 # npm run db:test: applies supabase/migrations to a throwaway local Postgres, runs the pgTAP tests in
 # supabase/tests/database, then seeds the fixture shops and checks the app reads the same shops
 # from the database as from the bundled JSON, and plays an owner end to end through the owner
-# page's client and the app's own repository (tests/ownerLinks.e2e.test.ts).
+# page's client and the app's own repository (tests/ownerLinks.e2e.test.ts), and checks the
+# pilot's events and unpublishing (tests/pilot.e2e.test.ts).
 #
 # With the Supabase CLI and Docker, `supabase test db` runs the same pgTAP files. This script is
 # for machines without Docker: it needs Postgres 15 or later (initdb, pg_ctl, psql) and pgTAP.
@@ -53,7 +54,7 @@ rows="$work/public_shops.json"
 "${psql[@]}" -t -A -c "set role anon; select coalesce(json_agg(p order by p.id), '[]') from public.public_shops p" >"$rows"
 npx tsx "$root/scripts/db/compare.ts" "$rows" "$root/src/data/__fixtures__/shops.json"
 e2e=0
-e2e_output="$(OWNER_E2E_PSQL="${psql[*]}" npx jest --runInBand --verbose "$root/tests/ownerLinks.e2e.test.ts" 2>&1)" || e2e=1
-grep -E "✓|✕|Tests:" <<<"$e2e_output" | sed 's|^ *|db:test: owner e2e: |'
-[ "$e2e" = 0 ] || { echo "$e2e_output" | tail -40; echo "db:test: the owner end-to-end test failed" >&2; exit 1; }
+e2e_output="$(OWNER_E2E_PSQL="${psql[*]}" npx jest --runInBand --verbose "$root/tests/ownerLinks.e2e.test.ts" "$root/tests/pilot.e2e.test.ts" 2>&1)" || e2e=1
+grep -E "✓|✕|Tests:" <<<"$e2e_output" | sed 's|^ *|db:test: e2e: |'
+[ "$e2e" = 0 ] || { echo "$e2e_output" | tail -40; echo "db:test: an end-to-end test failed" >&2; exit 1; }
 echo "db:test: passed"
