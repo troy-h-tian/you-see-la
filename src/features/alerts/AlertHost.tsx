@@ -1,6 +1,8 @@
 // Watches the visitor's position and shows the nearby alert whenever shouldAlert picks a shop.
+// Alerts are in-app only: they show while the app is open and in front, never in the background.
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import { useLoaded } from '@/data/hooks';
 import {
   eventRepository,
@@ -13,7 +15,7 @@ import type { Clock } from '@/domain/clock';
 import { distanceMeters } from '@/domain/geo';
 import type { LatLng } from '@/domain/types';
 import type { LocationSource } from '@/location/LocationSource';
-import { demoClock, demoLocation } from '@/location/session';
+import { appClock, appLocation } from '@/location/session';
 import { selectPlan, useAppStore } from '@/state/store';
 import { NearbySheet, type NearbyAlert } from './NearbySheet';
 
@@ -30,8 +32,8 @@ async function loadAll() {
 type Data = Awaited<ReturnType<typeof loadAll>>;
 
 export function AlertHost({
-  location = demoLocation,
-  clock = demoClock,
+  location = appLocation,
+  clock = appClock,
 }: {
   location?: LocationSource;
   clock?: Clock;
@@ -48,7 +50,7 @@ export function AlertHost({
 
   useEffect(() => {
     const check = (position: LatLng) => {
-      if (!data.current) return;
+      if (!data.current || AppState.currentState === 'background') return;
       const state = useAppStore.getState();
       const now = clock.now();
       const shop = shouldAlert(position, now, data.current.shops, {
