@@ -46,6 +46,35 @@ describe('SimulatedLocationSource', () => {
 
   it('needs a path', () => {
     expect(() => new SimulatedLocationSource([])).toThrow(/at least one point/);
+    expect(() => new SimulatedLocationSource(path).setPath([])).toThrow(
+      /at least one point/,
+    );
+  });
+
+  it('jumps to a point, clamped to the ends of the path', () => {
+    const source = new SimulatedLocationSource(path);
+    const seen: number[] = [];
+    source.subscribe((position) => seen.push(position.lat));
+    source.jumpTo(2);
+    expect(source.stepIndex).toBe(2);
+    source.jumpTo(99);
+    expect(source.atEnd).toBe(true);
+    source.jumpTo(-1);
+    expect(source.stepIndex).toBe(0);
+    expect(seen).toEqual([34.002, 34.002, 34]);
+  });
+
+  it('swaps in a new path from its start', () => {
+    const source = new SimulatedLocationSource(path);
+    source.step();
+    const seen: number[] = [];
+    source.subscribe((position) => seen.push(position.lat));
+    source.setPath([
+      { position: { lat: 33.9, lng: -118.3 }, offsetSeconds: 0 },
+    ]);
+    expect(source.stepCount).toBe(1);
+    expect(source.stepIndex).toBe(0);
+    expect(seen).toEqual([33.9]);
   });
 });
 

@@ -1,0 +1,87 @@
+// The live demo's script: where the walk goes, which shop alerts on the way, and the clock presets.
+// Everything is picked from the shop data, so the demo uses real records, never invented ones.
+import { alertConfig } from '@/domain/alerts';
+import { detourMinutes } from '@/domain/detour';
+import { distanceMeters, walkingMinutesExact } from '@/domain/geo';
+import { openStatusAt } from '@/domain/hours';
+import type { LatLng, Shop } from '@/domain/types';
+import type { PathPoint } from '@/location/simulated';
+
+/** Spacing of walk steps. Under the alert radius, so a step can't jump past the alert shop. */
+export const STEP_METERS = alertConfig.radiusMeters - 20;
+
+/** Clock presets in the demo panel, as Los Angeles times on the demo day. */
+export const CLOCK_PRESETS = ['12:00', '15:00', '17:00'] as const;
+
+export interface DemoScript {
+  /** The shop the walk passes, or null when no shop with hours is open on the way. */
+  alertShop: Shop | null;
+  path: PathPoint[];
+  /** The last step before the alert shop is in range, or null without an alert shop. */
+  beforeAlertStep: number | null;
+}
+
+/**
+ * The alert shop: hours listed (so the demo shows the full card), open at the demo start,
+ * and the least extra walking on the way to the venue. Ties go to the lower id.
+ */
+export function pickAlertShop(
+  shops: readonly Shop[],
+  origin: LatLng,
+  venue: LatLng,
+  at: Date,
+): Shop | null {
+  const candidates = shops
+    .filter((shop) => shop.hours && openStatusAt(shop.hours, at) === 'open')
+    .map((shop) => ({
+      shop,
+      extra: detourMinutes(origin, venue, shop.location),
+    }))
+    .sort((a, b) => a.extra - b.extra || a.shop.id.localeCompare(b.shop.id));
+  return candidates[0]?.shop ?? null;
+}
+
+/** Evenly spaced steps along each leg, timed at walking pace. */
+export function walkPath(stops: readonly LatLng[]): PathPoint[] {
+  const path: PathPoint[] = [{ position: stops[0]!, offsetSeconds: 0 }];
+  let seconds = 0;
+  for (let leg = 1; leg < stops.length; leg += 1) {
+    const from = stops[leg - 1]!;
+    const to = stops[leg]!;
+    const steps = Math.max(
+      1,
+      Math.ceil(distanceMeters(from, to) / STEP_METERS),
+    );
+    const stepSeconds = (walkingMinutesExact(from, to) * 60) / steps;
+    for (let step = 1; step <= steps; step += 1) {
+      seconds += stepSeconds;
+      path.push({
+        position: {
+          lat: from.lat + ((to.lat - from.lat) * step) / steps,
+          lng: from.lng + ((to.lng - from.lng) * step) / steps,
+        },
+        offsetSeconds: Math.round(seconds),
+      });
+    }
+  }
+  return path;
+}
+
+export function demoScript(
+  shops: readonly Shop[],
+  origin: LatLng,
+  venue: LatLng,
+  at: Date,
+): DemoScript {
+  const alertShop = pickAlertShop(shops, origin, venue, at);
+  const path = walkPath(
+    alertShop ? [origin, alertShop.location, venue] : [origin, venue],
+  );
+  if (!alertShop) return { alertShop, path, beforeAlertStep: null };
+  const inRange = path.findIndex(
+    (point) =>
+      distanceMeters(point.position, alertShop.location) <=
+      alertConfig.radiusMeters,
+  );
+  return { alertShop, path, beforeAlertStep: Math.max(0, inRange - 1) };
+}
