@@ -45,7 +45,7 @@ export function formatTime(minutes: number): string {
   return `${String(Math.floor(inDay / 60)).padStart(2, '0')}:${String(inDay % 60).padStart(2, '0')}`;
 }
 
-export function periodToForm(period: Period): PeriodForm {
+function periodToForm(period: Period): PeriodForm {
   return {
     open: formatTime(period.open),
     close: formatTime(period.close),
@@ -55,7 +55,7 @@ export function periodToForm(period: Period): PeriodForm {
   };
 }
 
-export function dayToForm(periods: readonly Period[] | null): DayForm {
+function dayToForm(periods: readonly Period[] | null): DayForm {
   if (periods === null) return { closed: false, periods: [emptyPeriod()] };
   return periods.length === 0
     ? { closed: true, periods: [emptyPeriod()] }

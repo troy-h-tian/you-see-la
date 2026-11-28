@@ -4,7 +4,7 @@ Every shop in the app comes from open data. Nobody types in a shop, an owner, a 
 
 ## Status
 
-The live download has not run yet. The build machine that wrote the pipeline could not reach `overpass-api.de` or `data.lacity.org` (its network blocks them), so `src/data/shops.json` ships empty and the app shows no shops until someone runs the steps under "Rerun the pipeline" on a normal connection. Everything else (the builder, the importer, the checks) is tested offline against the hand-made samples in `src/data/__fixtures__/raw/`.
+The first live download ran on 2026-11-28 (`data/raw/osm-2026-11-28.json`, `data/raw/lacity-2026-11-28.csv`), and `src/data/shops.json` holds the rows the team kept when reviewing `data/candidates.csv`. The builder, the importer and the checks are also tested offline against the hand-made samples in `src/data/__fixtures__/raw/`.
 
 ## Sources
 
@@ -17,11 +17,12 @@ Google Maps, Google Places and Yelp are off-limits: no API, no scraping, no copy
 
 ### Terms we follow
 
-These could not be rechecked online when the pipeline was written, because both hosts were unreachable from the build machine. Recheck them before the first real run and update this section.
+Rechecked on the live pages on 2026-11-28, before the first real run.
 
-- Overpass: one query per run, a descriptive User-Agent (`scripts/data/config.ts`), and a server-side timeout. The public instance asks for well under 10,000 queries and 1 GB a day per user; we make one small query per run. The app never calls Overpass, and neither do the tests.
-- Socrata: anonymous requests are throttled but free. We make one request per run.
-- OpenStreetMap attribution: "© OpenStreetMap contributors", linked to https://www.openstreetmap.org/copyright where a link fits.
+- Overpass ([wiki.openstreetmap.org/wiki/Overpass_API](https://wiki.openstreetmap.org/wiki/Overpass_API)): the main `overpass-api.de` instance allows no more than 10,000 queries and 1 GB a day, says regular use should stay under 100 queries and 10 MB a day, asks for a User-Agent or Referer that identifies the app, and asks clients to wait 30 seconds after a 429 or 406. We make one small query per run, with a descriptive User-Agent (`scripts/data/config.ts`) and a server-side timeout. The app never calls Overpass, and neither do the tests.
+- Socrata ([dev.socrata.com/docs/app-tokens.html](https://dev.socrata.com/docs/app-tokens.html)): requests without an app token share a per-IP pool with a lower throttling limit and get a 429 when throttled. Free, no token needed for one request per run.
+- LA City "Listing of Active Businesses" (`6rrh-rzua`): the dataset metadata (`data.lacity.org/api/views/6rrh-rzua.json`) lists Creative Commons 1.0 Universal, a public domain dedication (CC0).
+- OpenStreetMap ([openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)): ODbL, credited to the OpenStreetMap Foundation. Reusers must display the attribution notice and make clear the data is under the ODbL. We show "© OpenStreetMap contributors", linked to https://www.openstreetmap.org/copyright where a link fits.
 
 ## The corridor
 
@@ -123,8 +124,8 @@ A shop photo is allowed only when the owner provided it or the team took it with
 ## Interests, venues and events
 
 - `src/data/interests.json`: 16 interests in three groups, food, shopping and experiences, chosen to match what the corridor's OpenStreetMap tags can support. Each has English and Spanish names and a Feather icon name.
-- `src/data/venues.json`: SoFi Stadium and the Kia Forum. Their coordinates are approximate and should be checked against their OpenStreetMap entries on the first real run.
-- `src/data/events.json`: one demo event, the first night of swimming finals at SoFi Stadium (called "2028 Stadium" during the Games) on July 22, 2028 at 6 p.m. The time comes from a published LA28 swimming schedule report, since la28.org was unreachable. Recheck it against the official schedule.
+- `src/data/venues.json`: SoFi Stadium and the Kia Forum. Checked against their OpenStreetMap ways on 2026-11-28 (SoFi Stadium 22 m from the way's center, Kia Forum 11 m). The K Line stations in `src/location/areas.ts` use their OpenStreetMap station nodes, checked the same day.
+- `src/data/events.json`: one demo event, the first night of swimming finals at SoFi Stadium (called "2028 Stadium" during the Games) on July 22, 2028 at 6 p.m. Checked on 2026-11-28 against the official LA28 competition schedule by event (la28.org, the PDF uploaded 12 November 2025): session SWM02, Saturday July 22, Final, 18:00 to 20:00 at 2028 Stadium, Inglewood.
 
 ## What `npm run data:check` checks
 

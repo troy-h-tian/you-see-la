@@ -52,7 +52,7 @@ Data
 - Never invent businesses, owners, quotes, hours, prices or reviews. Shop data comes only from the open-data import (OpenStreetMap, LA City business listings) or from the team, through docs/DATA.md. A missing field stays null; never fill it with a guess. Google Maps/Places and Yelp are off-limits: no API, no scraping.
 - The app credits its data sources ("© OpenStreetMap contributors") wherever shop details are shown.
 - Test fixtures live in src/data/__fixtures__ and are obviously fake ("Fixture Records Co.").
-- communityBoost is internal. Only src/domain/ranking.ts may read it. Never render it, log it, or refer to it in copy.
+- communityBoost is internal. Only the import, the seed scripts and the database's base score may handle it; no app code, screen, log or copy may read or show it.
 Code
 - TypeScript strict. No `any`. No `@ts-ignore`/`@ts-expect-error` without a comment saying why.
 - No speculative abstractions, unused exports, commented-out code, or comments that restate the code.

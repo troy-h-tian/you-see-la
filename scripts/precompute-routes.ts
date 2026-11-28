@@ -16,7 +16,7 @@ import { START_AREAS } from '../src/location/areas';
 import { USER_AGENT } from './data/config';
 
 /** OSRM ignores the profile name in the path; the routed-foot server always routes on foot. */
-export const ROUTER_URL =
+const ROUTER_URL =
   'https://routing.openstreetmap.de/routed-foot/route/v1/driving';
 export const ROUTES_SOURCE =
   'FOSSGIS routing (OSRM), © OpenStreetMap contributors';
@@ -154,7 +154,7 @@ export async function precomputeRoutes({
 }
 
 /** The shops in the bundle, the venues and the start points. */
-export function corridorLocations(read: (path: string) => unknown): LatLng[] {
+function corridorLocations(read: (path: string) => unknown): LatLng[] {
   const shops = z.array(shopSchema).parse(read('src/data/shops.json'));
   const venues = z.array(venueSchema).parse(read('src/data/venues.json'));
   return [

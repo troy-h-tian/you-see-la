@@ -76,8 +76,12 @@ describe('validateData', () => {
   });
 
   it('warns about a short shop list', () => {
+    const shops = JSON.parse(
+      readFileSync(join(dataDir, 'shops.json'), 'utf8'),
+    ) as unknown[];
+    writeFileSync(join(dir, 'shops.json'), JSON.stringify(shops.slice(0, 1)));
     expect(
-      validateData(dataDir, process.cwd()).warnings.some((warning) =>
+      validateData(dir, process.cwd()).warnings.some((warning) =>
         warning.includes('aim for 15'),
       ),
     ).toBe(true);

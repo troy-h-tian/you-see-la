@@ -5,7 +5,7 @@ export const MAX_SIDE = 1600;
 export const MAX_BYTES = 1024 * 1024;
 const QUALITIES = [0.85, 0.75, 0.6, 0.45];
 
-export function fitWithin(width: number, height: number, maxSide = MAX_SIDE) {
+function fitWithin(width: number, height: number, maxSide = MAX_SIDE) {
   const scale = Math.min(1, maxSide / Math.max(width, height));
   return {
     width: Math.round(width * scale),

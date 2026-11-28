@@ -1,6 +1,5 @@
 // Starting points for visitors who pick their area by hand: the K Line stations on the corridor.
-// Coordinates are approximate (the station entrances, to about 100 m). Check them against
-// OpenStreetMap on the first real data run, as for the venues.
+// Coordinates are the stations' OpenStreetMap nodes, checked 2026-11-28.
 import type { LatLng } from '../domain/types';
 
 export interface StartArea {
@@ -14,7 +13,7 @@ export const START_AREAS: readonly StartArea[] = [
   {
     id: 'expo-crenshaw',
     name: 'Expo/Crenshaw',
-    location: { lat: 34.0224, lng: -118.3351 },
+    location: { lat: 34.022, lng: -118.3349 },
   },
   {
     id: 'mlk',
@@ -24,7 +23,7 @@ export const START_AREAS: readonly StartArea[] = [
   {
     id: 'leimert-park',
     name: 'Leimert Park',
-    location: { lat: 34.0039, lng: -118.3317 },
+    location: { lat: 34.0046, lng: -118.3327 },
   },
   {
     id: 'hyde-park',
@@ -34,16 +33,16 @@ export const START_AREAS: readonly StartArea[] = [
   {
     id: 'fairview-heights',
     name: 'Fairview Heights',
-    location: { lat: 33.9746, lng: -118.3339 },
+    location: { lat: 33.9752, lng: -118.3363 },
   },
   {
     id: 'downtown-inglewood',
     name: 'Downtown Inglewood',
-    location: { lat: 33.9664, lng: -118.3516 },
+    location: { lat: 33.9673, lng: -118.3514 },
   },
   {
     id: 'westchester-veterans',
     name: 'Westchester/Veterans',
-    location: { lat: 33.9617, lng: -118.3757 },
+    location: { lat: 33.962, lng: -118.3746 },
   },
 ];

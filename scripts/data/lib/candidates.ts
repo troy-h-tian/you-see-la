@@ -114,7 +114,7 @@ export function readLacity(
   }));
 }
 
-export function readChainList(text: string): Set<string> {
+function readChainList(text: string): Set<string> {
   return new Set(
     text
       .split('\n')

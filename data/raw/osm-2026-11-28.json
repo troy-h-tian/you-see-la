@@ -1,0 +1,7388 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-11-28T19:24:33Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 358852692,
+   "lat": 33.9735751,
+   "lon": -118.3580275,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "811",
+    "addr:postcode": "90302-3641",
+    "addr:state": "CA",
+    "addr:street": "North La Brea Avenue",
+    "brand": "Dollar Tree",
+    "brand:wikidata": "Q5289230",
+    "check_date": "2024-07-11",
+    "ele": "37",
+    "name": "Dollar Tree",
+    "opening_hours": "Mo-Sa 08:00-22:00; Su 08:00-21:00",
+    "phone": "+1 310-981-5082",
+    "ref": "4995",
+    "shop": "variety_store",
+    "website": "https://www.dollartree.com/locations/ca/inglewood/4995/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1474999158,
+   "lat": 33.9884672,
+   "lon": -118.3312536,
+   "tags": {
+    "alt_name": "Kentucky Fried Chicken",
+    "amenity": "fast_food",
+    "brand": "KFC",
+    "brand:wikidata": "Q524757",
+    "cuisine": "chicken",
+    "name": "KFC",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1474999167,
+   "lat": 33.9883918,
+   "lon": -118.3304291,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5850",
+    "addr:postcode": "90043-2434",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "amenity": "fast_food",
+    "brand": "Burger King",
+    "brand:wikidata": "Q177054",
+    "cuisine": "burger",
+    "delivery": "yes",
+    "drive_through": "yes",
+    "internet_access": "wlan",
+    "name": "Burger King",
+    "opening_hours": "Mo 06:30-20:00; Tu-Su 07:00-20:00",
+    "phone": "+1 323-294-5404",
+    "ref": "5658",
+    "takeaway": "yes",
+    "website": "https://www.bk.com/store-locator/store/restaurant_3169"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1713512773,
+   "lat": 34.0225641,
+   "lon": -118.3719791,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3562",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "South La Cienega Boulevard",
+    "amenity": "fast_food",
+    "brand": "Taco Bell",
+    "brand:wikidata": "Q752941",
+    "cuisine": "tex-mex",
+    "name": "Taco Bell",
+    "opening_hours": "Mo-We 09:00-24:00; Th-Fr 09:00-01:00; Sa 10:00-01:00; Su 10:00-24:00",
+    "phone": "+1 323-954-9747",
+    "takeaway": "yes",
+    "website": "https://locations.tacobell.com/ca/los-angeles/3562-s-la-cienega-blvd.html"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1713512776,
+   "lat": 34.0228211,
+   "lon": -118.3719315,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3560",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "South La Cienega",
+    "addr:unit": "C",
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:wikidata": "Q244457",
+    "cuisine": "sandwich",
+    "name": "Subway",
+    "opening_hours": "Mo-Sa 09:00-21:00; Su 10:00-20:30",
+    "phone": "+1 323-954-7129",
+    "takeaway": "yes",
+    "website": "https://restaurants.subway.com/united-states/ca/los-angeles/3560-s-la-cienega"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1713512780,
+   "lat": 34.0240091,
+   "lon": -118.3727676,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3501",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "South La Cienega Boulevard",
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:website": "https://www.mcdonalds.com/",
+    "brand:wikidata": "Q38076",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "internet_access": "wlan",
+    "name": "McDonald's",
+    "opening_hours": "04:00-01:00",
+    "phone": "+1 310-845-9674",
+    "takeaway": "yes",
+    "website": "https://www.mcdonalds.com/us/en-us/location/25492.html"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1770936653,
+   "lat": 34.0251853,
+   "lon": -118.3723804,
+   "tags": {
+    "brand": "See's Candies",
+    "brand:wikidata": "Q2103510",
+    "name": "See's Candies Factory Shop",
+    "shop": "confectionery"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1805615197,
+   "lat": 33.9712585,
+   "lon": -118.378227,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "7360",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "La Tijera Boulevard",
+    "amenity": "fast_food",
+    "brand": "Wendy's",
+    "brand:wikidata": "Q550258",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "name": "Wendy's",
+    "opening_hours": "Mo-We 07:00-22:00; Th-Sa 06:30-22:00; Su 07:00-22:00",
+    "opening_hours:drive_through": "Mo-Su 06:30-01:00",
+    "phone": "+1 310-645-8396",
+    "takeaway": "yes",
+    "website": "https://locations.wendys.com/united-states/ca/los-angeles/7360-la-tijera-blvd"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1873215292,
+   "lat": 33.9590355,
+   "lon": -118.3712673,
+   "tags": {
+    "brand": "CarMax",
+    "brand:wikidata": "Q5037190",
+    "name": "CarMax",
+    "second_hand": "only",
+    "shop": "car",
+    "website": "https://www.carmax.com/stores/7810"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1873215296,
+   "lat": 33.9602413,
+   "lon": -118.377844,
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Yoshinoya",
+    "brand:en": "Yoshinoya",
+    "brand:wikidata": "Q776272",
+    "cuisine": "beef_bowl",
+    "name": "Yoshinoya",
+    "name:en": "Yoshinoya",
+    "name:ja": "吉野家",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1873215316,
+   "lat": 33.9602858,
+   "lon": -118.3784235,
+   "tags": {
+    "addr:housenumber": "5569",
+    "addr:postcode": "90045",
+    "addr:street": "West Manchester Avenue",
+    "amenity": "fast_food",
+    "cuisine": "burger",
+    "name": "Classic Grill",
+    "source": "local_knowledge"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1957066983,
+   "lat": 33.9594302,
+   "lon": -118.3790367,
+   "tags": {
+    "addr:housenumber": "5606",
+    "addr:postcode": "90045",
+    "addr:street": "West Manchester Avenue",
+    "amenity": "fast_food",
+    "cuisine": "mexican",
+    "name": "Maria's Tortillas",
+    "source": "local_knowledge"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1957070761,
+   "lat": 33.9603596,
+   "lon": -118.3782255,
+   "tags": {
+    "addr:housenumber": "5565",
+    "addr:postcode": "90045",
+    "addr:street": "West Manchester Avenue",
+    "amenity": "fast_food",
+    "cuisine": "chinese",
+    "name": "1st Wok",
+    "source": "local_knowledge"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1957430762,
+   "lat": 33.9601892,
+   "lon": -118.3781174,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5545",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Avenue",
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:wikidata": "Q244457",
+    "cuisine": "sandwich",
+    "name": "Subway",
+    "opening_hours": "Mo-Fr 07:00-21:00; Sa-Su 09:00-20:00",
+    "phone": "+1 310-670-0014",
+    "source": "local_knowledge",
+    "takeaway": "yes",
+    "website": "https://restaurants.subway.com/united-states/ca/los-angeles/5545-w-manchester-ave"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1957445017,
+   "lat": 33.969847,
+   "lon": -118.3796122,
+   "tags": {
+    "addr:housenumber": "7420",
+    "addr:postcode": "90045",
+    "addr:street": "La Tijera Boulevard",
+    "amenity": "restaurant",
+    "cuisine": "steak_house",
+    "name": "Buggy Whip",
+    "source": "local_knowledge",
+    "website": "http://www.buggywhipsteakhouse.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2687982822,
+   "lat": 33.9775246,
+   "lon": -118.3720816,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5305",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "West Centinela Avenue",
+    "alt_name": "Jamba Juice",
+    "amenity": "fast_food",
+    "branch": "Ladera Heights",
+    "brand": "Jamba",
+    "brand:wikidata": "Q3088784",
+    "cuisine": "juice",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "name": "Jamba",
+    "opening_hours": "09:00-17:00",
+    "outdoor_seating": "yes",
+    "phone": "+1 310-649-2950",
+    "takeaway": "yes",
+    "website": "https://locations.jamba.com/ca/los-angeles/5305-w-centinela-ave"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2687982826,
+   "lat": 34.0212038,
+   "lon": -118.3563143,
+   "tags": {
+    "name": "Rodeo Cleaners",
+    "shop": "dry_cleaning"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2687983137,
+   "lat": 33.9767076,
+   "lon": -118.3766242,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5498 1/2",
+    "addr:postcode": "90045-2032",
+    "addr:state": "CA",
+    "addr:street": "CENTINELA",
+    "atm": "yes",
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "fast_food": "yes",
+    "fuel:propane": "yes",
+    "name": "7-Eleven",
+    "phone": "+1 310-642-0181",
+    "ref": "26262",
+    "shop": "convenience",
+    "website": "https://www.7-eleven.com/locations/ca/los-angeles/5498-1-2-centinela-26262"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2687983138,
+   "lat": 34.0218762,
+   "lon": -118.3718604,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5791",
+    "addr:postcode": "90016-5013",
+    "addr:state": "CA",
+    "addr:street": "Obama Boulevard",
+    "atm": "yes",
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "contact:website": "https://www.7-eleven.com/locations/ca/los-angeles/5791-obama-blvd-25330",
+    "delivery": "yes",
+    "fast_food": "yes",
+    "fuel:propane": "yes",
+    "name": "7-Eleven",
+    "phone": "+1 323-937-2304",
+    "ref": "25330",
+    "shop": "convenience",
+    "website": "https://www.7-eleven.com/locations/ca/los-angeles/5791-rodeo-rd-25330"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2707561696,
+   "lat": 33.9762724,
+   "lon": -118.382921,
+   "tags": {
+    "brand": "Tesla",
+    "brand:wikidata": "Q478214",
+    "name": "Tesla",
+    "shop": "car"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2856312726,
+   "lat": 34.0051,
+   "lon": -118.331687,
+   "tags": {
+    "addr:housenumber": "4331",
+    "addr:postcode": "90008",
+    "amenity": "cafe",
+    "contact:instagram": "oraenergy",
+    "cuisine": "coffee_shop;tea",
+    "internet_access": "wlan",
+    "name": "Ora",
+    "opening_hours": "Mo-Sa 08:00-20:00",
+    "phone": "+1 323-903-6449"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2856383547,
+   "lat": 34.0054069,
+   "lon": -118.331694,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4317",
+    "addr:postcode": "90008",
+    "addr:street": "Degnan Boulevard",
+    "name": "Sole Folks",
+    "shop": "charity",
+    "website": "https://sole-folks.myshopify.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2856757213,
+   "lat": 34.0044043,
+   "lon": -118.332239,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3419",
+    "addr:postcode": "90008",
+    "addr:street": "West 43rd Place",
+    "amenity": "training",
+    "name": "Universal College of Beauty",
+    "shop": "hairdresser",
+    "training": "hairdresser"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2857391115,
+   "lat": 34.0050245,
+   "lon": -118.331278,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4330",
+    "addr:postcode": "90008",
+    "addr:street": "Degnan Boulevard",
+    "name": "Sika",
+    "shop": "art"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2857397990,
+   "lat": 34.0048333,
+   "lon": -118.33128,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4336",
+    "addr:postcode": "90008",
+    "addr:street": "Degnan Boulevard",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Harun Coffee"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2892741009,
+   "lat": 33.9601695,
+   "lon": -118.375769,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "1117",
+    "addr:postcode": "90301-1530",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Boulevard",
+    "atm": "yes",
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "contact:website": "https://www.7-eleven.com/locations/ca/inglewood/1117-w-manchester-blvd-26166",
+    "fast_food": "yes",
+    "fuel:propane": "yes",
+    "name": "7-Eleven",
+    "phone": "+1 310-215-9942",
+    "ref": "26166",
+    "shop": "convenience",
+    "website": "https://www.7-eleven.com/locations/ca/inglewood/1117-w.-manchester-blvd-26166"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3412072119,
+   "lat": 34.023895,
+   "lon": -118.3545498,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3430",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "La Brea Avenue",
+    "name": "Price Self Storage",
+    "phone": "+1-323-299-2699",
+    "shop": "storage_rental"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3591058883,
+   "lat": 33.99853,
+   "lon": -118.3311883,
+   "tags": {
+    "addr:housenumber": "4859",
+    "addr:postcode": "90043",
+    "addr:street": "Crenshaw Boulevard",
+    "amenity": "restaurant",
+    "check_date": "2026-05-18",
+    "check_date:opening_hours": "2026-05-18",
+    "cuisine": "american;regional",
+    "email": "dulanscatering@yahoo.com",
+    "name": "Dulan’s on Crenshaw",
+    "opening_hours": "Tu-Th 11:00-20:00; Fr 11:00-21:00; Sa 10:00-21:00; Su 10:00-20:00",
+    "phone": "+1-323-296-3034",
+    "website": "https://dulansoulfood.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3845950009,
+   "lat": 33.9429144,
+   "lon": -118.352103,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "10220",
+    "addr:state": "CA",
+    "addr:street": "West 103rd Street",
+    "name": "Villa Auto Sale",
+    "second_hand": "only",
+    "shop": "car"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3907270213,
+   "lat": 33.9606949,
+   "lon": -118.3523564,
+   "tags": {
+    "name": "Ocean Breeze Spa Salon",
+    "shop": "beauty",
+    "website": "http://spaoceanbreeze.com/massage-inglewood-ca/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3999904512,
+   "lat": 33.9787767,
+   "lon": -118.3732974,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5339",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "West Centinela Avenue",
+    "brand": "Ross",
+    "brand:wikidata": "Q3442791",
+    "name": "Ross",
+    "official_name": "Ross Dress for Less",
+    "opening_hours": "09:00-23:00",
+    "phone": "+1 310-216-0911",
+    "ref": "247",
+    "shop": "department_store"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4162290789,
+   "lat": 34.0257797,
+   "lon": -118.3700742,
+   "tags": {
+    "addr:housenumber": "5722",
+    "addr:street": "Jefferson Boulevard",
+    "name": "Ashley Distributors",
+    "opening_hours": "Mo-Fr 09:00-12:00, 13:00-17:00",
+    "phone": "+1-800-852-9836; +1-323-937-3201",
+    "shop": "hardware",
+    "website": "ashleydistributors.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4326566505,
+   "lat": 34.0072288,
+   "lon": -118.3352789,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4233",
+    "addr:postcode": "90008",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "name": "Right Choice Caribbean Market",
+    "opening_hours": "Mo-Th 09:00-20:00; Fr-Sa 09:00-21:00; Su 09:30-17:30",
+    "phone": "+1 323 2928921",
+    "shop": "supermarket",
+    "website": "https://www.rightchoicecaribbean.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4519304310,
+   "lat": 33.94564,
+   "lon": -118.3647579,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "4937",
+    "addr:postcode": "90304",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "restaurant",
+    "cuisine": "mexican",
+    "name": "Casa Gamino Family Restaurant",
+    "phone": "+1-310-671-7661",
+    "source": "survey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4520463916,
+   "lat": 33.9619865,
+   "lon": -118.3522395,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "155",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "South Market Street",
+    "description": "Human Hair Closures",
+    "name": "Sir Cris Hair",
+    "phone": "+1-310-590-1232",
+    "shop": "beauty",
+    "website": "http://www.sircrishair.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4546143696,
+   "lat": 33.960289,
+   "lon": -118.374616,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "1031",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Avenue Unit A-B",
+    "craft": "brewery",
+    "name": "Three Weavers Brewing",
+    "opening_hours": "Tu-Th 15:00-22:00; Fr-Sa 12:00-24:00; Su 12:00-22:00",
+    "website": "https://www.threeweavers.la/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4550116794,
+   "lat": 33.9459243,
+   "lon": -118.3310899,
+   "tags": {
+    "addr:city": "Hollywood Park Marketplace",
+    "addr:housenumber": "3351",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "cafe",
+    "branch": "Century & Club Drive",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "name:en": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "phone": "+1 310-412-1620",
+    "ref": "12825",
+    "takeaway": "yes",
+    "website": "https://www.starbucks.com/store-locator/store/12825/century-club-dr-3351-w-century-blvd-105-inglewood-ca-903031301-us"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4788573376,
+   "lat": 33.9712204,
+   "lon": -118.3781006,
+   "tags": {
+    "brand": "Shell",
+    "brand:wikidata": "Q110716465",
+    "name": "Shell",
+    "shop": "convenience"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4788797866,
+   "lat": 33.9595738,
+   "lon": -118.3766631,
+   "tags": {
+    "brand": "Circle K",
+    "brand:wikidata": "Q3268010",
+    "name": "Circle K",
+    "shop": "convenience"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5172757158,
+   "lat": 33.9632126,
+   "lon": -118.373973,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "8305",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "Hindry Avenue",
+    "name": "SoCal Petals",
+    "opening_hours": "Mo-Fr 07:30-16:00, Sa 07:30-12:00",
+    "operator": "Mark McCurry",
+    "phone": "+1-310-362-3032",
+    "shop": "florist",
+    "website": "https://www.socalpetals.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5266978595,
+   "lat": 34.0092664,
+   "lon": -118.337742,
+   "tags": {
+    "brand": "Sears",
+    "brand:wikidata": "Q6499202",
+    "name": "Sears",
+    "shop": "department_store"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5308733057,
+   "lat": 34.0242037,
+   "lon": -118.3817724,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3599",
+    "addr:state": "CA",
+    "addr:street": "Hayden Avenue",
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2023-10-23",
+    "name": "Vespertine",
+    "opening_hours:signed": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5354821722,
+   "lat": 33.9596869,
+   "lon": -118.384635,
+   "tags": {
+    "amenity": "restaurant",
+    "brand": "Sizzler",
+    "brand:wikidata": "Q1848822",
+    "cuisine": "steak_house",
+    "name": "Sizzler",
+    "website": "https://sizzler.com/locations/sizzler-los-angeles-west-manchester/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5359129221,
+   "lat": 33.961907,
+   "lon": -118.367358,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Roscoe’s House of Chicken and Waffles"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5359129321,
+   "lat": 33.9596766,
+   "lon": -118.380743,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "8601",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "Bellanca Avenue",
+    "amenity": "restaurant",
+    "brand": "Denny's",
+    "brand:wikidata": "Q1189695",
+    "check_date": "2024-10-09",
+    "cuisine": "american",
+    "name": "Denny's",
+    "opening_hours": "24/7",
+    "phone": "+1 310-410-1222",
+    "source": "official website",
+    "takeaway": "yes",
+    "website": "https://locations.dennys.com/CA/LOS-ANGELES/246220"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5572696821,
+   "lat": 33.9610532,
+   "lon": -118.3757916,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "mediterranean;ethiopian",
+    "name": "Dirdawa Cafe",
+    "opening_hours": "Mo-Su 09:00-20:00"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5610372921,
+   "lat": 33.9528377,
+   "lon": -118.3726193,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "El Puerto Escondido"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5634146021,
+   "lat": 33.9449197,
+   "lon": -118.365506,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "4956",
+    "addr:postcode": "90304",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "addr:unit": "B",
+    "atm": "yes",
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "contact:website": "https://www.7-eleven.com/locations/ca/inglewood/4956-w-century-blvd-ste-b-33960",
+    "fast_food": "yes",
+    "fuel:propane": "yes",
+    "name": "7-Eleven",
+    "opening_hours": "24/7",
+    "phone": "+1 310-672-1829",
+    "ref": "33960",
+    "shop": "convenience",
+    "website": "https://www.7-eleven.com/locations/ca/inglewood/4956-w.-century-1b-33960"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5652148805,
+   "lat": 33.9458293,
+   "lon": -118.3446655,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "4015",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "internet_access": "wlan",
+    "name": "McDonald's",
+    "opening_hours": "Mo-Su 06:00-22:00 || Mo-Su 00:00-24:00 open \"Drive-through\"",
+    "phone": "+1 310-677-6253",
+    "takeaway": "yes",
+    "website": "https://www.mcdonalds.com/us/en-us/location/865.html"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5695391044,
+   "lat": 34.0231558,
+   "lon": -118.3355762,
+   "tags": {
+    "name": "Expo Smoke Shop",
+    "shop": "tobacco"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5695391046,
+   "lat": 34.0230269,
+   "lon": -118.3355749,
+   "tags": {
+    "name": "Belmont Wireless",
+    "shop": "mobile_phone"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5695391048,
+   "lat": 34.0233304,
+   "lon": -118.335313,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3631",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "amenity": "fast_food",
+    "brand": "Domino's",
+    "brand:wikidata": "Q839466",
+    "cuisine": "pizza",
+    "name": "Domino's",
+    "opening_hours": "10:00-01:00",
+    "phone": "+1 323-737-7700",
+    "ref": "8282",
+    "takeaway": "yes",
+    "website": "https://pizza.dominos.com/california/los-angeles/3631-crenshaw-blvd"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5755872309,
+   "lat": 34.0038177,
+   "lon": -118.325151,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "2723",
+    "addr:postcode": "90008",
+    "addr:state": "CA",
+    "addr:street": "West Vernon Avenue",
+    "craft": "plumber",
+    "name": "Helpful Plumbing",
+    "opening_hours": "Mo-Fr 09:00-18:00",
+    "operator": "Pondre Davis",
+    "phone": "+1-310-725-8498",
+    "website": "https://www.helpfulplumbing.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6065466186,
+   "lat": 33.944268,
+   "lon": -118.32817,
+   "tags": {
+    "addr:housenumber": "3200",
+    "addr:postcode": "90303",
+    "addr:street": "West Century Boulevard",
+    "brand": "Food 4 Less",
+    "brand:wikidata": "Q5465282",
+    "name": "Food 4 Less",
+    "shop": "supermarket"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6236871759,
+   "lat": 33.963414,
+   "lon": -118.3517491,
+   "tags": {
+    "addr:street": "North Market Road",
+    "amenity": "restaurant",
+    "name": "Stuff I Eat",
+    "phone": "+1-310-671-0115"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6311498587,
+   "lat": 34.0258768,
+   "lon": -118.3451557,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4505",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "W Jefferson Blvd",
+    "addr:suite": "#107",
+    "name": "Pop Up Home - The Warehouse",
+    "opening_hours": "We-Fr 12:00-18:00; Sa-Su 10:00-17:00",
+    "operator": "Pop Up Home",
+    "phone": "+1-323-709-5996",
+    "shop": "furniture",
+    "website": "https://www.la-estatesales.com/current-1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6344699947,
+   "lat": 33.9609902,
+   "lon": -118.3759017,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "cuban",
+    "name": "Equelecula Cuban Cafe",
+    "outdoor_seating": "yes",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6381256185,
+   "lat": 33.9445456,
+   "lon": -118.3332836,
+   "tags": {
+    "name": "Beyond Envy",
+    "shop": "clothes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6381256186,
+   "lat": 33.9445611,
+   "lon": -118.3331656,
+   "tags": {
+    "brand": "AT&T",
+    "brand:wikidata": "Q298594",
+    "name": "AT&T",
+    "shop": "mobile_phone"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6381256189,
+   "lat": 33.9448822,
+   "lon": -118.3345123,
+   "tags": {
+    "brand": "GameStop",
+    "brand:wikidata": "Q202210",
+    "name": "GameStop",
+    "shop": "video_games",
+    "website": "https://www.gamestop.com/store/us/ca/inglewood/5450/inglewood-gamestop"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6381256191,
+   "lat": 33.9448756,
+   "lon": -118.3348235,
+   "tags": {
+    "amenity": "fast_food",
+    "cuisine": "hawaiian",
+    "name": "Q Hawaiian BBQ"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6381256195,
+   "lat": 33.9444169,
+   "lon": -118.330396,
+   "tags": {
+    "alt_name": "Sally Beauty Supply",
+    "brand": "Sally Beauty",
+    "brand:wikidata": "Q7405065",
+    "name": "Sally Beauty",
+    "shop": "hairdresser_supply"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6381256196,
+   "lat": 33.944502,
+   "lon": -118.3302537,
+   "tags": {
+    "alt_name": "Children's Place",
+    "brand": "The Children's Place",
+    "brand:wikidata": "Q3520257",
+    "name": "The Children's Place",
+    "shop": "clothes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6381256197,
+   "lat": 33.9452444,
+   "lon": -118.3306157,
+   "tags": {
+    "brand": "Sprint",
+    "brand:wikidata": "Q301965",
+    "name": "Sprint",
+    "shop": "mobile_phone"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6655857188,
+   "lat": 34.0299558,
+   "lon": -118.3838724,
+   "tags": {
+    "addr:city": "Culver City",
+    "addr:housenumber": "3280",
+    "addr:postcode": "90232",
+    "addr:state": "CA",
+    "addr:street": "Helms Avenue",
+    "amenity": "restaurant",
+    "bar": "no",
+    "contact:facebook": "https://www.facebook.com/pastasisters",
+    "contact:instagram": "https://www.instagram.com/pasta_sisters",
+    "contact:tiktok": "https://www.tiktok.com/@pasta_sisters",
+    "cuisine": "pasta",
+    "diet:vegetarian": "yes",
+    "email": "info@pastasisters.com",
+    "indoor_seating": "yes",
+    "name": "Pasta Sisters",
+    "opening_hours": "Mo-We,Su 11:30-21:30; Th-Sa 11:30-22:00",
+    "outdoor_seating": "yes",
+    "panoramax": "f0c5e68f-6145-4255-893d-bb29f723e2f9",
+    "payment:apple_pay": "yes",
+    "payment:credit_cards": "yes",
+    "payment:google_pay": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+1 424-603-4503",
+    "takeaway": "yes",
+    "toilets": "yes",
+    "toilets:access": "customers",
+    "toilets:unisex": "no",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.pastasisters.com",
+    "website:menu": "https://www.pastasisters.com/menu",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7037530346,
+   "lat": 33.9417032,
+   "lon": -118.3717765,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "5242",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "West 104th Street",
+    "name": "Underwater World Enterprises",
+    "phone": "+1-310-670-1502",
+    "shop": "pet",
+    "website": "https://www.uwwe.com",
+    "wholesale": "true"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7071446293,
+   "lat": 33.9571913,
+   "lon": -118.3527647,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "901 S La Brea Ave",
+    "amenity": "restaurant",
+    "name": "Domino's Pizza  Inglewood",
+    "phone": "+1-310-677-1900",
+    "website": "https://pizza.dominos.com/california/inglewood/901-s-la-brea-ave/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7215326013,
+   "lat": 34.021321,
+   "lon": -118.3721207,
+   "tags": {
+    "beauty": "wigs;hair",
+    "name": "Eden Beauty",
+    "shop": "beauty"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7223868817,
+   "lat": 33.9610274,
+   "lon": -118.3758555,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "mexican",
+    "name": "Los Taquitos",
+    "opening_hours": "Mo-Fr 10:00-18:30; Sa 10:00-15:00"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7545846476,
+   "lat": 33.9878615,
+   "lon": -118.3644701,
+   "tags": {
+    "addr:city": "Carlsbad",
+    "addr:country": "US",
+    "addr:housenumber": "4949",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "West Slauson Avenue",
+    "addr:unit": "A-2",
+    "amenity": "restaurant",
+    "cuisine": "fish",
+    "level": "0",
+    "name": "Mr. Fish & Mex",
+    "opening_hours": "Mo-Th,Su 09:00-20:00, Fr-Sa 09:00-19:00; PH off",
+    "opening_hours:covid19": "Su off",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:discover_card": "yes",
+    "phone": "+1 323-290-0801",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8358349874,
+   "lat": 34.0245954,
+   "lon": -118.3813639,
+   "tags": {
+    "addr:city": "Culver City",
+    "addr:housenumber": "3578",
+    "addr:postcode": "90232",
+    "addr:state": "CA",
+    "addr:street": "Hayden Avenue",
+    "amenity": "cafe",
+    "name": "Destroyer",
+    "opening_hours": "Mo-Su 08:00-16:00",
+    "outdoor_seating": "yes",
+    "phone": "+1 310 360-3860",
+    "website": "https://destroyer.la/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8416563765,
+   "lat": 34.0214901,
+   "lon": -118.3830217,
+   "tags": {
+    "name": "US Air Conditioning Distributors",
+    "shop": "trade",
+    "trade": "hvac"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8487325142,
+   "lat": 34.0289396,
+   "lon": -118.3722032,
+   "tags": {
+    "name": "Rock Mill",
+    "shop": "tiles"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8487325143,
+   "lat": 34.0296132,
+   "lon": -118.3721764,
+   "tags": {
+    "amenity": "cafe",
+    "name": "Blackwelder"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8487535106,
+   "lat": 34.0265312,
+   "lon": -118.3784545,
+   "tags": {
+    "brand": "Public Storage",
+    "brand:wikidata": "Q1156045",
+    "check_date:opening_hours": "2024-05-14",
+    "name": "Public Storage",
+    "opening_hours:signed": "no",
+    "shop": "storage_rental"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8519604151,
+   "lat": 34.0171816,
+   "lon": -118.3847602,
+   "tags": {
+    "name": "Rolling Greens",
+    "shop": "garden_centre"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8521743839,
+   "lat": 34.0215249,
+   "lon": -118.3760656,
+   "tags": {
+    "name": "Worldpac",
+    "shop": "trade"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8720487446,
+   "lat": 34.026956,
+   "lon": -118.371685,
+   "tags": {
+    "addr:housenumber": "3340",
+    "addr:street": "South La Cienega Boulevard",
+    "amenity": "restaurant",
+    "cuisine": "american;breakfast;sandwich",
+    "level": "0",
+    "name": "Egg Tuck",
+    "opening_hours": "Mo-Su 07:30-15:30",
+    "phone": "+1 213-657-5189",
+    "reservation": "no",
+    "takeaway": "yes",
+    "toilets:access": "private",
+    "website": "https://locations.eggtuck.com/ll/us/ca/los-angeles/3340-la-cienega-blvd/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8720487448,
+   "lat": 34.026953,
+   "lon": -118.3715951,
+   "tags": {
+    "addr:housenumber": "3338",
+    "addr:street": "South La Cienega Boulevard",
+    "amenity": "restaurant",
+    "check_date": "2024-02-01",
+    "cuisine": "japanese",
+    "name": "Nishi Poke & Sushi Roll",
+    "opening_hours": "Mo-Sa 11:00-21:00; Su off",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8821986342,
+   "lat": 34.0220632,
+   "lon": -118.3718805,
+   "tags": {
+    "name": "Parklane Cleaners",
+    "shop": "dry_cleaning"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8821986343,
+   "lat": 34.0213718,
+   "lon": -118.3718805,
+   "tags": {
+    "name": "Mina's Cleaners",
+    "shop": "dry_cleaning"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8821986344,
+   "lat": 34.0214785,
+   "lon": -118.371666,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "pizza",
+    "name": "Numero Uno"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8821986354,
+   "lat": 34.024573,
+   "lon": -118.3729165,
+   "tags": {
+    "name": "Chinese Laundry",
+    "shop": "shoes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8828551517,
+   "lat": 33.9755864,
+   "lon": -118.3733952,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "6904",
+    "addr:postcode": "90045-1954",
+    "addr:state": "CA",
+    "addr:street": "La Tijera Boulevard",
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "internet_access": "wlan",
+    "name": "McDonald's",
+    "opening_hours": "05:00-22:00",
+    "phone": "+1 310-649-5617",
+    "takeaway": "yes",
+    "website": "https://www.mcdonalds.com/us/en-us/location/39.html"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8828568453,
+   "lat": 34.0212244,
+   "lon": -118.373142,
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Louisiana Famous Fried Chicken",
+    "brand:wikidata": "Q6689122",
+    "cuisine": "chicken",
+    "name": "Louisiana Famous Fried Chicken",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8828568470,
+   "lat": 34.0211659,
+   "lon": -118.372729,
+   "tags": {
+    "name": "Twins Tobacco Market",
+    "shop": "tobacco"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8947033563,
+   "lat": 34.0296816,
+   "lon": -118.3844638,
+   "tags": {
+    "addr:housenumber": "8705",
+    "addr:street": "Washington Boulevard",
+    "name": "Cisco Home",
+    "shop": "furniture"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8947033567,
+   "lat": 34.0296218,
+   "lon": -118.3837611,
+   "tags": {
+    "addr:housenumber": "8692",
+    "addr:street": "Washington Boulevard",
+    "level": "0",
+    "name": "Frame Store",
+    "shop": "frame"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8947033568,
+   "lat": 34.0297118,
+   "lon": -118.3834607,
+   "tags": {
+    "addr:housenumber": "8684",
+    "addr:street": "Washington Boulevard",
+    "level": "0",
+    "name": "Sliding Door Company",
+    "shop": "doors"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8947033569,
+   "lat": 34.029684,
+   "lon": -118.383561,
+   "tags": {
+    "addr:housenumber": "8686",
+    "addr:street": "Washington Boulevard",
+    "alt_name": "Los Angeles Cooking School Cafe",
+    "amenity": "cafe",
+    "level": "0",
+    "name": "Breakaway",
+    "outdoor_seating": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9057388345,
+   "lat": 34.0270598,
+   "lon": -118.3750622,
+   "tags": {
+    "brand": "Public Storage",
+    "brand:wikidata": "Q1156045",
+    "name": "Public Storage",
+    "shop": "storage_rental"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9137074515,
+   "lat": 33.9402208,
+   "lon": -118.3694498,
+   "tags": {
+    "name": "Patagonia Building Supplies",
+    "shop": "building_materials",
+    "website": "https://www.patagoniabuildingsupplies.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9332640636,
+   "lat": 34.0213753,
+   "lon": -118.3719407,
+   "tags": {
+    "name": "I Smoke 4 Less",
+    "shop": "tobacco"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9332640637,
+   "lat": 34.0213342,
+   "lon": -118.371989,
+   "tags": {
+    "beauty": "nails",
+    "name": "Paris Nails",
+    "shop": "beauty"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9332640647,
+   "lat": 34.021169,
+   "lon": -118.372818,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "mexican",
+    "name": "Olga's"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9332640648,
+   "lat": 34.0211845,
+   "lon": -118.3728797,
+   "tags": {
+    "beauty": "nails",
+    "name": "Classy Nails",
+    "shop": "beauty"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9332640678,
+   "lat": 34.0207877,
+   "lon": -118.3784359,
+   "tags": {
+    "name": "Eloquence",
+    "shop": "furniture"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9392877366,
+   "lat": 34.029829,
+   "lon": -118.3841947,
+   "tags": {
+    "addr:housenumber": "3273",
+    "addr:street": "Helms Avenue",
+    "amenity": "restaurant",
+    "cuisine": "pizza",
+    "indoor_seating": "yes",
+    "name": "Folks",
+    "outdoor_seating": "yes",
+    "panoramax": "c6f83da2-48f5-44d9-9b2a-8bd6dda089ec"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9525315879,
+   "lat": 34.0261677,
+   "lon": -118.3639217,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:country": "US",
+    "addr:housenumber": "5333",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "West Jefferson Boulevard",
+    "name": "Restaurant Depot",
+    "opening_hours": "Mo-Fr 06:00-17:00; Sa 07:00-16:00; Su 08:00-16:00",
+    "phone": "+1 323-964-1220",
+    "shop": "wholesale",
+    "website": "https://www.restaurantdepot.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9652698529,
+   "lat": 33.9604636,
+   "lon": -118.3257932,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3003",
+    "addr:postcode": "90305",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Boulevard",
+    "brand": "Big Lots",
+    "brand:wikidata": "Q4905973",
+    "name": "Big Lots",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "phone": "+1 323-751-3918",
+    "shop": "department_store",
+    "website": "https://local.biglots.com/ca/inglewood/3003-w-manchester-blvd"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9668604235,
+   "lat": 34.0269936,
+   "lon": -118.3757333,
+   "tags": {
+    "name": "TV Liquidator",
+    "shop": "trade",
+    "trade": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9668604238,
+   "lat": 34.0276957,
+   "lon": -118.3754925,
+   "tags": {
+    "name": "Coast Appliance Parts",
+    "shop": "trade",
+    "trade": "appliance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9668604239,
+   "lat": 34.0280429,
+   "lon": -118.3750761,
+   "tags": {
+    "name": "Big Daddy's Antiques",
+    "shop": "antiques"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9668604250,
+   "lat": 34.0274115,
+   "lon": -118.3716546,
+   "tags": {
+    "name": "Space Flyt",
+    "shop": "cannabis"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9674246092,
+   "lat": 33.9601383,
+   "lon": -118.371694,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:country": "US",
+    "addr:housenumber": "845",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "West Olive Street",
+    "name": "Bidlane",
+    "opening_hours": "Mo-Fr 09:00-18:00",
+    "phone": "+1-800-604-0938",
+    "shop": "car",
+    "website": "https://www.bidlane.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9709534390,
+   "lat": 33.9623921,
+   "lon": -118.3521618,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "125",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "South Market Street",
+    "name": "Basket Beauty Supply",
+    "opening_hours": "Mo-Su 10:00-18:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1-310-677-9419",
+    "shop": "hairdresser_supply",
+    "website": "https://www.facebook.com/pages/category/Cosmetics-store/Basket-Beauty-Supply-254388977917931/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9709613949,
+   "lat": 33.9766937,
+   "lon": -118.3670636,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "1601",
+    "addr:postcode": "90302",
+    "addr:state": "CA",
+    "addr:street": "Centinela Avenue",
+    "addr:unit": "1",
+    "name": "AA Mini Mart",
+    "opening_hours": "Mo-Su 07:20-23:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1-310-645-2211",
+    "shop": "convenience",
+    "website": "https://mini-mart.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9709625238,
+   "lat": 33.9763208,
+   "lon": -118.3633245,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "1403",
+    "addr:postcode": "90302",
+    "addr:state": "CA",
+    "addr:street": "Centinela Avenue",
+    "amenity": "restaurant",
+    "cuisine": "southern;soul_food",
+    "name": "The Serving Spoon",
+    "opening_hours": "Mo-Su 08:00-14:00",
+    "phone": "+1-310-412-3927",
+    "website": "https://www.theservingspoon.net"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9811242251,
+   "lat": 34.0228297,
+   "lon": -118.3720744,
+   "tags": {
+    "beauty": "nails",
+    "name": "Nailaholic",
+    "shop": "beauty"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9829400124,
+   "lat": 33.9601795,
+   "lon": -118.3234977,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "2709",
+    "addr:postcode": "90305",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Boulevard",
+    "name": "Swank Men's Fashion",
+    "shop": "clothes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9829552812,
+   "lat": 33.96025,
+   "lon": -118.339598,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3801",
+    "addr:postcode": "90305",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Boulevard",
+    "name": "Inglewood Cemetery Mortuary",
+    "shop": "funeral_directors"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9829556874,
+   "lat": 33.9601818,
+   "lon": -118.3236287,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "2717",
+    "addr:postcode": "90305",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Boulevard",
+    "amenity": "restaurant",
+    "name": "Nkechi African Cafe"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9831406141,
+   "lat": 33.9451734,
+   "lon": -118.3442947,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "4000",
+    "addr:postcode": "90304",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "cafe",
+    "branch": "Century & Prairie",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "phone": "+1 424-227-0189",
+    "ref": "1022190",
+    "takeaway": "yes",
+    "website": "https://www.starbucks.com/store-locator/store/1022190/century-prairie-4000-w-century-boulevard-inglewood-ca-903041622-us"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9873214783,
+   "lat": 33.9431554,
+   "lon": -118.3340168,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3560",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century",
+    "amenity": "fast_food",
+    "brand": "Costco",
+    "brand:wikidata": "Q715583",
+    "cuisine": "hot_dog;pizza;sandwich",
+    "drive_through": "no",
+    "name": "Costco Food Court",
+    "phone": "+1-310-242-2777",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9873217644,
+   "lat": 33.9458229,
+   "lon": -118.3530255,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "1295",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "South La Brea",
+    "addr:unit": "105",
+    "brand": "Cricket Wireless",
+    "brand:wikidata": "Q5184987",
+    "name": "Cricket Wireless",
+    "opening_hours": "Mo-Sa 10:00-21:00; Su 10:00-19:00",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1-310-419-2200",
+    "shop": "mobile_phone",
+    "short_name": "Cricket",
+    "website": "https://cricketwireless.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9873276596,
+   "lat": 33.9434528,
+   "lon": -118.3333004,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3560",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century BLVD",
+    "brand": "Costco",
+    "brand:wikidata": "Q715583",
+    "name": "Costco Tire Center",
+    "operator": "3560 W Century Blvd, Inglewood, CA 90303",
+    "shop": "tyres"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9918250575,
+   "lat": 33.9628695,
+   "lon": -118.3709729,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "8307",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "South La Cienega Boulevard",
+    "atm": "yes",
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "fast_food": "yes",
+    "name": "7-Eleven",
+    "phone": "+1 310-649-5211",
+    "ref": "39677",
+    "shop": "convenience",
+    "website": "https://www.7-eleven.com/locations/ca/inglewood/8307-s-la-cienega-blvd-39677"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9918250576,
+   "lat": 33.9628123,
+   "lon": -118.3709192,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "8307",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "South La Cienega Boulevard",
+    "amenity": "fast_food",
+    "brand": "Domino's",
+    "brand:wikidata": "Q839466",
+    "cuisine": "pizza",
+    "name": "Domino's",
+    "opening_hours": "Mo-Th 10:30-24:00; Fr-Sa 10:30-01:00; Su 10:30-24:00",
+    "phone": "+1 424-426-3100",
+    "ref": "7740",
+    "takeaway": "yes",
+    "website": "https://pizza.dominos.com/california/inglewood/8307-s-la-cienega-blvd"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9918284869,
+   "lat": 33.9769558,
+   "lon": -118.3705375,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "6801",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "South La Cienega Boulevard",
+    "amenity": "fast_food",
+    "branch": "Cienega Triangle",
+    "brand": "Chick-fil-A",
+    "brand:wikidata": "Q491516",
+    "cuisine": "chicken",
+    "delivery": "yes",
+    "drive_through": "yes",
+    "indoor_seating": "yes",
+    "name": "Chick-fil-A",
+    "opening_hours": "Mo-Th 06:00-23:30; Fr-Sa 06:00-24:00; Su off",
+    "phone": "+1 310-995-8877",
+    "ref": "04123",
+    "takeaway": "yes",
+    "website": "https://www.chick-fil-a.com/locations/ca/cienega-triangle"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9918306427,
+   "lat": 33.9608527,
+   "lon": -118.3777828,
+   "tags": {
+    "brand": "Extra Space Storage",
+    "brand:wikidata": "Q5422162",
+    "name": "Extra Space Storage",
+    "shop": "storage_rental"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9998875410,
+   "lat": 34.0270753,
+   "lon": -118.3726066,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3377",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "La Cienega Boulevard",
+    "branch": "Culver City",
+    "brand": "Whole Foods Market",
+    "brand:wikidata": "Q1809448",
+    "check_date": "2024-10-03",
+    "check_date:opening_hours": "2024-10-03",
+    "name": "Whole Foods Market",
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "operator": "Whole Foods Market",
+    "phone": "+1 424-434-7960",
+    "ref": "culvercity",
+    "shop": "supermarket",
+    "start_date": "2022-08-31",
+    "website": "https://www.wholefoodsmarket.com/stores/culvercity"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10032550300,
+   "lat": 34.0227025,
+   "lon": -118.3546055,
+   "tags": {
+    "name": "Superior Grocers",
+    "shop": "supermarket"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10032550301,
+   "lat": 34.0218533,
+   "lon": -118.3537526,
+   "tags": {
+    "brand": "U-Haul",
+    "brand:wikidata": "Q7862902",
+    "name": "U-Haul",
+    "shop": "rental"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10032550302,
+   "lat": 34.0204448,
+   "lon": -118.3547348,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5080",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "Obama Boulevard",
+    "branch": "Rodeo Labrea",
+    "brand": "Ralphs",
+    "brand:wikidata": "Q3929820",
+    "name": "Ralphs",
+    "opening_hours": "Mo-Su 06:00-24:00",
+    "phone": "+1 323-292-0633",
+    "ref": "70300283",
+    "shop": "supermarket",
+    "website": "https://www.ralphs.com/stores/grocery/ca/los-angeles/rodeo-labrea/703/00283"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10047956755,
+   "lat": 34.0214923,
+   "lon": -118.3713872,
+   "tags": {
+    "name": "On the Top",
+    "shop": "hairdresser"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10047956756,
+   "lat": 34.0214853,
+   "lon": -118.3717692,
+   "tags": {
+    "name": "JG Auto Parts",
+    "shop": "car_parts"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10065760412,
+   "lat": 33.974041,
+   "lon": -118.3574045,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "820",
+    "addr:postcode": "90302",
+    "addr:state": "CA",
+    "addr:street": "N La Brea Ave",
+    "name": "Party Mart",
+    "opening_hours": "Tu 09:30-13:00,We-Sa 09:30-16:30",
+    "operator": "Josh Torkian",
+    "payment:cash": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+1-310-412-0777",
+    "shop": "party",
+    "website": "http://partymartusa.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10179024378,
+   "lat": 34.023033,
+   "lon": -118.3763346,
+   "tags": {
+    "amenity": "cafe",
+    "name": "Jackson's Cafe"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10245714628,
+   "lat": 33.9788685,
+   "lon": -118.370686,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "6719",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "La Tijera Boulevard",
+    "amenity": "fast_food",
+    "brand": "Chipotle",
+    "brand:wikidata": "Q465751",
+    "cuisine": "mexican",
+    "indoor_seating": "yes",
+    "name": "Chipotle",
+    "official_name": "Chipotle Mexican Grill",
+    "outdoor_seating": "yes",
+    "phone": "+1 310-665-9478",
+    "takeaway": "yes",
+    "website": "https://locations.chipotle.com/ca/los-angeles/6719-la-tijera-blvd"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10272263527,
+   "lat": 33.9672461,
+   "lon": -118.3500075,
+   "tags": {
+    "name": "Icy Mo’s Mini-Mart",
+    "shop": "convenience"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10272315244,
+   "lat": 34.029626,
+   "lon": -118.3356244,
+   "tags": {
+    "name": "Smoke Mini Mart",
+    "shop": "convenience"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10286105102,
+   "lat": 33.9892064,
+   "lon": -118.3545417,
+   "tags": {
+    "brand": "CVS Pharmacy",
+    "brand:website": "https://www.cvs.com/",
+    "brand:wikidata": "Q2078880",
+    "name": "CVS Pharmacy",
+    "shop": "chemist",
+    "short_name": "CVS",
+    "website": "https://www.cvs.com/store-locator/los-angeles-ca-pharmacies/4501-west-slauson-avenue-los-angeles-ca-90043/storeid=9531"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10286148674,
+   "lat": 33.9522486,
+   "lon": -118.3764972,
+   "tags": {
+    "amenity": "fast_food",
+    "cuisine": "mexican",
+    "name": "The Taco Express"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10286155571,
+   "lat": 34.0195963,
+   "lon": -118.3550958,
+   "tags": {
+    "brand": "T-Mobile",
+    "brand:wikidata": "Q3511885",
+    "name": "T-Mobile",
+    "note": "yes there are 3 wireless stores next to eachother",
+    "shop": "mobile_phone"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10286155572,
+   "lat": 34.0196689,
+   "lon": -118.3550938,
+   "tags": {
+    "brand": "Cricket Wireless",
+    "brand:wikidata": "Q5184987",
+    "name": "Cricket Wireless",
+    "note": "yes there are 3 wireless stores next to eachother",
+    "shop": "mobile_phone",
+    "short_name": "Cricket"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10286155574,
+   "lat": 34.0192507,
+   "lon": -118.3550992,
+   "tags": {
+    "brand": "Dollar Tree",
+    "brand:wikidata": "Q5289230",
+    "check_date": "2024-07-11",
+    "check_date:opening_hours": "2024-07-11",
+    "name": "Dollar Tree",
+    "opening_hours": "Mo-Su 08:00-21:00",
+    "shop": "variety_store",
+    "website": "https://www.dollartree.com/locations/ca/los-angeles/5013/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10286155579,
+   "lat": 34.0197466,
+   "lon": -118.3550917,
+   "tags": {
+    "alt_name": "MetroPCS",
+    "brand": "Metro by T-Mobile",
+    "brand:wikidata": "Q1925685",
+    "name": "Metro by T-Mobile",
+    "note": "yes there are 3 wireless stores next to eachother",
+    "shop": "mobile_phone",
+    "website": "https://www.metrobyt-mobile.com/stores/bd/metro-by-t-mobile-los-angeles-ca-10328850/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10286197688,
+   "lat": 33.9690099,
+   "lon": -118.3560154,
+   "tags": {
+    "amenity": "fast_food",
+    "cuisine": "burger",
+    "name": "Astro Burgers"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10286197694,
+   "lat": 33.9747018,
+   "lon": -118.3579196,
+   "tags": {
+    "name": "The Check Cashing Place Inc.",
+    "shop": "money_lender"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10286197701,
+   "lat": 33.9682392,
+   "lon": -118.3557168,
+   "tags": {
+    "brand": "AutoZone",
+    "brand:wikidata": "Q4826087",
+    "name": "AutoZone",
+    "shop": "car_parts",
+    "website": "https://www.autozone.com/locations/ca/inglewood/433-n-la-brea.html"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10286197703,
+   "lat": 33.9684141,
+   "lon": -118.355902,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "437",
+    "addr:postcode": "90302-3408",
+    "addr:state": "CA",
+    "addr:street": "North La Brea Avenue",
+    "atm": "yes",
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "contact:website": "https://www.7-eleven.com/locations/ca/inglewood/437-n-la-brea-ave-23552",
+    "delivery": "yes",
+    "fast_food": "yes",
+    "fuel:propane": "yes",
+    "name": "7-Eleven",
+    "phone": "+1 310-673-9803",
+    "ref": "23552",
+    "shop": "convenience",
+    "website": "https://www.7-eleven.com/locations/ca/inglewood/437-n.-la-brea-ave-23552"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10286203795,
+   "lat": 34.0257318,
+   "lon": -118.3551915,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5101",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "Jefferson Boulevard",
+    "amenity": "fast_food",
+    "brand": "Jack in the Box",
+    "brand:wikidata": "Q1538507",
+    "cuisine": "burger",
+    "name": "Jack in the Box",
+    "phone": "+1 323-525-0868",
+    "takeaway": "yes",
+    "website": "https://locations.jackinthebox.com/us/ca/los-angeles/5101-jefferson-blvd"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10286203796,
+   "lat": 34.0256971,
+   "lon": -118.354454,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3400",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "South La Brea Avenue",
+    "amenity": "fast_food",
+    "brand": "Popeyes",
+    "brand:wikidata": "Q1330910",
+    "cuisine": "chicken",
+    "delivery": "yes",
+    "drive_through": "yes",
+    "fax": "+1 323-734-3178",
+    "indoor_seating": "yes",
+    "internet_access": "wlan",
+    "name": "Popeyes",
+    "official_name": "Popeyes Louisiana Kitchen",
+    "opening_hours": "10:00-23:00",
+    "phone": "+1 323-734-2284",
+    "takeaway": "yes",
+    "website": "https://www.popeyes.com/store-locator/store/restaurant_81952"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10287673796,
+   "lat": 33.9633746,
+   "lon": -118.3732438,
+   "tags": {
+    "amenity": "car_rental",
+    "branch": "Transportation Services",
+    "brand": "Ryder",
+    "brand:wikidata": "Q2178198",
+    "name": "Ryder",
+    "shop": "rental"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10287729075,
+   "lat": 33.9602911,
+   "lon": -118.3766546,
+   "tags": {
+    "name": "Kim’s Automotive",
+    "shop": "car_repair"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10287742508,
+   "lat": 33.959466,
+   "lon": -118.379401,
+   "tags": {
+    "name": "Coin Laundry",
+    "shop": "laundry"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10287749521,
+   "lat": 33.9602193,
+   "lon": -118.3779417,
+   "tags": {
+    "amenity": "fast_food",
+    "name": "WaBa"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10287749522,
+   "lat": 33.9602107,
+   "lon": -118.3779784,
+   "tags": {
+    "alt_name": "MetroPCS",
+    "brand": "Metro by T-Mobile",
+    "brand:wikidata": "Q1925685",
+    "name": "Metro by T-Mobile",
+    "shop": "mobile_phone"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10294666335,
+   "lat": 33.9888005,
+   "lon": -118.3293274,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3268",
+    "addr:postcode": "90043",
+    "addr:state": "CA",
+    "addr:street": "West Slauson Avenue",
+    "amenity": "fast_food",
+    "brand": "Popeyes",
+    "brand:wikidata": "Q1330910",
+    "cuisine": "chicken",
+    "delivery": "yes",
+    "drive_through": "yes",
+    "indoor_seating": "yes",
+    "internet_access": "wlan",
+    "name": "Popeyes",
+    "official_name": "Popeyes Louisiana Kitchen",
+    "opening_hours": "10:00-22:00",
+    "phone": "+1 323-294-8116",
+    "takeaway": "yes",
+    "website": "https://www.popeyes.com/store-locator/store/restaurant_82374"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10309983755,
+   "lat": 33.9605323,
+   "lon": -118.3262715,
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Rally's",
+    "brand:wikidata": "Q63919323",
+    "cuisine": "burger",
+    "name": "Rally's",
+    "takeaway": "yes",
+    "website": "https://checkersandrallys.com/location/rally-s-4098-crenshaw-961637"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10309983756,
+   "lat": 33.9602572,
+   "lon": -118.3269715,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3107",
+    "addr:postcode": "90305",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Boulevard",
+    "amenity": "fast_food",
+    "brand": "Jack in the Box",
+    "brand:wikidata": "Q1538507",
+    "cuisine": "burger",
+    "name": "Jack in the Box",
+    "phone": "+1 323-789-6791",
+    "takeaway": "yes",
+    "website": "https://locations.jackinthebox.com/us/ca/inglewood/3107-w-manchester-blvd"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10309983758,
+   "lat": 33.959787,
+   "lon": -118.325994,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3018",
+    "addr:postcode": "90305-2339",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Boulevard",
+    "atm": "yes",
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "delivery": "yes",
+    "fast_food": "yes",
+    "fuel:propane": "yes",
+    "name": "7-Eleven",
+    "phone": "+1 323-759-2026",
+    "ref": "33572",
+    "shop": "convenience",
+    "website": "https://www.7-eleven.com/locations/ca/inglewood/3018-w-manchester-blvd-33572"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10309983759,
+   "lat": 33.9595865,
+   "lon": -118.3262629,
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Church's Chicken",
+    "brand:wikidata": "Q1089932",
+    "cuisine": "chicken",
+    "fixme:atp": "no ATP match, check if still exists",
+    "name": "Church's Chicken",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10309983770,
+   "lat": 33.9452666,
+   "lon": -118.3261906,
+   "tags": {
+    "brand": "WSS",
+    "brand:wikidata": "Q7969302",
+    "name": "WSS",
+    "shop": "shoes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10309983771,
+   "lat": 33.9450051,
+   "lon": -118.3268529,
+   "tags": {
+    "brand": "AutoZone",
+    "brand:wikidata": "Q4826087",
+    "name": "AutoZone",
+    "shop": "car_parts",
+    "website": "https://www.autozone.com/locations/ca/inglewood/3102-century-blvd.html"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10309983774,
+   "lat": 33.9446174,
+   "lon": -118.3259721,
+   "tags": {
+    "brand": "Smart & Final",
+    "brand:wikidata": "Q7543916",
+    "name": "Smart & Final Extra!",
+    "shop": "supermarket"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10315867560,
+   "lat": 34.0264921,
+   "lon": -118.3348155,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3036",
+    "addr:postcode": "90016-4263",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "amenity": "fast_food",
+    "brand": "Burger King",
+    "brand:wikidata": "Q177054",
+    "cuisine": "burger",
+    "delivery": "yes",
+    "drive_through": "yes",
+    "internet_access": "wlan",
+    "name": "Burger King",
+    "opening_hours": "Mo-Sa 06:00-21:00; Su 07:00-20:00",
+    "phone": "+1 213-737-2622",
+    "ref": "1630",
+    "takeaway": "yes",
+    "website": "https://www.bk.com/store-locator/store/restaurant_847"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10315867561,
+   "lat": 34.0283717,
+   "lon": -118.3354674,
+   "tags": {
+    "brand": "Smart & Final",
+    "brand:wikidata": "Q7543916",
+    "name": "Smart & Final",
+    "shop": "supermarket"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10744564544,
+   "lat": 34.0038639,
+   "lon": -118.3325423,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "american;southern",
+    "name": "Delicious Southern Cuisine"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10744564545,
+   "lat": 34.0036961,
+   "lon": -118.3323983,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "jamaican",
+    "name": "Wah Gwaan"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10744564551,
+   "lat": 34.0044022,
+   "lon": -118.3317262,
+   "tags": {
+    "alt_name": "Art and Practice",
+    "fee": "no",
+    "name": "Art + Practice",
+    "opening_hours": "Tu-Sa 11:00-17:00",
+    "tourism": "gallery",
+    "website": "https://artandpractice.org/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10744564554,
+   "lat": 34.0047216,
+   "lon": -118.3312801,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4344",
+    "addr:state": "CA",
+    "addr:street": "Degnan Boulevard",
+    "name": "Neighbors Skate Shop",
+    "shop": "sports",
+    "sport": "skateboard",
+    "website": "https://www.neighborsskateshop.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10744564555,
+   "lat": 34.0045048,
+   "lon": -118.3316944,
+   "tags": {
+    "name": "Brimberry",
+    "shop": "hairdresser"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10744564582,
+   "lat": 34.0056457,
+   "lon": -118.3316961,
+   "tags": {
+    "amenity": "cafe",
+    "name": "Adassa's Island Cafe"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10744564583,
+   "lat": 34.0057608,
+   "lon": -118.3316766,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4305",
+    "addr:postcode": "90008",
+    "addr:state": "CA",
+    "addr:street": "Degnan Boulevard",
+    "addr:unit": "100",
+    "amenity": "restaurant",
+    "cuisine": "jamaican",
+    "name": "Ackee Bamboo",
+    "opening_hours": "Tu-Th 11:00-19:00; Fr-Sa 11:00-20:00; Su 11:30-18:00",
+    "phone": "+1 323-295-7275",
+    "website": "https://ackeebamboo.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11199126762,
+   "lat": 33.9669118,
+   "lon": -118.3692805,
+   "tags": {
+    "addr:full": "708 Vesta St, Inglewood, CA 90302",
+    "craft": "fence_maker",
+    "email": "info@kingfencela.com",
+    "name": "King Fence, Inc.",
+    "opening_hours": "Mo-Fr 07:00-15:00",
+    "phone": "+1-310-677-5588",
+    "website": "https://kingfencela.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11201154493,
+   "lat": 34.0256582,
+   "lon": -118.3538609,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5051",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "West Jefferson Boulevard",
+    "name": "City Bean Roasters",
+    "opening_hours": "Mo-Fr 09:00-16:00; Sa 09:00-13:00",
+    "phone": "+1 888 248 9232",
+    "shop": "coffee",
+    "website": "https://www.citybean.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11212540639,
+   "lat": 33.9899409,
+   "lon": -118.3800279,
+   "tags": {
+    "addr:unit": "128",
+    "name": "Allied Universal Security",
+    "shop": "security"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11249057132,
+   "lat": 34.0044156,
+   "lon": -118.3320838,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3415",
+    "addr:postcode": "90008",
+    "addr:state": "CA",
+    "addr:street": "West 43rd Place",
+    "amenity": "ice_cream",
+    "contact:email": "info@allchillinc.com",
+    "contact:instagram": "allchillinc",
+    "name": "All Chill Inc",
+    "opening_hours": "Th-Su 12:00-19:00; PH closed",
+    "phone": "+1 323-201-7072",
+    "website": "https://allchillinc.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11406959836,
+   "lat": 33.9888144,
+   "lon": -118.329999,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3274",
+    "addr:postcode": "90043",
+    "addr:state": "CA",
+    "addr:street": "West Slauson Avenue",
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:wikidata": "Q244457",
+    "cuisine": "sandwich",
+    "name": "Subway",
+    "opening_hours": "Mo-Fr 07:00-22:00; Sa-Su 08:00-22:00",
+    "phone": "+1 323-296-0996",
+    "takeaway": "yes",
+    "website": "https://restaurants.subway.com/united-states/ca/los-angeles/3274-w-slauson-ave"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11411714822,
+   "lat": 33.9642464,
+   "lon": -118.3523787,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:country": "US",
+    "addr:housenumber": "220",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "East Regent Street",
+    "contact:phone": "+1-310-671-9177",
+    "contact:website": "https://inthecutbarbersalonca.com",
+    "name": "In the Cut Barber Salon",
+    "opening_hours": "Tu,Th-Sa 08:00-20:00; We 09:00-19:30; Su,Mo closed",
+    "operator": "Trevor Graham",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:cheque": "yes",
+    "payment:discover_card": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "shop": "hairdresser"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11577735797,
+   "lat": 34.0269426,
+   "lon": -118.3714761,
+   "tags": {
+    "addr:housenumber": "3336",
+    "addr:street": "South La Cienega Boulevard",
+    "amenity": "post_office",
+    "brand": "The UPS Store",
+    "brand:wikidata": "Q7771029",
+    "check_date": "2024-02-01",
+    "name": "The UPS Store",
+    "opening_hours": "Mo-Fr 09:00-19:00; Sa 09:00-17:00; Su 10:00-15:00",
+    "shop": "copyshop",
+    "short_name": "UPS"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11637208194,
+   "lat": 34.025909,
+   "lon": -118.3556418,
+   "tags": {
+    "name": "Aztec Fire Protection",
+    "shop": "trade",
+    "trade": "fire_protection"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11637208227,
+   "lat": 34.0256401,
+   "lon": -118.3582167,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5221",
+    "addr:postcode": "90016",
+    "addr:street": "Jefferson Boulevard",
+    "name": "Hajoca Plumbing Supplies",
+    "phone": "+1 323-937-1800",
+    "shop": "trade",
+    "trade": "plumbing",
+    "website": "https://hajocalosangeles.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11655490507,
+   "lat": 33.9751528,
+   "lon": -118.3312238,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:country": "US",
+    "addr:housenumber": "7123",
+    "addr:postcode": "90043",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "internet_access": "wlan",
+    "name": "McDonald's",
+    "opening_hours": "07:00-18:00",
+    "phone": "+1 323-750-2614",
+    "ref": "1121",
+    "takeaway": "yes",
+    "website": "https://www.mcdonalds.com/us/en-us/location/1121.html"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11655490511,
+   "lat": 33.9743554,
+   "lon": -118.3304565,
+   "tags": {
+    "alt_name": "MetroPCS",
+    "brand": "Metro by T-Mobile",
+    "brand:wikidata": "Q1925685",
+    "name": "Metro by T-Mobile",
+    "shop": "mobile_phone",
+    "website": "https://www.metrobyt-mobile.com/stores/bd/metro-by-t-mobile-los-angeles-ca-10194681/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11655490512,
+   "lat": 33.9741823,
+   "lon": -118.3304416,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3330",
+    "addr:postcode": "90043",
+    "addr:state": "CA",
+    "addr:street": "Florence Avenue",
+    "atm": "yes",
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "fast_food": "yes",
+    "fuel:propane": "yes",
+    "name": "7-Eleven",
+    "phone": "+1 323-759-9516",
+    "ref": "37215",
+    "shop": "convenience",
+    "website": "https://www.7-eleven.com/locations/ca/los-angeles/3330-florence-ave-37215"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11655490516,
+   "lat": 33.9747637,
+   "lon": -118.3263869,
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Winchell's Donut House",
+    "brand:wikidata": "Q8023756",
+    "cuisine": "donut",
+    "name": "Winchell's Donut House",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11663856460,
+   "lat": 33.9887409,
+   "lon": -118.3409034,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3828",
+    "addr:postcode": "90043-2935",
+    "addr:state": "CA",
+    "addr:street": "West Slauson Avenue",
+    "brand": "Dollar Tree",
+    "brand:wikidata": "Q5289230",
+    "check_date": "2024-07-11",
+    "name": "Dollar Tree",
+    "opening_hours": "Mo-Sa 08:00-21:00; Su 08:00-20:00",
+    "phone": "+1 323-200-2566",
+    "ref": "6262",
+    "shop": "variety_store",
+    "website": "https://www.dollartree.com/locations/ca/los-angeles/6262/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11663856461,
+   "lat": 33.9503081,
+   "lon": -118.3520185,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:postcode": "90301-1070",
+    "addr:state": "CA",
+    "brand": "Dollar General",
+    "brand:wikidata": "Q145168",
+    "name": "Dollar General",
+    "opening_hours": "Mo-Su 08:00-21:00",
+    "phone": "+1 424-331-0411",
+    "ref": "19052",
+    "shop": "variety_store",
+    "website": "https://www.dollargeneral.com/store-directory/ca/inglewood/19052"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11663888081,
+   "lat": 33.9597076,
+   "lon": -118.3214944,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "2542",
+    "addr:postcode": "90305-2520",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Boulevard",
+    "brand": "Dollar Tree",
+    "brand:wikidata": "Q5289230",
+    "check_date": "2024-07-11",
+    "name": "Dollar Tree",
+    "opening_hours": "Mo-Sa 08:00-21:00; Su 09:00-20:00",
+    "phone": "+1 323-781-2032",
+    "ref": "7007",
+    "shop": "variety_store",
+    "website": "https://www.dollartree.com/locations/ca/inglewood/7007/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11693211443,
+   "lat": 33.9596953,
+   "lon": -118.3227012,
+   "tags": {
+    "brand": "AutoZone",
+    "brand:wikidata": "Q4826087",
+    "name": "AutoZone",
+    "shop": "car_parts"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11693211444,
+   "lat": 33.9601964,
+   "lon": -118.3225274,
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Winchell's Donut House",
+    "brand:wikidata": "Q8023756",
+    "cuisine": "donut",
+    "name": "Winchell's Donut House",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11710592332,
+   "lat": 34.0253355,
+   "lon": -118.3511927,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4910",
+    "addr:postcode": "90016",
+    "addr:street": "West Jefferson Boulevard",
+    "name": "Diamond Foam & Fabric",
+    "opening_hours": "Mo-Sa 10:00-17:00",
+    "phone": "+1 323-931-8148",
+    "shop": "fabric",
+    "website": "https://diamondfoamandfabric.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11710592333,
+   "lat": 34.0256745,
+   "lon": -118.3516373,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4921",
+    "addr:postcode": "90016",
+    "addr:street": "West Jefferson Boulevard",
+    "name": "Autofix Collision",
+    "opening_hours": "Mo-Fr 08:00-17:30",
+    "phone": "+1 323-641-7324",
+    "shop": "car_repair",
+    "website": "http://autofixcollision.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11710592335,
+   "lat": 34.0256601,
+   "lon": -118.3537348,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5047",
+    "addr:postcode": "90016",
+    "addr:street": "West Jefferson Boulevard",
+    "name": "International Flooring Center",
+    "phone": "+1 323-731-8453",
+    "shop": "flooring",
+    "website": "https://www.flooringsupplyshop.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11718034287,
+   "lat": 34.022951,
+   "lon": -118.3355755,
+   "tags": {
+    "beauty": "nails",
+    "name": "Ca's Nails",
+    "shop": "beauty"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11749459332,
+   "lat": 33.9452459,
+   "lon": -118.3303449,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "mexican",
+    "name": "Chile Verde"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11749459333,
+   "lat": 33.9459247,
+   "lon": -118.3311567,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3351",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "addr:unit": "104",
+    "amenity": "ice_cream",
+    "brand": "Baskin-Robbins",
+    "brand:wikidata": "Q584601",
+    "cuisine": "ice_cream",
+    "name": "Baskin-Robbins",
+    "opening_hours": "11:00-22:00",
+    "phone": "+1 310-674-3131",
+    "website": "https://locations.baskinrobbins.com/ca/inglewood/3351-w-century-blvd-104-338769-br"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11749459334,
+   "lat": 33.9459251,
+   "lon": -118.3312248,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3551",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "addr:unit": "103",
+    "amenity": "fast_food",
+    "branch": "Inglewood Century",
+    "brand": "Wingstop",
+    "brand:wikidata": "Q8025339",
+    "cuisine": "wings",
+    "name": "Wingstop",
+    "phone": "+1 310-672-9200",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11749459335,
+   "lat": 33.9459255,
+   "lon": -118.3312971,
+   "tags": {
+    "brand": "GameStop",
+    "brand:wikidata": "Q202210",
+    "name": "GameStop",
+    "shop": "video_games"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11749459336,
+   "lat": 33.9459259,
+   "lon": -118.3313694,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3351",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "addr:unit": "101",
+    "amenity": "fast_food",
+    "branch": "Marketplace at Hollywood",
+    "brand": "Panda Express",
+    "brand:wikidata": "Q1358690",
+    "cuisine": "chinese",
+    "name": "Panda Express",
+    "opening_hours": "Mo-Fr 09:30-22:30; Sa-Su 10:00-22:30",
+    "phone": "+1 310-673-2117",
+    "takeaway": "yes",
+    "website": "https://www.pandaexpress.com/locations/ca/inglewood/822"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11749459355,
+   "lat": 33.9465661,
+   "lon": -118.3321748,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3421",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "fast_food",
+    "brand": "Chipotle",
+    "brand:wikidata": "Q465751",
+    "cuisine": "mexican",
+    "name": "Chipotle",
+    "official_name": "Chipotle Mexican Grill",
+    "phone": "+1 424-732-7533",
+    "takeaway": "yes",
+    "website": "https://locations.chipotle.com/ca/inglewood/3421-w-century-blvd"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11749459358,
+   "lat": 33.948049,
+   "lon": -118.3320006,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3451",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "brand": "Staples",
+    "brand:wikidata": "Q785943",
+    "name": "Staples",
+    "opening_hours": "Mo-Fr 08:00-20:00; Sa 09:00-19:00; Su 11:00-17:00",
+    "shop": "stationery",
+    "website": "https://stores.staples.com/ca/inglewood/3451-west-century-blvd"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11749459359,
+   "lat": 33.9468998,
+   "lon": -118.3334723,
+   "tags": {
+    "brand": "Foot Locker",
+    "brand:wikidata": "Q63335",
+    "check_date": "2024-08-16",
+    "check_date:opening_hours": "2024-08-16",
+    "name": "Foot Locker",
+    "opening_hours": "Mo-Sa 10:00-20:00; Su 11:00-19:00",
+    "shop": "shoes",
+    "website": "https://stores.footlocker.com/ca/inglewood/3501-west-century-boulevard-8509.html"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11749459360,
+   "lat": 33.9458236,
+   "lon": -118.333619,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3561",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:wikidata": "Q244457",
+    "cuisine": "sandwich",
+    "name": "Subway",
+    "opening_hours": "Mo-Fr 07:00-22:00; Sa-Su 08:00-22:00",
+    "phone": "+1 310-674-3588",
+    "takeaway": "yes",
+    "website": "https://restaurants.subway.com/united-states/ca/inglewood/3561-w-century-blvd"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11749459361,
+   "lat": 33.945812,
+   "lon": -118.3338099,
+   "tags": {
+    "amenity": "ice_cream",
+    "brand": "Yogurtland",
+    "brand:wikidata": "Q8054428",
+    "cuisine": "frozen_yogurt",
+    "name": "Yogurtland",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11749467469,
+   "lat": 33.9457393,
+   "lon": -118.3445818,
+   "tags": {
+    "brand": "ExtraMile",
+    "brand:wikidata": "Q64224605",
+    "name": "ExtraMile",
+    "shop": "convenience"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11752071056,
+   "lat": 33.9456714,
+   "lon": -118.3487387,
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Louisiana Famous Fried Chicken",
+    "brand:wikidata": "Q6689122",
+    "cuisine": "chicken",
+    "name": "Louisiana Famous Fried Chicken",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11752071064,
+   "lat": 33.9456698,
+   "lon": -118.3618356,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "4801",
+    "addr:postcode": "90304",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "cafe",
+    "branch": "Century & Inglewood",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "phone": "+1 424-500-0151",
+    "ref": "1030288",
+    "takeaway": "yes",
+    "website": "https://www.starbucks.com/store-locator/store/1030288/century-inglewood-4801-w-century-blvd-inglewood-ca-903041314-us"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11752071065,
+   "lat": 33.945244,
+   "lon": -118.3647589,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "4940",
+    "addr:postcode": "90304",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "fast_food",
+    "branch": "Century & Felton",
+    "brand": "Panda Express",
+    "brand:wikidata": "Q1358690",
+    "cuisine": "chinese",
+    "name": "Panda Express",
+    "opening_hours": "Mo-Th 08:30-23:00; Fr 08:30-23:30; Sa 09:00-23:30; Su 09:00-22:30",
+    "phone": "+1 310-419-0468",
+    "takeaway": "yes",
+    "website": "https://www.pandaexpress.com/locations/ca/inglewood/1405"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11752089169,
+   "lat": 33.9457826,
+   "lon": -118.3705325,
+   "tags": {
+    "brand": "ampm",
+    "brand:wikidata": "Q306960",
+    "name": "ampm",
+    "shop": "convenience"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11889428469,
+   "lat": 34.0268281,
+   "lon": -118.3836696,
+   "tags": {
+    "addr:housenumber": "3515",
+    "addr:postcode": "90232",
+    "addr:street": "Helms Avenue",
+    "internet_access": "wlan",
+    "name": "Bar Nine",
+    "opening_hours": "Mo-Su 08:00-16:00",
+    "shop": "coffee",
+    "website": "https://barnine.us/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11980210157,
+   "lat": 34.0003168,
+   "lon": -118.33023,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4720",
+    "addr:postcode": "90043",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "amenity": "fast_food",
+    "brand": "Church's Chicken",
+    "brand:wikidata": "Q1089932",
+    "cuisine": "chicken",
+    "drive_through": "yes",
+    "name": "Church's Chicken",
+    "phone": "+1 323-294-5443",
+    "website": "https://locations.churchs.com/ca/los-angeles/4720-crenshaw-boulevard"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11980210158,
+   "lat": 34.007955,
+   "lon": -118.334794,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4210",
+    "addr:postcode": "90008",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "amenity": "fast_food",
+    "brand": "Jack in the Box",
+    "brand:wikidata": "Q1538507",
+    "cuisine": "burger",
+    "name": "Jack in the Box",
+    "phone": "+1 323-293-0034",
+    "takeaway": "yes",
+    "website": "https://locations.jackinthebox.com/us/ca/los-angeles/4210-crenshaw-blvd"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11980210159,
+   "lat": 34.0133217,
+   "lon": -118.336631,
+   "tags": {
+    "addr:city": "Baldwin Hills",
+    "addr:housenumber": "3939",
+    "addr:postcode": "90008",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "amenity": "fast_food",
+    "brand": "Chipotle",
+    "brand:wikidata": "Q465751",
+    "cuisine": "mexican",
+    "name": "Chipotle",
+    "official_name": "Chipotle Mexican Grill",
+    "phone": "+1 323-347-2108",
+    "takeaway": "yes",
+    "website": "https://locations.chipotle.com/ca/baldwin-hills/3939-crenshaw-blvd"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11980210160,
+   "lat": 34.0170144,
+   "lon": -118.3356476,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3825",
+    "addr:postcode": "90008",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "addr:unit": "104",
+    "amenity": "fast_food",
+    "branch": "Los Angeles Crenshaw Boulevard",
+    "brand": "Wingstop",
+    "brand:wikidata": "Q8025339",
+    "cuisine": "wings",
+    "name": "Wingstop",
+    "phone": "+1 323-296-9464",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11980259917,
+   "lat": 33.959732,
+   "lon": -118.325214,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "2934",
+    "addr:postcode": "90305",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Boulevard",
+    "amenity": "fast_food",
+    "brand": "Popeyes",
+    "brand:wikidata": "Q1330910",
+    "cuisine": "chicken",
+    "delivery": "yes",
+    "drive_through": "yes",
+    "indoor_seating": "yes",
+    "internet_access": "wlan",
+    "name": "Popeyes",
+    "official_name": "Popeyes Louisiana Kitchen",
+    "opening_hours": "10:00-21:00",
+    "phone": "+1 424-243-0903",
+    "takeaway": "yes",
+    "website": "https://www.popeyes.com/store-locator/store/restaurant_241573"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11980259985,
+   "lat": 33.976106,
+   "lon": -118.3584338,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "955",
+    "addr:postcode": "90302",
+    "addr:state": "CA",
+    "addr:street": "North La Brea Avenue",
+    "amenity": "fast_food",
+    "brand": "Domino's",
+    "brand:wikidata": "Q839466",
+    "cuisine": "pizza",
+    "name": "Domino's",
+    "opening_hours": "Mo-Th 10:00-24:00; Fr-Sa 10:00-01:00; Su 10:00-24:00",
+    "phone": "+1 310-673-9090",
+    "ref": "8452",
+    "takeaway": "yes",
+    "website": "https://pizza.dominos.com/california/inglewood/955-n-la-brea-ave"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11980259986,
+   "lat": 33.9762459,
+   "lon": -118.3737246,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "6909",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "La Tijera Boulevard",
+    "amenity": "fast_food",
+    "branch": "Los Angeles La Tijera",
+    "brand": "Wingstop",
+    "brand:wikidata": "Q8025339",
+    "cuisine": "wings",
+    "drive_through": "no",
+    "name": "Wingstop",
+    "phone": "+1 310-670-9464",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11980259987,
+   "lat": 33.9769965,
+   "lon": -118.3697893,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "6802",
+    "addr:postcode": "90302",
+    "addr:state": "CA",
+    "addr:street": "South La Cienega Boulevard",
+    "amenity": "fast_food",
+    "branch": "La Cienega & Centinela",
+    "brand": "Panda Express",
+    "brand:wikidata": "Q1358690",
+    "cuisine": "chinese",
+    "drive_through": "no",
+    "name": "Panda Express",
+    "opening_hours": "Mo-Th 09:30-23:30; Fr 09:00-24:00; Sa-Su 09:30-23:30",
+    "phone": "+1 310-568-8469",
+    "takeaway": "yes",
+    "website": "https://www.pandaexpress.com/locations/ca/inglewood/1488"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11980259988,
+   "lat": 33.9620491,
+   "lon": -118.3665893,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "605",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Boulevard",
+    "alt_name": "Jamba Juice",
+    "amenity": "fast_food",
+    "branch": "Manchester & Oak",
+    "brand": "Jamba",
+    "brand:wikidata": "Q3088784",
+    "cuisine": "juice",
+    "name": "Jamba",
+    "opening_hours": "08:00-19:00",
+    "phone": "+1 323-406-6374",
+    "takeaway": "yes",
+    "website": "https://locations.jamba.com/ca/inglewood/605-w-manchester-blvd"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11980259989,
+   "lat": 33.96131,
+   "lon": -118.36128,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "344",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "West Manchester",
+    "amenity": "fast_food",
+    "brand": "Carl's Jr.",
+    "brand:wikidata": "Q1043486",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "name": "Carl's Jr.",
+    "phone": "+1 310-671-1686",
+    "ref": "1100114",
+    "takeaway": "yes",
+    "website": "https://locations.carlsjr.com/ca/inglewood/344-w-manchester"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11980259990,
+   "lat": 33.9525471,
+   "lon": -118.3529293,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "901",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "South La Brea Avenue",
+    "amenity": "fast_food",
+    "brand": "Domino's",
+    "brand:wikidata": "Q839466",
+    "cuisine": "pizza",
+    "name": "Domino's",
+    "opening_hours": "Mo-Th 10:30-24:00; Fr-Sa 10:30-01:00; Su 10:30-24:00",
+    "phone": "+1 310-677-1900",
+    "ref": "7833",
+    "takeaway": "yes",
+    "website": "https://pizza.dominos.com/california/inglewood/901-s-la-brea-ave"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12001615164,
+   "lat": 33.9767839,
+   "lon": -118.3610523,
+   "tags": {
+    "brand": "American Automobile Association",
+    "brand:wikidata": "Q463436",
+    "name": "American Automobile Association",
+    "shop": "travel_agency",
+    "short_name": "AAA"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12001615165,
+   "lat": 33.9789856,
+   "lon": -118.3706875,
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Fatburger",
+    "brand:wikidata": "Q1397976",
+    "cuisine": "burger",
+    "indoor_seating": "yes",
+    "name": "Fatburger",
+    "outdoor_seating": "yes",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12001622820,
+   "lat": 33.9773314,
+   "lon": -118.3684871,
+   "tags": {
+    "amenity": "bar",
+    "name": "The Green Horse"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12035679434,
+   "lat": 33.9648659,
+   "lon": -118.3527971,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "220",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "North La Brea Avenue",
+    "brand": "Target",
+    "brand:wikidata": "Q1046951",
+    "name": "Target",
+    "opening_hours": "Mo-Fr 07:00-22:00; Sa-Su 08:00-22:00",
+    "phone": "+1 424-439-5117",
+    "shop": "department_store",
+    "website": "https://www.target.com/sl/inglewood-florence-and-la-brea/3343"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12054040526,
+   "lat": 33.9476554,
+   "lon": -118.3416745,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "1209",
+    "addr:postcode": "90305",
+    "addr:state": "CA",
+    "addr:street": "District Drive",
+    "addr:unit": "1100a",
+    "branch": "Hollywood Park",
+    "brand": "JD Sports",
+    "brand:wikidata": "Q6108019",
+    "name": "JD Sports",
+    "opening_hours": "Mo-Su 10:00-21:00",
+    "phone": "+1-424-732-3474",
+    "shop": "sports",
+    "website": "https://stores.jdsports.com/ca/inglewood/hollywood-park.html"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12054040529,
+   "lat": 33.9466025,
+   "lon": -118.3420444,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "1245",
+    "addr:postcode": "90305",
+    "addr:state": "CA",
+    "addr:street": "District Drive",
+    "name": "Residency Art Gallery",
+    "opening_hours": "We-Sa 11:00-17:00",
+    "tourism": "gallery",
+    "website": "https://www.residencyart.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12194914386,
+   "lat": 33.9768924,
+   "lon": -118.3697882,
+   "tags": {
+    "brand": "T-Mobile",
+    "brand:wikidata": "Q3511885",
+    "name": "T-Mobile",
+    "shop": "mobile_phone"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12195820875,
+   "lat": 33.976679,
+   "lon": -118.3715887,
+   "tags": {
+    "alt_name": "Dunkin' Donuts",
+    "amenity": "fast_food",
+    "brand": "Dunkin'",
+    "brand:wikidata": "Q847743",
+    "cuisine": "donut;coffee_shop",
+    "drive_through": "no",
+    "name": "Dunkin'",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12195820876,
+   "lat": 33.97693,
+   "lon": -118.3719051,
+   "tags": {
+    "brand": "Spectrum",
+    "brand:wikidata": "Q7805197",
+    "name": "Spectrum",
+    "shop": "telecommunication"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12195820877,
+   "lat": 33.9770998,
+   "lon": -118.3712074,
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Taco Bell",
+    "brand:wikidata": "Q752941",
+    "cuisine": "tex-mex",
+    "name": "Taco Bell",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12195820879,
+   "lat": 33.9775569,
+   "lon": -118.3719445,
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Dave's Hot Chicken",
+    "brand:wikidata": "Q108292298",
+    "cuisine": "chicken",
+    "indoor_seating": "yes",
+    "name": "Dave's Hot Chicken",
+    "outdoor_seating": "yes",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12196261181,
+   "lat": 33.9768541,
+   "lon": -118.3762026,
+   "tags": {
+    "name": "S.W.E.D.",
+    "shop": "cannabis"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12245021214,
+   "lat": 33.9767621,
+   "lon": -118.371691,
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Jersey Mike's Subs",
+    "brand:wikidata": "Q6184897",
+    "cuisine": "sandwich",
+    "name": "Jersey Mike's Subs",
+    "short_name": "Jersey Mike's",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12245066175,
+   "lat": 33.9770504,
+   "lon": -118.3725051,
+   "tags": {
+    "brand": "Valvoline",
+    "brand:wikidata": "Q7912852",
+    "name": "Valvoline",
+    "official_name": "Valvoline Instant Oil Change",
+    "shop": "car_repair"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12289612968,
+   "lat": 33.9620967,
+   "lon": -118.3501194,
+   "tags": {
+    "addr:country": "US",
+    "addr:housenumber": "401",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "Manchester Boulevard",
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "check_date": "2024-02-01",
+    "check_date:opening_hours": "2024-02-01",
+    "check_date:opening_hours:drive_through": "2024-02-01",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "indoor_seating": "yes",
+    "internet_access": "wlan",
+    "name": "McDonald's",
+    "opening_hours": "Mo-Su 07:00-20:00",
+    "opening_hours:drive_through": "Mo 05:00-23:00; Tu-Sa 05:00-24:00; Su 05:00-23:00",
+    "phone": "+1 310-677-7575",
+    "takeaway": "yes",
+    "website": "https://www.mcdonalds.com/us/en-us/location/ca/inglewood/401-manchester-blvd/24379.html"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12298320917,
+   "lat": 33.9761767,
+   "lon": -118.3722544,
+   "tags": {
+    "brand": "Marshalls",
+    "brand:wikidata": "Q15903261",
+    "name": "Marshalls",
+    "shop": "department_store"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12335439221,
+   "lat": 33.9767016,
+   "lon": -118.3671871,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "1601",
+    "addr:postcode": "90302",
+    "addr:state": "CA",
+    "addr:street": "Centinela Avenue",
+    "addr:unit": "2",
+    "beauty": "hair;cosmetics",
+    "name": "Hair Central Beauty Supply",
+    "shop": "department_store"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12542723932,
+   "lat": 34.0191534,
+   "lon": -118.3347734,
+   "tags": {
+    "addr:housenumber": "3722",
+    "addr:postcode": "90016",
+    "addr:street": "Crenshaw Boulevard",
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "contact:facebook": "starbucks",
+    "contact:instagram": "starbucks",
+    "cuisine": "coffee_shop",
+    "internet_access": "wlan",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "opening_hours": "Mo-Fr 05:30-20:00; Sa-Su 06:00-20:00",
+    "outdoor_seating": "yes",
+    "phone": "+1 323-292-7911",
+    "takeaway": "yes",
+    "website": "https://starbucks.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12650921555,
+   "lat": 34.0253347,
+   "lon": -118.3573028,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:country": "US",
+    "addr:housenumber": "5162",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "West Jefferson Boulevard",
+    "amenity": "cafe",
+    "email": "info@housecoffeeco.la",
+    "name": "House Coffee Co.",
+    "outdoor_seating": "yes",
+    "phone": "+1 424-955-7273",
+    "website": "https://house-coffee-co.square.site/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12875868201,
+   "lat": 34.0051953,
+   "lon": -118.3316879,
+   "tags": {
+    "addr:housenumber": "4327",
+    "addr:postcode": "90008",
+    "addr:street": "Degnan Boulevard",
+    "name": "Reparations Club",
+    "phone": "+1-323-290-1048",
+    "shop": "books"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12875899101,
+   "lat": 33.9794727,
+   "lon": -118.3353778,
+   "tags": {
+    "addr:housenumber": "6533",
+    "addr:postcode": "90302",
+    "addr:street": "West Boulevard",
+    "name": "Black Lantern Books",
+    "opening_hours": "Fr-Su 12:00-19:00",
+    "phone": "+1-323-524-7987",
+    "shop": "books",
+    "website": "https://BlackLanternBooks.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12918964212,
+   "lat": 33.9639302,
+   "lon": -118.371178,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "8295",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "South La Cienega Boulevard",
+    "craft": "plumber",
+    "name": "Mike Diamond Plumbing, HVAC & Electrical",
+    "opening_hours": "24/7",
+    "operator": "Mike D",
+    "phone": "+1-310-775-2743",
+    "website": "https://www.mikediamondservices.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13018085890,
+   "lat": 34.0188518,
+   "lon": -118.3338482,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3726",
+    "addr:postcode": "90018",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "branch": "Crenshaw Retail Store",
+    "brand": "Goodwill",
+    "brand:wikidata": "Q5583655",
+    "name": "Goodwill",
+    "opening_hours": "Mo-Sa 09:00-21:00; Su 10:00-20:00",
+    "operator": "Goodwill Industries of San Diego County",
+    "operator:wikidata": "Q114928055",
+    "phone": "+1-323-2930-0907",
+    "shop": "charity",
+    "website": "https://www.goodwillsocal.org"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13043386490,
+   "lat": 33.9764616,
+   "lon": -118.3734591,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "6901",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "La Tijera Boulevard",
+    "branch": "140 - La Tijera",
+    "brand": "WSS",
+    "brand:wikidata": "Q7969302",
+    "name": "WSS",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1 424-447-3207",
+    "shop": "shoes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13057189707,
+   "lat": 33.9809352,
+   "lon": -118.3842823,
+   "tags": {
+    "addr:city": "Culver City",
+    "addr:housenumber": "6170",
+    "addr:postcode": "90230",
+    "addr:state": "CA",
+    "addr:street": "Canterbury Drive",
+    "addr:unit": "124",
+    "check_date:currency:XBT": "2025-08-08",
+    "contact:email": "support@fuselac.com",
+    "contact:facebook": "https://www.facebook.com/fuseservicela",
+    "contact:instagram": "https://www.instagram.com/fuseservicela?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
+    "craft": "hvac",
+    "currency:XBT": "yes",
+    "name": "Fuse HVAC Service & Installation",
+    "opening_hours": "Mo-Fr 09:00-17:00; Sa-Su 10:00-15:00",
+    "payment:lightning": "yes",
+    "payment:lightning_contactless": "yes",
+    "payment:onchain": "yes",
+    "phone": "+1-213-279-9223",
+    "website": "https://fuselac.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13078636599,
+   "lat": 33.9767302,
+   "lon": -118.3763389,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5496",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "Centinela Avenue",
+    "amenity": "restaurant",
+    "cuisine": "breakfast;chicken;fried_chicken",
+    "name": "Court Cafe",
+    "opening_hours": "Mo-Th 09:00-16:00; Fr-Su 09:00-18:00",
+    "phone": "+1-310-431-4969",
+    "takeaway": "yes",
+    "website": "https://courtcafela.com/",
+    "website:menu": "https://courtcafela.com/los-angeles-court-cafe-la-food-menu"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13094983229,
+   "lat": 33.9769049,
+   "lon": -118.3313427,
+   "tags": {
+    "name": "Crenshaw Self Storage",
+    "phone": "+1-323-750-7867",
+    "shop": "storage_rental"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13105748185,
+   "lat": 33.9623472,
+   "lon": -118.3722298,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "900",
+    "addr:state": "CA",
+    "addr:street": "West Florence Avenue",
+    "name": "L&W Supply - Inglewood, CA",
+    "phone": "+1-424-414-5318",
+    "shop": "trade",
+    "trade": "building_supplies",
+    "website": "https://lwsupply.com/locations/lw-supply-inglewood-ca/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13226420676,
+   "lat": 34.0184824,
+   "lon": -118.3345862,
+   "tags": {
+    "amenity": "restaurant",
+    "brand": "Denny's",
+    "brand:wikidata": "Q1189695",
+    "cuisine": "american",
+    "name": "Denny's"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13307447301,
+   "lat": 34.0254028,
+   "lon": -118.3430841,
+   "tags": {
+    "addr:housenumber": "4300",
+    "addr:postcode": "90016",
+    "addr:street": "West Jefferson Boulevard",
+    "contact:instagram": "trebolgoods",
+    "name": "Trébol",
+    "shop": "florist",
+    "website": "https://trebolgoods.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13395887511,
+   "lat": 34.0284577,
+   "lon": -118.3727353,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3311",
+    "addr:postcode": "90016-3112",
+    "addr:state": "CA",
+    "addr:street": "South La Cienega Boulevard",
+    "amenity": "cafe",
+    "check_date": "2025-12-22",
+    "contact:email": "alchemistcp@gmail.com",
+    "currency:XBT": "yes",
+    "name": "Alchemist Coffee Project The Cumulus",
+    "opening_hours": "Mo-Fr 07:00-18:00; Sa-Su 07:30-18:00",
+    "payment:lightning": "yes",
+    "payment:lightning:operator": "square",
+    "payment:lightning_contactless": "no",
+    "payment:onchain": "no",
+    "phone": "+1-310-425-8277",
+    "website": "https://alchemistcp.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13513255386,
+   "lat": 33.9762144,
+   "lon": -118.3737566,
+   "tags": {
+    "name": "Beauty Plus",
+    "shop": "beauty"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13513255387,
+   "lat": 33.9761375,
+   "lon": -118.3738346,
+   "tags": {
+    "brand": "PPG Paints",
+    "brand:wikidata": "Q83891559",
+    "name": "PPG Paints",
+    "shop": "paint"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13513255388,
+   "lat": 33.9761828,
+   "lon": -118.3737886,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "italian",
+    "name": "Flamin' Pasta"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13524805454,
+   "lat": 33.9765217,
+   "lon": -118.3589716,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "1130",
+    "addr:postcode": "90302",
+    "addr:state": "CA",
+    "addr:street": "Centinela Avenue",
+    "addr:unit": "B",
+    "check_date": "2026-02-04",
+    "currency:XBT": "yes",
+    "hairdresser": "barber",
+    "name": "Close Up Kuts",
+    "opening_hours": "Tu-Sa 10:00-19:00",
+    "payment:lightning": "yes",
+    "payment:lightning:operator": "square",
+    "payment:lightning_contactless": "no",
+    "payment:onchain": "no",
+    "phone": "+1-310-686-6500",
+    "shop": "hairdresser"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13587282888,
+   "lat": 34.0254645,
+   "lon": -118.330857,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3208",
+    "addr:postcode": "90018",
+    "addr:state": "CA",
+    "addr:street": "West Jefferson Boulevard",
+    "check_date": "2026-02-21",
+    "contact:email": "info@wirelessprofessionalsolutions.com",
+    "contact:facebook": "https://www.facebook.com/wirelesspros323",
+    "craft": "electronics_repair",
+    "currency:XBT": "yes",
+    "name": "Wireless Professional Solutions",
+    "opening_hours": "Mo-Sa 11:00-19:00",
+    "payment:lightning": "yes",
+    "payment:lightning:operator": "square",
+    "payment:lightning_contactless": "no",
+    "payment:onchain": "no",
+    "phone": "+1-323-620-4845",
+    "website": "https://wirelessprofessionalsolutions.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13625136247,
+   "lat": 33.9771915,
+   "lon": -118.3303418,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "6732",
+    "addr:postcode": "90043-4612",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "addr:unit": "K5",
+    "amenity": "restaurant",
+    "check_date": "2026-03-07",
+    "contact:facebook": "https://www.facebook.com/peppersjamaicancuisine/",
+    "contact:instagram": "https://www.instagram.com/peppersjamaicancuisine/",
+    "cuisine": "jamaican;belizean",
+    "currency:XBT": "yes",
+    "name": "Pepper’s Jamaican & Belizean Kitchen",
+    "opening_hours": "Tu-Su 11:00-21:00",
+    "payment:lightning": "yes",
+    "payment:lightning:operator": "square",
+    "payment:lightning_contactless": "no",
+    "payment:onchain": "no",
+    "phone": "+1-323-509-0254"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13625465385,
+   "lat": 33.9697499,
+   "lon": -118.331433,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "7701",
+    "addr:postcode": "90043-4914",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "check_date": "2026-03-07",
+    "contact:email": "Imanigardens@gmail.com",
+    "contact:instagram": "https://www.instagram.com/imani_gardens",
+    "currency:XBT": "yes",
+    "name": "Imani Gardens",
+    "opening_hours": "We 12:00-17:00; Sa 10:30-16:30",
+    "payment:lightning": "yes",
+    "payment:lightning:operator": "square",
+    "payment:lightning_contactless": "no",
+    "payment:onchain": "no",
+    "phone": "+1-714-401-7686",
+    "shop": "farm",
+    "website": "https://imanigardens.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13667407539,
+   "lat": 33.9756663,
+   "lon": -118.3522297,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "740",
+    "addr:postcode": "90302-2432",
+    "addr:state": "CA",
+    "addr:street": "Centinela Avenue",
+    "addr:unit": "204",
+    "check_date": "2026-03-21",
+    "contact:email": "thebodycrafter@gmail.com",
+    "contact:instagram": "https://www.instagram.com/thebodycrafterbynadia",
+    "currency:XBT": "yes",
+    "name": "The Body Crafter by Nadia Inglewood",
+    "opening_hours": "Mo 10:00-16:00; Tu 10:00-17:00; We-Th 10:00-18:00; Fr 09:00-17:00; Sa 09:00-15:00",
+    "payment:lightning": "yes",
+    "payment:lightning:operator": "square",
+    "payment:lightning_contactless": "no",
+    "payment:onchain": "no",
+    "phone": "+1-424-241-2806",
+    "shop": "massage",
+    "website": "https://the-body-crafter-by-nadia.square.site"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13785777843,
+   "lat": 34.0299351,
+   "lon": -118.3842952,
+   "tags": {
+    "addr:housenumber": "3239",
+    "addr:street": "Helms Avenue",
+    "amenity": "restaurant",
+    "cuisine": "asian",
+    "indoor_seating": "yes",
+    "name": "Hayama",
+    "outdoor_seating": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13928325019,
+   "lat": 33.9527995,
+   "lon": -118.3561498,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "125",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "West Arbor Vitae Street",
+    "amenity": "restaurant",
+    "cuisine": "mexican",
+    "name": "Barbarita Restaurant"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13928325021,
+   "lat": 33.9528065,
+   "lon": -118.3567189,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "139",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "West Arbor Vitae Street",
+    "name": "La Poblanita Meat Market and Cocina",
+    "shop": "butcher"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13928325022,
+   "lat": 33.9528037,
+   "lon": -118.356511,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "137",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "West Arbor Vitae Street",
+    "addr:unit": "A",
+    "hairdresser": "barber",
+    "name": "Joel's Barber Shop",
+    "shop": "hairdresser"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13928325023,
+   "lat": 33.9528033,
+   "lon": -118.3565872,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "137",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "West Arbor Vitae Street",
+    "addr:unit": "C",
+    "amenity": "restaurant",
+    "cuisine": "somali",
+    "name": "Banadir Somali Restaurant"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13958547801,
+   "lat": 33.9676066,
+   "lon": -118.354257,
+   "tags": {
+    "amenity": "cafe",
+    "cuisine": "persian",
+    "name": "KUKU Cafe",
+    "name:fa": "کوکو کافه",
+    "name:he": "קוקו קפה (אוכל פרסי)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13963337812,
+   "lat": 33.9887782,
+   "lon": -118.3340087,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3526",
+    "addr:postcode": "90043",
+    "addr:state": "CA",
+    "addr:street": "West Slauson Avenue",
+    "name": "SÜPRMARKT",
+    "shop": "greengrocer",
+    "source": "local knowledge",
+    "website": "https://www.theguardian.com/us-news/2024/dec/22/los-angeles-food-desert-suprmarkt-grocery-store"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14049870901,
+   "lat": 33.9501832,
+   "lon": -118.3442391,
+   "tags": {
+    "addr:housenumber": "1035 #2",
+    "addr:postcode": "90301",
+    "addr:street": "South Prairie Avenue",
+    "check_date": "2026-07-25",
+    "check_date:opening_hours": "2026-07-25",
+    "email": "inglewoodorders@sweetredpeach.com",
+    "name": "Sweet Red Peach",
+    "opening_hours": "Mo-Sa 11:00-19:00; Su 11:00-17:00",
+    "phone": "+1-310-671-2253",
+    "shop": "bakery",
+    "website": "https://sweetredpeach.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14050025601,
+   "lat": 34.0099438,
+   "lon": -118.3370948,
+   "tags": {
+    "addr:housenumber": "3650 Suite 100",
+    "addr:postcode": "90008",
+    "addr:street": "West Martin Luther King Junior Boulevard",
+    "check_date": "2026-07-25",
+    "email": "info@southerngirldesserts.com",
+    "name": "Southern Girl Desserts",
+    "phone": "+1-323-293-2253",
+    "shop": "bakery",
+    "website": "https://southerngirldesserts.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14050031501,
+   "lat": 34.0101131,
+   "lon": -118.3370471,
+   "tags": {
+    "addr:housenumber": "3650 Suite 245",
+    "addr:postcode": "90008",
+    "addr:street": "West Martin Luther King Junior Boulevard",
+    "check_date": "2026-07-25",
+    "email": "malikbooks@att.net",
+    "name": "Malik Books",
+    "phone": "+1-323-389-8040",
+    "shop": "books",
+    "website": "http://malikbooks.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14050065401,
+   "lat": 33.9887373,
+   "lon": -118.3539112,
+   "tags": {
+    "addr:housenumber": "4442",
+    "addr:postcode": "90043",
+    "addr:street": "West Slauson Avenue",
+    "check_date": "2026-07-25",
+    "check_date:opening_hours": "2026-07-25",
+    "name": "Crustees",
+    "opening_hours": "Su-Fr 10:00-20:00",
+    "phone": "+1-323-815-9910",
+    "shop": "bakery",
+    "website": "https://crustees.toast.site/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14059053383,
+   "lat": 33.9899265,
+   "lon": -118.330439,
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5730",
+    "addr:postcode": "90043-2410",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "check_date": "2026-07-29",
+    "contact:email": "g3markets@gmail.com",
+    "contact:instagram": "https://www.instagram.com/G3markets",
+    "contact:phone": "+1-833-876-4646",
+    "currency:XBT": "yes",
+    "name": "Go Go Grocery Markets",
+    "opening_hours": "Sa[1,3,5] 09:00-15:00",
+    "payment:lightning": "yes",
+    "payment:lightning:operator": "square",
+    "payment:lightning_contactless": "no",
+    "payment:onchain": "no",
+    "shop": "farm",
+    "street_vendor": "yes",
+    "website": "https://www.g3markets.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14060196902,
+   "lat": 33.9766254,
+   "lon": -118.3652132,
+   "tags": {
+    "addr:housenumber": "1515",
+    "addr:postcode": "90302",
+    "addr:street": "Centinela Avenue",
+    "check_date": "2026-07-29",
+    "check_date:opening_hours": "2026-07-29",
+    "name": "Harriet’s Cheesecakes Unlimited",
+    "opening_hours": "Tu-Sa 11:00-18:00",
+    "phone": "+1-310-419-2259",
+    "shop": "bakery",
+    "website": "https://harrietscheesecakesunlimited.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14060252501,
+   "lat": 34.0150443,
+   "lon": -118.334743,
+   "tags": {
+    "addr:housenumber": "3864",
+    "addr:postcode": "90008",
+    "addr:street": "Crenshaw Boulevard",
+    "amenity": "restaurant",
+    "check_date": "2026-07-29",
+    "check_date:opening_hours": "2026-07-29",
+    "cuisine": "american;hot_dog",
+    "name": "Earle’s on Crenshaw",
+    "opening_hours": "Mo-Sa 10:00-21:00",
+    "phone": "+1-323-299-2867",
+    "website": "https://www.earlesrestaurant.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14060260501,
+   "lat": 33.9880938,
+   "lon": -118.362485,
+   "tags": {
+    "addr:housenumber": "4859",
+    "addr:postcode": "90056",
+    "addr:street": "West Slauson Avenue",
+    "check_date": "2026-07-29",
+    "check_date:opening_hours": "2026-07-29",
+    "email": "mike@mikesdelionline.com",
+    "name": "Mike’s Deli",
+    "opening_hours": "Mo-Sa 08:00-20:00; Su 10:00-17:30",
+    "phone": "+1-323-298-5960",
+    "shop": "deli",
+    "website": "https://mikesdelionline.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14205435401,
+   "lat": 34.0055423,
+   "lon": -118.3317892,
+   "tags": {
+    "addr:housenumber": "4311",
+    "addr:postcode": "90008",
+    "addr:street": "Degnan Boulevard",
+    "name": "The Plant Chica",
+    "opening_hours": "We-Su 10:00-17:00",
+    "phone": "+13235707394",
+    "shop": "garden_centre",
+    "website": "https://theplantchica.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14356238601,
+   "lat": 34.0228112,
+   "lon": -118.3717533,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "mediterranean",
+    "name": "Quebobs"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14362137452,
+   "lat": 33.9668085,
+   "lon": -118.3540355,
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "311",
+    "addr:postcode": "90302",
+    "addr:state": "CA",
+    "addr:street": "North La Brea Avenue",
+    "addr:unit": "1550",
+    "beauty": "skin_care",
+    "check_date": "2026-11-09",
+    "currency:XBT": "yes",
+    "name": "Skin Essence Clinic",
+    "opening_hours": "Mo-Tu 11:00-16:00; Th-Fr 11:00-18:00; Sa 09:00-15:00",
+    "payment:lightning": "yes",
+    "payment:lightning:operator": "square",
+    "payment:lightning_contactless": "no",
+    "payment:onchain": "no",
+    "phone": "+1-323-750-8446",
+    "shop": "beauty",
+    "website": "https://skinessence.clinic/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 131545198,
+   "center": {
+    "lat": 33.9602484,
+    "lon": -118.3492222
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "500",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "East Manchester Boulevard",
+    "brand": "Vons",
+    "brand:wikidata": "Q7941609",
+    "building": "retail",
+    "designation": "Safeway 2502",
+    "ele": "55.7",
+    "height": "12.4",
+    "lacounty:ain": "4021024015",
+    "lacounty:bld_id": "455959808063",
+    "name": "Vons",
+    "phone": "+1 310-677-0286",
+    "shop": "supermarket",
+    "start_date": "1994",
+    "website": "https://local.vons.com/ca/inglewood/500-e-manchester-blvd.html"
+   }
+  },
+  {
+   "type": "way",
+   "id": 159259685,
+   "center": {
+    "lat": 34.0233377,
+    "lon": -118.3738178
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3535",
+    "addr:postcode": "90016-4407",
+    "addr:state": "CA",
+    "addr:street": "South La Cienega Boulevard",
+    "brand": "Target",
+    "brand:wikidata": "Q1046951",
+    "building": "yes",
+    "ele": "36.5",
+    "height": "6.6",
+    "lacounty:ain": "4205028001",
+    "lacounty:bld_id": "2014073496790000",
+    "name": "Target",
+    "opening_hours": "07:00-22:00",
+    "phone": "+1 310-895-1131",
+    "shop": "department_store",
+    "website": "https://www.target.com/sl/los-angeles/1306"
+   }
+  },
+  {
+   "type": "way",
+   "id": 179226565,
+   "center": {
+    "lat": 33.9466824,
+    "lon": -118.329961
+   },
+   "tags": {
+    "building": "retail",
+    "ele": "58.3",
+    "height": "14.4",
+    "lacounty:ain": "4025020013",
+    "lacounty:bld_id": "461468803108",
+    "name": "El Super Mexican Supermarket",
+    "shop": "supermarket",
+    "start_date": "2004"
+   }
+  },
+  {
+   "type": "way",
+   "id": 179226566,
+   "center": {
+    "lat": 33.9461302,
+    "lon": -118.3296432
+   },
+   "tags": {
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "building": "retail",
+    "contact:website": "https://www.7-eleven.com/locations/ca/inglewood/3311-w-century-33404",
+    "ele": "52.8",
+    "height": "7.9",
+    "lacounty:ain": "4025020014",
+    "lacounty:bld_id": "461691802921",
+    "name": "7-Eleven",
+    "shop": "convenience",
+    "start_date": "2004"
+   }
+  },
+  {
+   "type": "way",
+   "id": 179229710,
+   "center": {
+    "lat": 33.948251,
+    "lon": -118.3303116
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3363",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "Century Boulevard",
+    "alt_name": "Home Depot",
+    "branch": "Inglewood",
+    "brand": "The Home Depot",
+    "brand:wikidata": "Q864407",
+    "building": "commercial",
+    "building:units": "1",
+    "ele": "59.3",
+    "height": "14.3",
+    "lacounty:ain": "4025020003",
+    "lacounty:bld_id": "461352803610",
+    "name": "The Home Depot",
+    "opening_hours": "Mo-Sa 06:00-22:00; Su 07:00-20:00",
+    "phone": "+1 310-677-1944",
+    "ref": "1010",
+    "shop": "doityourself",
+    "start_date": "2000",
+    "website": "https://www.homedepot.com/l/inglewood/ca/inglewood/90303/1010"
+   }
+  },
+  {
+   "type": "way",
+   "id": 226827350,
+   "center": {
+    "lat": 33.946017,
+    "lon": -118.3301695
+   },
+   "tags": {
+    "brand": "Walgreens",
+    "brand:wikidata": "Q1591889",
+    "building": "retail",
+    "ele": "54.8",
+    "height": "10.3",
+    "lacounty:ain": "4025020015",
+    "lacounty:bld_id": "461473802840",
+    "name": "Walgreens",
+    "shop": "chemist",
+    "start_date": "2003",
+    "website": "https://www.walgreens.com/locator/walgreens-3331+w+century+blvd-inglewood-ca-90303/id=6974"
+   }
+  },
+  {
+   "type": "way",
+   "id": 226827353,
+   "center": {
+    "lat": 33.9484082,
+    "lon": -118.3335139
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3471",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "brand": "Target",
+    "brand:wikidata": "Q1046951",
+    "building": "commercial",
+    "ele": "55.9",
+    "height": "13.4",
+    "lacounty:ain": "4025020001",
+    "lacounty:bld_id": "460723803637",
+    "name": "Target",
+    "opening_hours": "08:00-23:00",
+    "phone": "+1 310-677-2436",
+    "shop": "department_store",
+    "start_date": "2000",
+    "website": "https://www.target.com/sl/inglewood/1329"
+   }
+  },
+  {
+   "type": "way",
+   "id": 226827355,
+   "center": {
+    "lat": 33.9457968,
+    "lon": -118.3273747
+   },
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "El Pollo Loco",
+    "brand:wikidata": "Q2353849",
+    "building": "commercial",
+    "building:units": "1",
+    "cuisine": "mexican",
+    "ele": "54.1",
+    "height": "4.3",
+    "lacounty:ain": "4025017020",
+    "lacounty:bld_id": "462379802793",
+    "name": "El Pollo Loco",
+    "start_date": "1992",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 226827367,
+   "center": {
+    "lat": 33.9457806,
+    "lon": -118.3323416
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3411",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "fast_food",
+    "brand": "In-N-Out Burger",
+    "brand:wikidata": "Q1205312",
+    "building": "retail",
+    "cuisine": "burger",
+    "ele": "51.8",
+    "height": "9.4",
+    "lacounty:ain": "4025020008",
+    "lacounty:bld_id": "460878802838",
+    "name": "In-N-Out Burger",
+    "ref": "166",
+    "start_date": "2002",
+    "takeaway": "yes",
+    "website": "https://locations.in-n-out.com/166"
+   }
+  },
+  {
+   "type": "way",
+   "id": 226827374,
+   "center": {
+    "lat": 33.9458274,
+    "lon": -118.3317421
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3401",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "alt_name": "Jamba Juice",
+    "amenity": "fast_food",
+    "branch": "Hollywood Park",
+    "brand": "Jamba",
+    "brand:wikidata": "Q3088784",
+    "building": "retail",
+    "building:units": "2",
+    "cuisine": "juice",
+    "ele": "52.1",
+    "height": "9.3",
+    "lacounty:ain": "4025020017",
+    "lacounty:bld_id": "461040802832",
+    "name": "Jamba",
+    "opening_hours": "Mo-Fr 08:30-20:00; Sa-Su 09:00-20:30",
+    "phone": "+1 310-412-8005",
+    "start_date": "2003",
+    "takeaway": "yes",
+    "website": "https://locations.jamba.com/ca/inglewood/3401-w-century-blvd"
+   }
+  },
+  {
+   "type": "way",
+   "id": 263169825,
+   "center": {
+    "lat": 34.0222512,
+    "lon": -118.3561103
+   },
+   "tags": {
+    "brand": "CVS Pharmacy",
+    "brand:website": "https://www.cvs.com/",
+    "brand:wikidata": "Q2078880",
+    "building": "retail",
+    "building:units": "1",
+    "ele": "42.0",
+    "height": "10.4",
+    "lacounty:ain": "5047004032;5047004031;5047004029",
+    "lacounty:bld_id": "453801830600;453709830620;453752830682",
+    "name": "CVS Pharmacy",
+    "shop": "chemist",
+    "short_name": "CVS",
+    "start_date": "2003",
+    "website": "https://www.cvs.com/store-locator/los-angeles-ca-pharmacies/5101-obama-blvd-los-angeles-ca-90016/storeid=9580"
+   }
+  },
+  {
+   "type": "way",
+   "id": 263169831,
+   "center": {
+    "lat": 33.9770105,
+    "lon": -118.3730322
+   },
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "El Pollo Loco",
+    "brand:wikidata": "Q2353849",
+    "building": "retail",
+    "building:levels": "1",
+    "cuisine": "mexican",
+    "ele": "41.5",
+    "height": "4.9",
+    "lacounty:ain": "4103003021",
+    "lacounty:bld_id": "448565814220",
+    "name": "El Pollo Loco",
+    "outdoor_seating": "yes",
+    "start_date": "2000",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 263169836,
+   "center": {
+    "lat": 34.0211613,
+    "lon": -118.3565787
+   },
+   "tags": {
+    "amenity": "fast_food",
+    "building": "retail",
+    "ele": "37.0",
+    "height": "4.9",
+    "lacounty:ain": "5025010001",
+    "lacounty:bld_id": "453612830274",
+    "name": "New Panda Buffet",
+    "start_date": "1948",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 263169838,
+   "center": {
+    "lat": 34.0218276,
+    "lon": -118.3552418
+   },
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Del Taco",
+    "brand:wikidata": "Q1183818",
+    "building": "yes",
+    "cuisine": "mexican",
+    "ele": "37.8",
+    "height": "6.3",
+    "lacounty:ain": "5046013007",
+    "lacounty:bld_id": "454046830508",
+    "name": "Del Taco",
+    "start_date": "1997",
+    "takeaway": "yes",
+    "website": "https://locations.deltaco.com/us/ca/baldwin-hills/3540-south-la-brea-ave"
+   }
+  },
+  {
+   "type": "way",
+   "id": 265099602,
+   "center": {
+    "lat": 33.9761219,
+    "lon": -118.384869
+   },
+   "tags": {
+    "landuse": "commercial",
+    "name": "Airport Marina",
+    "shop": "car"
+   }
+  },
+  {
+   "type": "way",
+   "id": 296949216,
+   "center": {
+    "lat": 34.0082886,
+    "lon": -118.33631
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3625",
+    "addr:postcode": "90008",
+    "addr:street": "Stocker Street",
+    "amenity": "restaurant",
+    "brand": "IHOP",
+    "brand:wikidata": "Q1185675",
+    "building": "yes",
+    "cuisine": "breakfast;pancake",
+    "ele": "49.2",
+    "height": "7.1",
+    "lacounty:ain": "5032002038",
+    "lacounty:bld_id": "459770825576",
+    "name": "IHOP",
+    "start_date": "1948"
+   }
+  },
+  {
+   "type": "way",
+   "id": 296950267,
+   "center": {
+    "lat": 34.0076425,
+    "lon": -118.337478
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3701",
+    "addr:postcode": "90008",
+    "addr:state": "CA",
+    "addr:street": "Santa Rosalia Drive",
+    "brand": "Staples",
+    "brand:wikidata": "Q785943",
+    "building": "yes",
+    "building:units": "1",
+    "ele": "51.8",
+    "height": "6.9",
+    "lacounty:ain": "7569010015",
+    "lacounty:bld_id": "2014073312660000",
+    "name": "Staples",
+    "opening_hours": "Mo-Fr 08:00-20:00; Sa 09:00-18:00; Su 10:00-18:00",
+    "shop": "stationery",
+    "start_date": "1951",
+    "website": "https://stores.staples.com/ca/los-angeles/3701-w-santa-rosalia-dr"
+   }
+  },
+  {
+   "type": "way",
+   "id": 316828391,
+   "center": {
+    "lat": 33.9766356,
+    "lon": -118.3663275
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "1575",
+    "addr:postcode": "90302",
+    "addr:state": "CA",
+    "addr:street": "Centinela Avenue",
+    "brand": "Smart & Final",
+    "brand:wikidata": "Q7543916",
+    "building": "retail",
+    "building:levels": "1",
+    "building:units": "1",
+    "contact:fax": "+1-310-673-1720",
+    "contact:phone": "+1-310-673-4997",
+    "contact:phone_1": "(310) 673-4998",
+    "ele": "43.2",
+    "height": "5.4",
+    "lacounty:ain": "4017005001",
+    "lacounty:bld_id": "450631814093",
+    "name": "Smart & Final",
+    "opening_hours": "06:00-22:00",
+    "shop": "supermarket",
+    "start_date": "1994",
+    "store_number": "457",
+    "website": "https://www.smartandfinal.com/locations/locations.asp?id=457"
+   }
+  },
+  {
+   "type": "way",
+   "id": 316828948,
+   "center": {
+    "lat": 33.975421,
+    "lon": -118.3570045
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "950",
+    "addr:postcode": "90302",
+    "addr:state": "CA",
+    "addr:street": "North La Brea Avenue",
+    "branch": "Centinela La Brea",
+    "brand": "Ralphs",
+    "brand:wikidata": "Q3929820",
+    "building": "retail",
+    "building:levels": "1",
+    "contact:phone": "+1 310-641-2813",
+    "ele": "49.1",
+    "height": "8.2",
+    "lacounty:ain": "4016003028",
+    "lacounty:bld_id": "453443813607",
+    "name": "Ralphs",
+    "opening_hours": "06:00-01:00",
+    "phone": "+1 310-673-6365",
+    "shop": "supermarket",
+    "start_date": "1979",
+    "website": "https://www.ralphs.com/storeHours?store=70300277"
+   }
+  },
+  {
+   "type": "way",
+   "id": 316831184,
+   "center": {
+    "lat": 33.9755922,
+    "lon": -118.3579179
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "941",
+    "addr:postcode": "90302",
+    "addr:state": "CA",
+    "addr:street": "N La Brea Avenue",
+    "amenity": "cafe",
+    "branch": "La Brea & Centinela",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "building": "retail",
+    "building:units": "28",
+    "cuisine": "coffee_shop",
+    "ele": "43.9",
+    "height": "3.6",
+    "internet_access": "yes",
+    "lacounty:ain": "4016004019",
+    "lacounty:bld_id": "453152813683",
+    "name": "Starbucks",
+    "office": "yes",
+    "official_name": "Starbucks Coffee",
+    "opening_hours": "Mo-Fr 05:00-21:00; Sa-Su 06:00-21:00",
+    "phone": "+1 310-412-2370",
+    "start_date": "1987",
+    "takeaway": "yes",
+    "website": "https://www.starbucks.com/store-locator/store/12054/la-brea-centinela-941-n-la-brea-avenue-inglewood-ca-903022207-us"
+   }
+  },
+  {
+   "type": "way",
+   "id": 316831695,
+   "center": {
+    "lat": 33.979053,
+    "lon": -118.3716003
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5245",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "West Centinela Avenue",
+    "branch": "Ladera Shopping Center",
+    "brand": "Ralphs",
+    "brand:wikidata": "Q3929820",
+    "building": "retail",
+    "building:levels": "1",
+    "name": "Ralphs",
+    "opening_hours": "Su-Sa 06:00-01:00",
+    "phone": "+1 310-641-2813",
+    "roof:levels": "0",
+    "shop": "supermarket",
+    "website": "https://www.ralphs.com/storeHours?store=70300185"
+   }
+  },
+  {
+   "type": "way",
+   "id": 316835131,
+   "center": {
+    "lat": 33.9760352,
+    "lon": -118.3580363
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "957",
+    "addr:postcode": "90302",
+    "addr:state": "CA",
+    "addr:street": "North La Brea Avenue",
+    "amenity": "fast_food",
+    "brand": "Popeyes",
+    "brand:wikidata": "Q1330910",
+    "building": "retail",
+    "building:units": "28",
+    "cuisine": "chicken",
+    "delivery": "yes",
+    "drive_through": "yes",
+    "ele": "45.2",
+    "height": "5.0",
+    "indoor_seating": "yes",
+    "lacounty:ain": "4016004019",
+    "lacounty:bld_id": "453130813850",
+    "name": "Popeyes",
+    "official_name": "Popeyes Louisiana Kitchen",
+    "opening_hours": "09:00-22:00",
+    "phone": "+1 310-894-9588",
+    "start_date": "1987",
+    "takeaway": "yes",
+    "website": "https://www.popeyes.com/store-locator/store/restaurant_82123"
+   }
+  },
+  {
+   "type": "way",
+   "id": 337497191,
+   "center": {
+    "lat": 33.9888735,
+    "lon": -118.3644166
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4925",
+    "addr:postcode": "90056",
+    "addr:state": "CA",
+    "addr:street": "West Slauson Avenue",
+    "alt_name": "Home Depot",
+    "branch": "Ladera Heights",
+    "brand": "The Home Depot",
+    "brand:wikidata": "Q864407",
+    "building": "retail",
+    "ele": "93.6",
+    "height": "12.0",
+    "lacounty:ain": "4201003041",
+    "lacounty:bld_id": "451254818439",
+    "name": "The Home Depot",
+    "opening_hours": "Mo-Sa 06:00-22:00; Su 07:00-20:00",
+    "phone": "+1 323-298-4610",
+    "ref": "1061",
+    "shop": "doityourself",
+    "start_date": "1970",
+    "website": "https://www.homedepot.com/l/Ladera-Heights/CA/Los-Angeles/90056/1061"
+   }
+  },
+  {
+   "type": "way",
+   "id": 337497221,
+   "center": {
+    "lat": 33.987873,
+    "lon": -118.3652149
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5015",
+    "addr:postcode": "90056",
+    "addr:state": "CA",
+    "addr:street": "West Slauson Avenue",
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "building": "commercial",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "ele": "83.7",
+    "height": "4.7",
+    "internet_access": "wlan",
+    "lacounty:ain": "4201003041",
+    "lacounty:bld_id": "450963818168",
+    "name": "McDonald's",
+    "opening_hours": "05:00-23:00",
+    "phone": "+1 323-299-0974",
+    "start_date": "1970",
+    "takeaway": "yes",
+    "website": "https://www.mcdonalds.com/us/en-us/location/11118.html"
+   }
+  },
+  {
+   "type": "way",
+   "id": 407024398,
+   "center": {
+    "lat": 33.9887932,
+    "lon": -118.3338447
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3520",
+    "addr:postcode": "90043",
+    "addr:state": "CA",
+    "addr:street": "West Slauson Avenue",
+    "building": "yes",
+    "building:units": "1",
+    "ele": "66.0",
+    "height": "6.2",
+    "lacounty:ain": "4004005007",
+    "lacounty:bld_id": "460466818476",
+    "name": "Crenshaw Caregivers",
+    "shop": "cannabis",
+    "start_date": "1925"
+   }
+  },
+  {
+   "type": "way",
+   "id": 407261393,
+   "center": {
+    "lat": 33.9892145,
+    "lon": -118.3347069
+   },
+   "tags": {
+    "building": "retail",
+    "building:units": "1",
+    "ele": "65.8",
+    "height": "4.4",
+    "lacounty:ain": "5007022011",
+    "lacounty:bld_id": "460218818625",
+    "name": "Speedy Cash",
+    "shop": "money_lender",
+    "start_date": "1985"
+   }
+  },
+  {
+   "type": "way",
+   "id": 408704081,
+   "center": {
+    "lat": 34.0059131,
+    "lon": -118.3337786
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:country": "US",
+    "addr:housenumber": "4292",
+    "addr:postcode": "90008",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:website": "https://www.mcdonalds.com/",
+    "brand:wikidata": "Q38076",
+    "building": "residential",
+    "building:units": "2",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "ele": "46.7",
+    "height": "6.0",
+    "internet_access": "wlan",
+    "lacounty:ain": "6074017015",
+    "lacounty:bld_id": "2014073312840000",
+    "name": "McDonald's",
+    "opening_hours": "06:00-22:00",
+    "phone": "+1 323-292-4315",
+    "start_date": "2009",
+    "takeaway": "yes",
+    "website": "https://www.mcdonalds.com/us/en-us/location/10070.html"
+   }
+  },
+  {
+   "type": "way",
+   "id": 408712694,
+   "center": {
+    "lat": 34.0049112,
+    "lon": -118.3297377
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4356",
+    "addr:postcode": "90008",
+    "addr:state": "CA",
+    "addr:street": "Leimert Boulevard",
+    "amenity": "restaurant",
+    "brand": "Pizza Hut",
+    "brand:wikidata": "Q191615",
+    "building": "commercial",
+    "building:units": "1",
+    "building:use": "fast_food",
+    "cuisine": "pizza",
+    "ele": "42.8",
+    "height": "4.7",
+    "lacounty:ain": "5023009021",
+    "lacounty:bld_id": "461736824333",
+    "name": "Pizza Hut",
+    "phone": "+1 323-291-4000",
+    "start_date": "2007",
+    "website": "https://locations.pizzahut.com/ca/los-angeles/4356-leimert-blvd"
+   }
+  },
+  {
+   "type": "way",
+   "id": 408845104,
+   "center": {
+    "lat": 34.0107045,
+    "lon": -118.3388515
+   },
+   "tags": {
+    "addr:housenumber": "4070",
+    "addr:postcode": "90008",
+    "addr:street": "Marlton Avenue",
+    "amenity": "fast_food",
+    "building": "retail",
+    "building:start_date": "1995",
+    "cuisine": "chicken",
+    "drink:espresso": "yes",
+    "ele": "41.7",
+    "height": "5.3",
+    "lacounty:ain": "5032002048",
+    "lacounty:bld_id": "458979826453",
+    "name": "Hotville",
+    "opening_hours": "Tu-Su 11:00-21:00",
+    "phone": "+1-323-792-4835"
+   }
+  },
+  {
+   "type": "way",
+   "id": 408845137,
+   "center": {
+    "lat": 34.0111962,
+    "lon": -118.3384658
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4050",
+    "addr:postcode": "90008",
+    "addr:state": "CA",
+    "addr:street": "Marlton Avenue",
+    "amenity": "fast_food",
+    "brand": "Taco Bell",
+    "brand:wikidata": "Q752941",
+    "building": "retail",
+    "check_date": "2026-04-14",
+    "cuisine": "tex-mex",
+    "ele": "40.4",
+    "height": "4.1",
+    "lacounty:ain": "5032002049",
+    "lacounty:bld_id": "459096826629",
+    "name": "Taco Bell",
+    "opening_hours": "Mo-Sa 08:00-24:00; Su 09:00-24:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1 213-262-2623",
+    "start_date": "1989",
+    "takeaway": "yes",
+    "website": "https://locations.tacobell.com/ca/los-angeles/4050-marlton-ave.html"
+   }
+  },
+  {
+   "type": "way",
+   "id": 408847157,
+   "center": {
+    "lat": 34.0146804,
+    "lon": -118.342336
+   },
+   "tags": {
+    "amenity": "fuel",
+    "brand": "Valero",
+    "brand:wikidata": "Q1283291",
+    "building": "retail",
+    "ele": "38.0",
+    "height": "4.6",
+    "lacounty:ain": "5032007006",
+    "lacounty:bld_id": "457929827896",
+    "name": "Valero",
+    "shop": "convenience",
+    "start_date": "1955"
+   }
+  },
+  {
+   "type": "way",
+   "id": 408994577,
+   "center": {
+    "lat": 34.0034371,
+    "lon": -118.3312154
+   },
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "El Pollo Loco",
+    "brand:wikidata": "Q2353849",
+    "building": "yes",
+    "building:units": "1",
+    "building:use": "fast_food",
+    "cuisine": "mexican",
+    "ele": "45.8",
+    "height": "4.5",
+    "lacounty:ain": "5013023012",
+    "lacounty:bld_id": "461280823796",
+    "name": "El Pollo Loco",
+    "start_date": "2000",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 409382791,
+   "center": {
+    "lat": 34.0212129,
+    "lon": -118.3268096
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:country": "US",
+    "addr:housenumber": "3650",
+    "addr:postcode": "90018",
+    "addr:state": "CA",
+    "addr:street": "9th Avenue",
+    "building": "warehouse",
+    "building:levels": "1",
+    "ele": "45.3",
+    "height": "7.9",
+    "lacounty:ain": "5044018025",
+    "lacounty:bld_id": "462647830292",
+    "name": "Orchirds de Oro",
+    "opening_hours": "\"by appointment\"",
+    "phone": "+1 323-838-4262",
+    "shop": "garden_centre",
+    "start_date": "1945",
+    "website": "https://orchidsdeoro.com/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 409390616,
+   "center": {
+    "lat": 34.0141491,
+    "lon": -118.3357902
+   },
+   "tags": {
+    "addr:city": "los Angeles",
+    "addr:housenumber": "3901",
+    "addr:postcode": "90008",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "brand": "Albertsons",
+    "brand:wikidata": "Q2831861",
+    "building": "yes",
+    "ele": "48.2",
+    "height": "13",
+    "lacounty:ain": "5032002058",
+    "lacounty:bld_id": "459917827586",
+    "name": "Albertsons",
+    "opening_hours": "Mo-Su 06:00-22:00",
+    "phone": "+1 323-295-1919",
+    "shop": "supermarket",
+    "start_date": "1991",
+    "website": "https://local.albertsons.com/ca/los-angeles/3901-crenshaw-blvd.html"
+   }
+  },
+  {
+   "type": "way",
+   "id": 409390642,
+   "center": {
+    "lat": 34.0151319,
+    "lon": -118.3358018
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3875",
+    "addr:postcode": "90008",
+    "addr:state": "CA",
+    "addr:street": "Crenshaw Boulevard",
+    "building": "yes",
+    "contact:fax": "+1-323-296-1302",
+    "contact:phone": "+1-323-296-6666",
+    "contact:website": "https://www.angelusfuneralhome.com",
+    "ele": "45.3",
+    "height": "10.1",
+    "lacounty:ain": "5045019040",
+    "lacounty:bld_id": "459901828070",
+    "name": "Angelus Funeral Home",
+    "shop": "funeral_directors",
+    "start_date": "1952"
+   }
+  },
+  {
+   "type": "way",
+   "id": 409390735,
+   "center": {
+    "lat": 34.0147482,
+    "lon": -118.3355645
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:postcode": "90008",
+    "addr:state": "CA",
+    "building": "yes",
+    "ele": "40.2",
+    "height": "5.1",
+    "lacounty:ain": "5045019040",
+    "lacounty:bld_id": "459978827918",
+    "name": "Angelus Florist",
+    "shop": "florist",
+    "start_date": "1952"
+   }
+  },
+  {
+   "type": "way",
+   "id": 409398345,
+   "center": {
+    "lat": 33.9892609,
+    "lon": -118.351319
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4343",
+    "addr:postcode": "90043-2815",
+    "addr:state": "CA",
+    "addr:street": "West Slauson Avenue",
+    "atm": "yes",
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "building": "yes",
+    "contact:website": "https://www.7-eleven.com/locations/ca/los-angeles/4343-w-slauson-ave-20545",
+    "delivery": "yes",
+    "ele": "99.8",
+    "fast_food": "yes",
+    "fuel:propane": "yes",
+    "height": "4.8",
+    "lacounty:ain": "5008016040",
+    "lacounty:bld_id": "455169818665",
+    "name": "7-Eleven",
+    "phone": "+1 323-290-2594",
+    "ref": "20545",
+    "shop": "convenience",
+    "start_date": "1979",
+    "website": "https://www.7-eleven.com/locations/ca/los-angeles/4343-w.-slauson-ave.-20545"
+   }
+  },
+  {
+   "type": "way",
+   "id": 409402143,
+   "center": {
+    "lat": 33.9886835,
+    "lon": -118.3538537
+   },
+   "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "cuisine": "ice_cream",
+    "ele": "101.3",
+    "height": "4.7",
+    "lacounty:ain": "4019004042",
+    "lacounty:bld_id": "454402818451",
+    "name": "New Orleans SnoBalls",
+    "outdoor_seating": "yes",
+    "smoking": "outside",
+    "start_date": "2006"
+   }
+  },
+  {
+   "type": "way",
+   "id": 412110399,
+   "center": {
+    "lat": 33.985136,
+    "lon": -118.3266981
+   },
+   "tags": {
+    "addr:housenumber": "6007",
+    "addr:street": "South 8th Avenue",
+    "building": "retail",
+    "building:units": "2",
+    "ele": "51.3",
+    "height": "5.5",
+    "lacounty:ain": "4006001046",
+    "lacounty:bld_id": "2014073419360000",
+    "name": "8th Avenue Liquor & Market",
+    "shop": "alcohol",
+    "start_date": "1928"
+   }
+  },
+  {
+   "type": "way",
+   "id": 412293745,
+   "center": {
+    "lat": 33.9886373,
+    "lon": -118.3545302
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4508",
+    "addr:postcode": "90043",
+    "addr:state": "CA",
+    "addr:street": "West Slauson Avenue",
+    "amenity": "restaurant",
+    "building": "yes",
+    "cuisine": "health_food",
+    "ele": "100.5",
+    "email": "info@simplywholesome.com",
+    "height": "4.5",
+    "lacounty:ain": "4019012009",
+    "lacounty:bld_id": "454210818438",
+    "name": "Simply Wholesome",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "phone": "+1 323-294-2144",
+    "start_date": "1958",
+    "website": "https://www.simplywholesome.com"
+   }
+  },
+  {
+   "type": "way",
+   "id": 413226199,
+   "center": {
+    "lat": 33.9449921,
+    "lon": -118.3779506
+   },
+   "tags": {
+    "brand": "Rocket",
+    "brand:wikidata": "Q121513516",
+    "building": "yes",
+    "ele": "34.4",
+    "height": "4.9",
+    "lacounty:ain": "4129029022",
+    "lacounty:bld_id": "447046802584",
+    "name": "Rocket",
+    "shop": "convenience",
+    "start_date": "1996"
+   }
+  },
+  {
+   "type": "way",
+   "id": 414022119,
+   "center": {
+    "lat": 34.0214418,
+    "lon": -118.3728514
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5800",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "Obama Boulevard",
+    "amenity": "fast_food",
+    "brand": "Carl's Jr.",
+    "brand:wikidata": "Q1043486",
+    "building": "retail",
+    "building:units": "9",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "ele": "34.9",
+    "height": "5.0",
+    "lacounty:ain": "4204020244",
+    "lacounty:bld_id": "448690830394",
+    "name": "Carl's Jr.",
+    "phone": "+1 310-558-0297",
+    "ref": "1100800",
+    "start_date": "1980",
+    "takeaway": "yes",
+    "website": "https://locations.carlsjr.com/ca/los-angeles/5800-obama-blvd"
+   }
+  },
+  {
+   "type": "way",
+   "id": 415373946,
+   "center": {
+    "lat": 33.9596484,
+    "lon": -118.38194
+   },
+   "tags": {
+    "building": "retail",
+    "ele": "43.4",
+    "height": "10.8",
+    "lacounty:ain": "4125016019",
+    "lacounty:bld_id": "445815807950",
+    "name": "Robert’s Market",
+    "shop": "grocery",
+    "start_date": "1949"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420302736,
+   "center": {
+    "lat": 33.9457837,
+    "lon": -118.3707716
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5223",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "building": "yes",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "ele": "36.5",
+    "height": "7.7",
+    "internet_access": "wlan",
+    "lacounty:ain": "4128017030",
+    "lacounty:bld_id": "449230802852",
+    "name": "McDonald's",
+    "opening_hours": "24/7",
+    "phone": "+1 310-410-1707",
+    "start_date": "1986",
+    "takeaway": "yes",
+    "website": "https://www.mcdonalds.com/us/en-us/location/7889.html"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420302753,
+   "center": {
+    "lat": 33.9458559,
+    "lon": -118.3775791
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5535",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "restaurant",
+    "brand": "Denny's",
+    "brand:wikidata": "Q1189695",
+    "building": "yes",
+    "cuisine": "american",
+    "ele": "42.7",
+    "height": "13.4",
+    "lacounty:ain": "4128024902;4128024901",
+    "lacounty:bld_id": "447158802929;447114802847",
+    "name": "Denny's",
+    "phone": "+1-310-410-1712",
+    "store_ref": "1918",
+    "website": "https://www.dennys.com/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420302783,
+   "center": {
+    "lat": 33.9458474,
+    "lon": -118.3780963
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5551",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "brand": "Speedway",
+    "brand:wikidata": "Q7575683",
+    "building": "retail",
+    "ele": "34.8",
+    "height": "5.4",
+    "lacounty:ain": "4128024002",
+    "lacounty:bld_id": "447005802888",
+    "name": "Speedway",
+    "shop": "convenience",
+    "start_date": "1969",
+    "website": "https://www.speedway.com/locations/CA/Los-Angeles/5551-W-Century-Blvd"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420317805,
+   "center": {
+    "lat": 33.9618523,
+    "lon": -118.3703788
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "805",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Boulevard",
+    "building": "retail",
+    "building:levels": "1",
+    "building:units": "1",
+    "building:use": "fast_food",
+    "cuisine": "donut",
+    "drive_through": "yes",
+    "ele": "45.2",
+    "height": "13.8",
+    "historic": "yes",
+    "indoor_seating": "no",
+    "lacounty:ain": "4127026023",
+    "lacounty:bld_id": "449359808688",
+    "name": "Randy’s Donuts",
+    "outdoor_seating": "no",
+    "phone": "+1-310-645-4707",
+    "shop": "bakery",
+    "start_date": "1953",
+    "takeaway": "only",
+    "tourism": "attraction",
+    "website": "http://randys-donuts.com/",
+    "wikidata": "Q2130840",
+    "wikimedia_commons": "Category:Randy's Donuts",
+    "wikipedia": "en:Randy's Donuts"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420317849,
+   "center": {
+    "lat": 33.9601804,
+    "lon": -118.3763918
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "1127",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Boulevard",
+    "amenity": "fast_food",
+    "brand": "Jack in the Box",
+    "brand:wikidata": "Q1538507",
+    "building": "retail",
+    "building:units": "1",
+    "cuisine": "burger",
+    "ele": "39.4",
+    "height": "7.7",
+    "lacounty:ain": "4127024022",
+    "lacounty:bld_id": "447521808110",
+    "name": "Jack in the Box",
+    "phone": "+1 310-337-1945",
+    "start_date": "1965",
+    "takeaway": "yes",
+    "website": "https://locations.jackinthebox.com/us/ca/inglewood/1127-w-manchester-blvd"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420317876,
+   "center": {
+    "lat": 33.9529995,
+    "lon": -118.3730485
+   },
+   "tags": {
+    "amenity": "restaurant",
+    "brand": "Shakey's",
+    "brand:wikidata": "Q6134929",
+    "building": "yes",
+    "building:units": "1",
+    "cuisine": "pizza",
+    "ele": "34.5",
+    "height": "4.5",
+    "lacounty:ain": "4126014050",
+    "lacounty:bld_id": "448532805480",
+    "name": "Shakey's",
+    "start_date": "1964"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420317930,
+   "center": {
+    "lat": 33.9600668,
+    "lon": -118.3772453
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "1201",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Avenue",
+    "building": "retail",
+    "building:levels": "1",
+    "building:units": "1",
+    "ele": "35.8",
+    "height": "4.1",
+    "lacounty:ain": "4127024020",
+    "lacounty:bld_id": "447278808077",
+    "name": "Unismog",
+    "phone": "+1-310-665-0297",
+    "service:vehicle:inspection": "yes",
+    "shop": "car_repair",
+    "start_date": "1957"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420317937,
+   "center": {
+    "lat": 33.9612134,
+    "lon": -118.3722093
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "913",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Boulevard",
+    "amenity": "fast_food",
+    "brand": "Arby's",
+    "brand:wikidata": "Q630866",
+    "building": "commercial",
+    "building:units": "6",
+    "building:use": "fast_food",
+    "check_date": "2024-06-21",
+    "cuisine": "sandwich",
+    "drive_through": "yes",
+    "ele": "37.0",
+    "height": "5.5",
+    "lacounty:ain": "4127028007",
+    "lacounty:bld_id": "448800808470",
+    "name": "Arby's",
+    "opening_hours": "Mo-Th 10:00-23:00; Fr-Sa 10:00-24:00; Su 10:00-23:00",
+    "phone": "+1 310-645-8626",
+    "start_date": "1990",
+    "takeaway": "yes",
+    "website": "https://www.arbys.com/locations/us/ca/inglewood/913-w-manchester-blvd/store-329/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420318035,
+   "center": {
+    "lat": 33.9577814,
+    "lon": -118.3709135
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "8801",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "South La Cienega Boulevard",
+    "alt_name": "Home Depot",
+    "branch": "West Inglewood",
+    "brand": "The Home Depot",
+    "brand:wikidata": "Q864407",
+    "building": "commercial",
+    "ele": "38",
+    "height": "7.4",
+    "lacounty:ain": "4126010063",
+    "lacounty:bld_id": "449157807208",
+    "name": "The Home Depot",
+    "opening_hours": "Mo-Sa 06:00-22:00; Su 07:00-20:00",
+    "phone": "+1 310-417-9051",
+    "ref": "6855",
+    "shop": "doityourself",
+    "start_date": "1993",
+    "website": "https://www.homedepot.com/l/W-Inglewood/CA/Inglewood/90301/6855"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420318541,
+   "center": {
+    "lat": 33.9595378,
+    "lon": -118.3773838
+   },
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "El Pollo Loco",
+    "brand:wikidata": "Q2353849",
+    "building": "commercial",
+    "cuisine": "mexican",
+    "drive_through": "yes",
+    "ele": "38.9",
+    "height": "6.7",
+    "indoor_seating": "yes",
+    "lacounty:ain": "4126001018",
+    "lacounty:bld_id": "447237807865",
+    "name": "El Pollo Loco",
+    "outdoor_seating": "yes",
+    "start_date": "1989",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420324660,
+   "center": {
+    "lat": 33.9769735,
+    "lon": -118.3713771
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5228",
+    "addr:postcode": "90045-2002",
+    "addr:state": "CA",
+    "addr:street": "West Centinela",
+    "amenity": "fast_food",
+    "brand": "Burger King",
+    "brand:wikidata": "Q177054",
+    "building": "retail",
+    "building:levels": "1",
+    "cuisine": "burger",
+    "delivery": "yes",
+    "drive_through": "yes",
+    "ele": "42.1",
+    "height": "4",
+    "internet_access": "wlan",
+    "lacounty:ain": "4103002015",
+    "lacounty:bld_id": "2014073359610000",
+    "name": "Burger King",
+    "opening_hours": "Mo-We 08:00-20:00; Th-Sa 08:00-19:00; Su 08:00-20:00",
+    "phone": "+1 310-649-2146",
+    "ref": "2223",
+    "start_date": "1977",
+    "takeaway": "yes",
+    "website": "https://www.bk.com/store-locator/store/restaurant_1175"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420324661,
+   "center": {
+    "lat": 33.9770594,
+    "lon": -118.3712017
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5220",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "West Centinela Avenue",
+    "alt_name": "Kentucky Fried Chicken",
+    "amenity": "fast_food",
+    "brand": "KFC",
+    "brand:wikidata": "Q524757",
+    "building": "retail",
+    "building:levels": "1",
+    "cuisine": "chicken",
+    "ele": "42.1",
+    "height": "4.0",
+    "lacounty:ain": "4103002015",
+    "lacounty:bld_id": "2014073359610000",
+    "name": "KFC",
+    "start_date": "1977",
+    "takeaway": "yes",
+    "website": "https://locations.kfc.com/ca/los-angeles/5220-w-centinela-ave"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420324669,
+   "center": {
+    "lat": 33.9781491,
+    "lon": -118.3705738
+   },
+   "tags": {
+    "addr:housenumber": "6710",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "South La Tijera Boulevard",
+    "amenity": "restaurant",
+    "building": "yes",
+    "building:units": "1",
+    "ele": "46.2",
+    "height": "5.2",
+    "historic": "yes",
+    "lacounty:ain": "4102001027",
+    "lacounty:bld_id": "449321814636",
+    "name": "Pann's Coffee Shop",
+    "opening_hours": "Mo-Fr 08:00-15:00",
+    "phone": "+1 323-776-3770",
+    "source": "Bing",
+    "start_date": "1957",
+    "website": "https://panns.com",
+    "wikidata": "Q7131356",
+    "wikipedia": "en:Pann's"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420324853,
+   "center": {
+    "lat": 33.9778979,
+    "lon": -118.3716117
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "6721",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "La Tijera Boulevard",
+    "amenity": "restaurant",
+    "brand": "TGI Friday's",
+    "brand:wikidata": "Q1524184",
+    "building": "retail",
+    "building:units": "7",
+    "cuisine": "american",
+    "ele": "44.6",
+    "height": "5.5",
+    "lacounty:ain": "4102001028",
+    "lacounty:bld_id": "449004814540",
+    "name": "TGI Friday's",
+    "start_date": "1964",
+    "website": "https://locations.tgifridays.com/ca/los-angeles/6721-la-tijera-blvd.html"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420667211,
+   "center": {
+    "lat": 33.9703552,
+    "lon": -118.3788735
+   },
+   "tags": {
+    "brand": "ampm",
+    "brand:wikidata": "Q306960",
+    "building": "retail",
+    "ele": "35.7",
+    "height": "5.0",
+    "lacounty:ain": "4104019001",
+    "lacounty:bld_id": "446795811803",
+    "name": "ampm",
+    "shop": "convenience",
+    "start_date": "2008"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420674008,
+   "center": {
+    "lat": 33.9596211,
+    "lon": -118.3797922
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5656",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Avenue",
+    "amenity": "fast_food",
+    "brand": "Burger King",
+    "brand:wikidata": "Q177054",
+    "building": "yes",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "ele": "37.3",
+    "height": "4.9",
+    "lacounty:ain": "7412012902",
+    "lacounty:bld_id": "2014073324530000",
+    "name": "Burger King",
+    "opening_hours": "07:00-20:00",
+    "phone": "+1 424-331-5085",
+    "ref": "903",
+    "takeaway": "yes",
+    "website": "https://www.bk.com/store-locator/store/restaurant_460"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420674011,
+   "center": {
+    "lat": 33.9458863,
+    "lon": -118.379644
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "5625",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "fast_food",
+    "brand": "Carl's Jr.",
+    "brand:wikidata": "Q1043486",
+    "building": "commercial",
+    "building:units": "1",
+    "building:use": "fast_food",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "ele": "33.6",
+    "height": "3.9",
+    "lacounty:ain": "4125026010",
+    "lacounty:bld_id": "446542802910",
+    "name": "Carl's Jr.",
+    "phone": "+1 310-216-9306",
+    "ref": "1100408",
+    "start_date": "1984",
+    "takeaway": "yes",
+    "website": "https://locations.carlsjr.com/ca/los-angeles/5625-w-century-blvd"
+   }
+  },
+  {
+   "type": "way",
+   "id": 421069947,
+   "center": {
+    "lat": 33.9760483,
+    "lon": -118.3741724
+   },
+   "tags": {
+    "brand": "Dollar Tree",
+    "brand:wikidata": "Q5289230",
+    "building": "retail",
+    "ele": "42.4",
+    "height": "9.0",
+    "lacounty:ain": "4103003015;4103003010",
+    "lacounty:bld_id": "448231813880;448226813970",
+    "name": "Dollar Tree",
+    "shop": "variety_store",
+    "start_date": "1954",
+    "website": "https://locations.99only.com/ca/losangeles/discount-store-375.html"
+   }
+  },
+  {
+   "type": "way",
+   "id": 428524392,
+   "center": {
+    "lat": 34.0252772,
+    "lon": -118.3433423
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4310",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "West Jefferson Boulevard",
+    "amenity": "cafe",
+    "building": "yes",
+    "contact:instagram": "itshighlylikely",
+    "cuisine": "coffee_shop;international;sandwich;tea",
+    "ele": "37.7",
+    "height": "5.8",
+    "internet_access": "wlan",
+    "lacounty:ain": "5046008004",
+    "lacounty:bld_id": "457643831738",
+    "name": "Highly Likely",
+    "opening_hours": "Mo-Su 08:00-19:30",
+    "phone": "+1-310-622-4550",
+    "start_date": "1948",
+    "website": "https://www.itshighlylikely.com",
+    "website:menu": "https://order.online/store/highly-likely-los-angeles-1388809/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 428524903,
+   "center": {
+    "lat": 34.025355,
+    "lon": -118.3437351
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4324",
+    "addr:postcode": "90016",
+    "addr:state": "CA",
+    "addr:street": "West Jefferson Boulevard",
+    "building": "school",
+    "ele": "38.7",
+    "height": "7.5",
+    "lacounty:ain": "5046008002",
+    "lacounty:bld_id": "457509831787",
+    "name": "Illa Canna",
+    "shop": "cannabis",
+    "start_date": "1962"
+   }
+  },
+  {
+   "type": "way",
+   "id": 428536049,
+   "center": {
+    "lat": 34.0248593,
+    "lon": -118.3515942
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4921",
+    "addr:street": "Exposition Boulevard",
+    "building": "industrial",
+    "ele": "38.4",
+    "height": "6.3",
+    "lacounty:ain": "5046011018",
+    "lacounty:bld_id": "455133831605",
+    "name": "KOA E.D.I",
+    "shop": "electronics",
+    "start_date": "1947"
+   }
+  },
+  {
+   "type": "way",
+   "id": 428536157,
+   "center": {
+    "lat": 34.0248577,
+    "lon": -118.3517939
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4929",
+    "addr:street": "Exposition Boulevard",
+    "building": "industrial",
+    "craft": "metal_construction",
+    "ele": "39.1",
+    "height": "7.1",
+    "lacounty:ain": "5046011019",
+    "lacounty:bld_id": "455082831574",
+    "name": "Advance Metal Products",
+    "opening_hours": "Mo-Fr 06:00-17:00",
+    "phone": "+1 323-734-3214",
+    "start_date": "1947",
+    "website": "https://www.ampmetalshop.com/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 429317665,
+   "center": {
+    "lat": 34.0212591,
+    "lon": -118.3551181
+   },
+   "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "3602",
+    "addr:postcode": "90016-5312",
+    "addr:state": "CA",
+    "addr:street": "La Brea Avenue",
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "building": "retail",
+    "building:levels": "1",
+    "building:units": "1",
+    "building:use": "foodservice",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "ele": "36.2",
+    "height": "5.2",
+    "internet_access": "wlan",
+    "lacounty:ain": "5046038023",
+    "lacounty:bld_id": "454049830323",
+    "layer": "1",
+    "level": "0",
+    "max_level": "0",
+    "min_level": "0",
+    "name": "McDonald's",
+    "opening_hours": "07:00-20:00",
+    "phone": "+1 323-295-0137",
+    "roof:colour": "white",
+    "roof:orientation": "across",
+    "roof:shape": "flat",
+    "start_date": "1987",
+    "takeaway": "yes",
+    "website": "https://www.mcdonalds.com/us/en-us/location/10069.html"
+   }
+  },
+  {
+   "type": "way",
+   "id": 429349200,
+   "center": {
+    "lat": 34.0278602,
+    "lon": -118.3715689
+   },
+   "tags": {
+    "addr:housenumber": "3300",
+    "building": "commercial",
+    "building:start_date": "1971",
+    "ele": "34.0",
+    "height": "4.1",
+    "lacounty:ain": "5048016055",
+    "lacounty:bld_id": "449084832719",
+    "name": "Food Mart",
+    "operator": "Chevron",
+    "shop": "convenience"
+   }
+  },
+  {
+   "type": "way",
+   "id": 429383554,
+   "center": {
+    "lat": 34.0299101,
+    "lon": -118.3824113
+   },
+   "tags": {
+    "addr:housenumber": "8644",
+    "addr:street": "Washington Boulevard",
+    "building": "warehouse",
+    "building:levels": "1",
+    "ele": "35.4",
+    "height": "5.9",
+    "lacounty:ain": "4312024002;4312024022",
+    "lacounty:bld_id": "445782833473;445820833501",
+    "name": "APD",
+    "shop": "appliance"
+   }
+  },
+  {
+   "type": "way",
+   "id": 439537531,
+   "center": {
+    "lat": 33.9602358,
+    "lon": -118.3241496
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "2745",
+    "addr:postcode": "90305",
+    "addr:state": "CA",
+    "addr:street": "West Manchester Boulevard",
+    "building": "yes",
+    "ele": "75.7",
+    "height": "8.9",
+    "lacounty:ain": "4010010028",
+    "lacounty:bld_id": "463374808065",
+    "name": "Manchester Laundry",
+    "operator": "Wash Me LA",
+    "phone": "+1-323-759-1727",
+    "self_service": "yes",
+    "shop": "laundry",
+    "start_date": "1946",
+    "website": "https://washmela.com/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 440811561,
+   "center": {
+    "lat": 33.9762678,
+    "lon": -118.361953
+   },
+   "tags": {
+    "amenity": "fast_food",
+    "building": "retail",
+    "building:levels": "1",
+    "building:units": "14",
+    "cuisine": "burger",
+    "ele": "45.8",
+    "height": "3.6",
+    "lacounty:ain": "4017007005",
+    "lacounty:bld_id": "451930813941",
+    "name": "Fabulous Burgers",
+    "start_date": "1954"
+   }
+  },
+  {
+   "type": "way",
+   "id": 440812575,
+   "center": {
+    "lat": 33.9766754,
+    "lon": -118.3675369
+   },
+   "tags": {
+    "building": "retail",
+    "ele": "40.5",
+    "height": "5.2",
+    "lacounty:ain": "4017002040",
+    "lacounty:bld_id": "450242814095",
+    "name": "Alma's Laundry Fluff & Fold",
+    "self_service": "yes",
+    "shop": "laundry",
+    "start_date": "1976"
+   }
+  },
+  {
+   "type": "way",
+   "id": 440817892,
+   "center": {
+    "lat": 33.9664076,
+    "lon": -118.352763
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:country": "US",
+    "addr:housenumber": "230",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "North La Brea Avenue",
+    "brand": "Walgreens",
+    "brand:wikidata": "Q1591889",
+    "building": "retail",
+    "ele": "47.2",
+    "height": "6.8",
+    "lacounty:ain": "4015018007",
+    "lacounty:bld_id": "454713810357",
+    "name": "Walgreens",
+    "post_office": "post_partner",
+    "post_office:brand": "FedEx OnSite",
+    "post_office:website": "https://local.fedex.com/en-us/ca/inglewood/ba3ps",
+    "shop": "chemist",
+    "start_date": "1966",
+    "website": "https://www.walgreens.com/locator/walgreens-230+n+la+brea+ave-inglewood-ca-90301/id=6413"
+   }
+  },
+  {
+   "type": "way",
+   "id": 440829164,
+   "center": {
+    "lat": 33.9451992,
+    "lon": -118.3653955
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3125",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "fast_food",
+    "brand": "El Pollo Loco",
+    "brand:wikidata": "Q2353849",
+    "building": "retail",
+    "building:units": "100",
+    "craft": "caterer",
+    "cuisine": "mexican",
+    "delivery": "yes",
+    "drive_through": "yes",
+    "ele": "32.4",
+    "height": "5.1",
+    "internet_access": "wlan",
+    "lacounty:ain": "4038013013",
+    "lacounty:bld_id": "450850802645",
+    "name": "El Pollo Loco",
+    "opening_hours": "Mo-Su 10:00-23:00",
+    "operator": "WKS",
+    "phone": "+1-310-674-7924",
+    "ref": "3214",
+    "start_date": "2007",
+    "takeaway": "yes",
+    "website": "https://restaurants.elpolloloco.com/ca/inglewood/3125-w-century-blvd"
+   }
+  },
+  {
+   "type": "way",
+   "id": 440829235,
+   "center": {
+    "lat": 33.9451247,
+    "lon": -118.3693413
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "5156",
+    "addr:postcode": "90045",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "brand": "ExtraMile",
+    "brand:wikidata": "Q64224605",
+    "building": "yes",
+    "ele": "35.8",
+    "height": "7.9",
+    "lacounty:ain": "4038002005",
+    "lacounty:bld_id": "449645802617",
+    "name": "ExtraMile",
+    "shop": "convenience",
+    "website": "https://www.chevronwithtechron.com/station/5156-W-Century-Blvd-Inglewood-CA-90304-id97240"
+   }
+  },
+  {
+   "type": "way",
+   "id": 440890165,
+   "center": {
+    "lat": 33.9604098,
+    "lon": -118.3325204
+   },
+   "tags": {
+    "building": "yes",
+    "ele": "68.3",
+    "height": "9.3",
+    "lacounty:ain": "4011011001",
+    "lacounty:bld_id": "460892808178",
+    "name": "Grace Memorial",
+    "shop": "funeral_directors",
+    "start_date": "1940"
+   }
+  },
+  {
+   "type": "way",
+   "id": 442346570,
+   "center": {
+    "lat": 33.9525867,
+    "lon": -118.3622547
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "418",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "West Arbor Vitae Street",
+    "building": "yes",
+    "building:units": "1",
+    "ele": "33.9",
+    "height": "3.9",
+    "lacounty:ain": "4023007023",
+    "lacounty:bld_id": "451809805326",
+    "name": "Hair Paradise Beauty Salon",
+    "operator": "Hair Paradise Beauty Salon",
+    "phone": "+1-424-702-5904",
+    "shop": "hairdresser",
+    "start_date": "1937",
+    "website": "http://www.hairparadisebeautysalons.com"
+   }
+  },
+  {
+   "type": "way",
+   "id": 442352069,
+   "center": {
+    "lat": 33.952348,
+    "lon": -118.361071
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:country": "US",
+    "addr:housenumber": "348",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "W Arbor Vitae Street",
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "building": "retail",
+    "building:levels": "1",
+    "lacounty:ain": "4023030033",
+    "lacounty:bld_id": "452164805229",
+    "name": "7-Eleven",
+    "shop": "convenience",
+    "smoking": "no",
+    "start_date": "2020"
+   }
+  },
+  {
+   "type": "way",
+   "id": 442352281,
+   "center": {
+    "lat": 33.9457611,
+    "lon": -118.3598652
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "4747",
+    "addr:postcode": "90304",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "brand": "Dollar Tree",
+    "brand:wikidata": "Q5289230",
+    "building": "yes",
+    "check_date": "2024-07-11",
+    "check_date:opening_hours": "2024-07-11",
+    "ele": "38.7",
+    "height": "10.4",
+    "lacounty:ain": "4023034031",
+    "lacounty:bld_id": "452533802835",
+    "name": "Dollar Tree",
+    "opening_hours": "Mo-Sa 08:00-21:00; Su 08:00-20:00",
+    "shop": "variety_store",
+    "website": "https://www.dollartree.com/locations/ca/inglewood/4860/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 442354638,
+   "center": {
+    "lat": 33.9451881,
+    "lon": -118.3519378
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "4350",
+    "addr:postcode": "90304",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "fast_food",
+    "brand": "Burger King",
+    "brand:wikidata": "Q177054",
+    "building": "retail",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "ele": "32.9",
+    "height": "6.1",
+    "internet_access": "wlan",
+    "lacounty:ain": "4034001036",
+    "lacounty:bld_id": "454928802585",
+    "name": "Burger King",
+    "opening_hours": "Mo-Sa 06:00-24:00; Su 07:00-24:00",
+    "phone": "+1 310-412-1049",
+    "ref": "5179",
+    "start_date": "1986",
+    "takeaway": "yes",
+    "website": "https://www.bk.com/store-locator/store/restaurant_2893"
+   }
+  },
+  {
+   "type": "way",
+   "id": 442354667,
+   "center": {
+    "lat": 33.944685,
+    "lon": -118.3442135
+   },
+   "tags": {
+    "building": "retail",
+    "ele": "31.7",
+    "height": "4.5",
+    "lacounty:ain": "4034004026",
+    "lacounty:bld_id": "457275802430",
+    "name": "Liquor Warehouse Mart",
+    "shop": "alcohol",
+    "start_date": "1963"
+   }
+  },
+  {
+   "type": "way",
+   "id": 442357892,
+   "center": {
+    "lat": 33.9458425,
+    "lon": -118.3518122
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "4345",
+    "addr:postcode": "90304",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "brand": "CVS Pharmacy",
+    "brand:website": "https://www.cvs.com/",
+    "brand:wikidata": "Q2078880",
+    "building": "yes",
+    "ele": "37.4",
+    "height": "9.6",
+    "lacounty:ain": "4024038042",
+    "lacounty:bld_id": "454916802816",
+    "name": "CVS Pharmacy",
+    "shop": "chemist",
+    "short_name": "CVS",
+    "start_date": "2004",
+    "website": "https://www.cvs.com/store-locator/inglewood-ca-pharmacies/4345-west-century-boulevard-inglewood-ca-90304/storeid=9584"
+   }
+  },
+  {
+   "type": "way",
+   "id": 442358214,
+   "center": {
+    "lat": 33.9457368,
+    "lon": -118.3464585
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "4069",
+    "addr:postcode": "90304",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "fast_food",
+    "brand": "Jack in the Box",
+    "brand:wikidata": "Q1538507",
+    "building": "yes",
+    "building:units": "1",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "ele": "34.8",
+    "height": "7.9",
+    "lacounty:ain": "4024044036",
+    "lacounty:bld_id": "456590802819",
+    "name": "Jack in the Box",
+    "opening_hours": "06:00-01:00",
+    "phone": "+1-310-419-8153",
+    "start_date": "1965",
+    "takeaway": "yes",
+    "website": "https://locations.jackinthebox.com/us/ca/inglewood/4069-w-century-blvd"
+   }
+  },
+  {
+   "type": "way",
+   "id": 442360011,
+   "center": {
+    "lat": 33.9600151,
+    "lon": -118.3442701
+   },
+   "tags": {
+    "addr:housenumber": "831",
+    "addr:street": "East Manchester Boulevard",
+    "amenity": "restaurant",
+    "brand": "Sizzler",
+    "brand:wikidata": "Q1848822",
+    "building": "yes",
+    "building:levels": "1",
+    "cuisine": "steak_house",
+    "ele": "53.2",
+    "height": "5.9",
+    "lacounty:ain": "4021027036",
+    "lacounty:bld_id": "457274808010",
+    "name": "Sizzler",
+    "start_date": "1971",
+    "website": "https://sizzler.com/locations/sizzler-inglewood/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443435422,
+   "center": {
+    "lat": 33.945164,
+    "lon": -118.3323554
+   },
+   "tags": {
+    "amenity": "restaurant",
+    "brand": "Chili's",
+    "brand:wikidata": "Q1072948",
+    "building": "commercial",
+    "cuisine": "tex-mex",
+    "ele": "50.8",
+    "height": "9.3",
+    "lacounty:ain": "4030002057",
+    "lacounty:bld_id": "460877802625",
+    "name": "Chili's",
+    "official_name": "Chili's Grill & Bar",
+    "start_date": "2006"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443435424,
+   "center": {
+    "lat": 33.9440314,
+    "lon": -118.3310537
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3420",
+    "addr:postcode": "90303",
+    "addr:street": "West Century Boulevard",
+    "brand": "Marshalls",
+    "brand:wikidata": "Q15903261",
+    "building": "yes",
+    "ele": "48.2",
+    "height": "7.1",
+    "lacounty:ain": "4030002047",
+    "lacounty:bld_id": "461304802227",
+    "name": "Marshalls",
+    "shop": "department_store",
+    "start_date": "2006"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443435427,
+   "center": {
+    "lat": 33.9443458,
+    "lon": -118.3299117
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3340",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "brand": "Michaels",
+    "brand:wikidata": "Q6835667",
+    "building": "yes",
+    "ele": "50.4",
+    "height": "8.4",
+    "lacounty:ain": "4030002050",
+    "lacounty:bld_id": "461623802309",
+    "name": "Michaels",
+    "opening_hours": "Mo-Sa 09:00-21:00; Su 10:00-19:00",
+    "phone": "+1 310-677-1531",
+    "ref": "6707",
+    "shop": "craft",
+    "start_date": "2006",
+    "website": "https://locations.michaels.com/ca/inglewood/6707"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443435430,
+   "center": {
+    "lat": 33.9451745,
+    "lon": -118.3311361
+   },
+   "tags": {
+    "amenity": "restaurant",
+    "brand": "Red Lobster",
+    "brand:wikidata": "Q846301",
+    "building": "yes",
+    "cuisine": "seafood",
+    "ele": "51.6",
+    "height": "9.6",
+    "lacounty:ain": "4030002056",
+    "lacounty:bld_id": "461178802625",
+    "name": "Red Lobster",
+    "start_date": "2006"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443435433,
+   "center": {
+    "lat": 33.9440319,
+    "lon": -118.3315857
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3460",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "west Century Boulevard",
+    "brand": "Ross",
+    "brand:wikidata": "Q3442791",
+    "building": "yes",
+    "ele": "48.7",
+    "height": "7.8",
+    "lacounty:ain": "4030002046",
+    "lacounty:bld_id": "461150802180",
+    "name": "Ross",
+    "official_name": "Ross Dress for Less",
+    "opening_hours": "Mo-Th 09:00-23:00; Fr-Sa 08:00-24:00; Su 08:00-23:00",
+    "phone": "+1 310-672-8707",
+    "ref": "847",
+    "shop": "department_store",
+    "start_date": "2006"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443435519,
+   "center": {
+    "lat": 33.9451388,
+    "lon": -118.3287643
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3300",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "fast_food",
+    "brand": "Carl's Jr.",
+    "brand:wikidata": "Q1043486",
+    "building": "yes",
+    "building:use": "fast_food",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "ele": "51.0",
+    "height": "7.2",
+    "lacounty:ain": "4030002054",
+    "lacounty:bld_id": "461942802584",
+    "name": "Carl's Jr.",
+    "opening_hours": "24/7",
+    "phone": "+1 310-672-2742",
+    "ref": "1100532",
+    "start_date": "2006",
+    "takeaway": "yes",
+    "website": "https://locations.carlsjr.com/ca/inglewood/3300-w-century-blvd"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443435539,
+   "center": {
+    "lat": 33.9450351,
+    "lon": -118.3271067
+   },
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Wienerschnitzel",
+    "brand:wikidata": "Q324679",
+    "building": "yes",
+    "building:use": "fast_food",
+    "cuisine": "hot_dog",
+    "ele": "58.7",
+    "height": "8.5",
+    "lacounty:ain": "4030008013",
+    "lacounty:bld_id": "462471802573",
+    "name": "Wienerschnitzel",
+    "start_date": "1999",
+    "takeaway": "yes",
+    "website": "https://www.wienerschnitzel.com/location/877-century-crenshaw-inglewood-3104-w-century-blvd-inglewood-ca-90303/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443435573,
+   "center": {
+    "lat": 33.944348,
+    "lon": -118.3294591
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:county": "Los Angeles, CA",
+    "addr:housenumber": "3330",
+    "addr:postcode": "90303-1305",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "brand": "ALDI",
+    "brand:wikidata": "Q41171672",
+    "building": "retail",
+    "delivery": "yes",
+    "drink:beer": "bottled",
+    "drink:wine": "bottled",
+    "ele": "49.5",
+    "height": "7.1",
+    "lacounty:ain": "4030002051",
+    "lacounty:bld_id": "461733802316",
+    "name": "ALDI",
+    "name:fa": "آلدی",
+    "opening_hours": "Mo, We, Fr-Su 09:00-21:00; Tu, Th 08:30-21:00",
+    "payment:american_express": "yes",
+    "payment:apple_pay": "yes",
+    "payment:cheque": "no",
+    "payment:coins": "yes",
+    "payment:contactless": "yes",
+    "payment:debit_cards": "yes",
+    "payment:discover_card": "yes",
+    "payment:ebt": "yes",
+    "payment:google_pay": "yes",
+    "payment:mastercard": "yes",
+    "payment:notes": "yes",
+    "payment:snap": "yes",
+    "payment:visa": "yes",
+    "payment:wic": "no",
+    "phone": "+1 424-789-7374",
+    "shop": "supermarket",
+    "source": "mapillary",
+    "start_date": "2006",
+    "website": "https://stores.aldi.us/ca/inglewood/3330-w-century-blvd"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443435574,
+   "center": {
+    "lat": 33.9450482,
+    "lon": -118.3333988
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3510",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "fast_food",
+    "brand": "Del Taco",
+    "brand:wikidata": "Q1183818",
+    "building": "retail",
+    "cuisine": "mexican",
+    "ele": "45.6",
+    "height": "5.6",
+    "lacounty:ain": "4030001013",
+    "lacounty:bld_id": "460551802531",
+    "name": "Del Taco",
+    "opening_hours": "24/7",
+    "start_date": "2004",
+    "takeaway": "yes",
+    "website": "https://locations.deltaco.com/us/ca/inglewood/3510-w-century-blvd"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443435595,
+   "center": {
+    "lat": 33.9442151,
+    "lon": -118.3270104
+   },
+   "tags": {
+    "addr:housenumber": "3220",
+    "addr:postcode": "90303",
+    "addr:street": "West Century Boulevard",
+    "brand": "99 Cents Only Stores",
+    "brand:wikidata": "Q4646294",
+    "building": "commercial",
+    "ele": "54.5",
+    "height": "9",
+    "lacounty:ain": "4030008014",
+    "lacounty:bld_id": "462478802227",
+    "name": "99 Cents Only Stores",
+    "name:en": "99 Cents Only Stores",
+    "opening_hours": "Mo-Su 08:00-21:00",
+    "ref": "57",
+    "shop": "variety_store",
+    "start_date": "1969"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443435734,
+   "center": {
+    "lat": 33.9428058,
+    "lon": -118.3334579
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3560",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "branch": "Inglewood",
+    "brand": "Costco",
+    "brand:wikidata": "Q715583",
+    "building": "commercial",
+    "ele": "45.4",
+    "height": "10.5",
+    "lacounty:ain": "4030001011",
+    "lacounty:bld_id": "460546801721",
+    "name": "Costco",
+    "opening_hours": "Mo-Fr 10:00-20:30; Sa 09:30-18:00; Su 10:00-18:00",
+    "operator": "Costco",
+    "phone": "+1 310-242-2777",
+    "ref": "769",
+    "shop": "wholesale",
+    "start_date": "2003",
+    "website": "https://www.costco.com/warehouse-locations/inglewood-ca-769.html"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443435735,
+   "center": {
+    "lat": 33.9451911,
+    "lon": -118.3347458
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3540",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "fast_food",
+    "brand": "Pollo Campero",
+    "brand:wikidata": "Q942741",
+    "building": "yes",
+    "building:units": "5",
+    "cuisine": "chicken",
+    "drive_through": "yes",
+    "ele": "46.2",
+    "height": "8.8",
+    "lacounty:ain": "4030001012",
+    "lacounty:bld_id": "460175802601",
+    "name": "Pollo Campero",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "phone": "+1-833-226-7376",
+    "start_date": "2005",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443435763,
+   "center": {
+    "lat": 33.9450503,
+    "lon": -118.3329681
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3504",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "amenity": "fast_food",
+    "brand": "Wendy's",
+    "brand:wikidata": "Q550258",
+    "building": "retail",
+    "cuisine": "burger",
+    "ele": "48.1",
+    "height": "7.7",
+    "lacounty:ain": "4030001013",
+    "lacounty:bld_id": "460666802554",
+    "name": "Wendy's",
+    "opening_hours": "09:00-22:00",
+    "opening_hours:drive_through": "Mo-Th 06:30-01:00; Fr-Sa 06:30-02:00; Su 06:30-01:00",
+    "phone": "+1 310-673-5382",
+    "start_date": "2004",
+    "takeaway": "yes",
+    "website": "https://locations.wendys.com/united-states/ca/inglewood/3504-w-century-blvd"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1076653778,
+   "center": {
+    "lat": 33.9487214,
+    "lon": -118.3523416
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "1100",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "La Brea Avenue",
+    "atm": "yes",
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "building": "retail",
+    "fuel:propane": "yes",
+    "name": "7-Eleven",
+    "opening_hours": "24/7",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1 310-673-9806",
+    "ref": "27062",
+    "shop": "convenience",
+    "website": "https://www.7-eleven.com/locations/ca/inglewood/1100-s-la-brea-ave-27062"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1076653929,
+   "center": {
+    "lat": 33.9487267,
+    "lon": -118.35216
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "1102",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "La Brea Avenue",
+    "building": "yes",
+    "name": "Launderland Co-OP Laundry",
+    "phone": "+1-310-985-9293",
+    "self_service": "yes",
+    "shop": "laundry"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1084087631,
+   "center": {
+    "lat": 33.9768302,
+    "lon": -118.3604802
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "1220",
+    "addr:postcode": "90302",
+    "addr:state": "CA",
+    "addr:street": "Centinela Avenue",
+    "amenity": "fast_food",
+    "brand": "Jack in the Box",
+    "brand:wikidata": "Q1538507",
+    "building": "retail",
+    "building:levels": "1",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "name": "Jack in the Box",
+    "phone": "+1 424-331-9251",
+    "takeaway": "yes",
+    "website": "https://locations.jackinthebox.com/us/ca/inglewood/1220-centinela-ave"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1093722080,
+   "center": {
+    "lat": 33.9599477,
+    "lon": -118.3451656
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "801",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "East Manchester Boulevard",
+    "amenity": "cafe",
+    "branch": "Manchester & Prairie",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "building": "yes",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "phone": "+1 424-500-0337",
+    "ref": "1030522",
+    "takeaway": "yes",
+    "website": "https://www.starbucks.com/store-locator/store/1030522/manchester-prairie-801-e-manchester-blvd-inglewood-ca-903011913-us"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1171325479,
+   "center": {
+    "lat": 33.9610794,
+    "lon": -118.3729393
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "234",
+    "addr:postcode": "90301",
+    "addr:state": "CA",
+    "addr:street": "Hindry Avenue",
+    "building": "yes",
+    "name": "LAX Ammunition Los Angeles",
+    "opening_hours": "Mo-Th 09:00-18:00, Fr 09:00-20:00, Sa 10:30-22:00, Su 10:30-17:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1-424-750-9652",
+    "shop": "weapons"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1223106656,
+   "center": {
+    "lat": 33.944938,
+    "lon": -118.3411107
+   },
+   "tags": {
+    "brand": "Extra Space Storage",
+    "brand:wikidata": "Q5422162",
+    "landuse": "commercial",
+    "name": "Extra Space Storage",
+    "shop": "storage_rental"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1247976730,
+   "center": {
+    "lat": 33.9458555,
+    "lon": -118.3289898
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "3245",
+    "addr:postcode": "90303",
+    "addr:state": "CA",
+    "addr:street": "West Century Boulevard",
+    "alt_name": "Habit Burger Grill",
+    "amenity": "fast_food",
+    "brand": "The Habit Burger Grill",
+    "brand:wikidata": "Q18158741",
+    "building": "yes",
+    "check_date": "2024-09-25",
+    "check_date:opening_hours": "2024-09-25",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "name": "The Habit Burger Grill",
+    "opening_hours": "Mo-Th 10:30-22:30; Fr-Sa 10:30-23:00; Su 10:30-22:00",
+    "phone": "+1 310-677-7136",
+    "short_name": "Habit Burger",
+    "takeaway": "yes",
+    "website": "https://www.habitburger.com/locations/inglewood-dt/",
+    "website:orders": "https://order.habitburger.com/store/194/category"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1295084136,
+   "center": {
+    "lat": 33.9776648,
+    "lon": -118.369835
+   },
+   "tags": {
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "building": "retail",
+    "building:levels": "1",
+    "cuisine": "coffee_shop",
+    "drive_through": "yes",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 14188623,
+   "center": {
+    "lat": 33.9442864,
+    "lon": -118.3695472
+   },
+   "tags": {
+    "addr:city": "Inglewood",
+    "addr:housenumber": "10100",
+    "addr:postcode": "90304",
+    "addr:state": "CA",
+    "addr:street": "La Cienega Boulevard",
+    "brand": "Public Storage",
+    "brand:wikidata": "Q1156045",
+    "building": "warehouse",
+    "name": "Public Storage",
+    "shop": "storage_rental",
+    "type": "multipolygon"
+   }
+  }
+ ]
+}
