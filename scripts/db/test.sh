@@ -46,7 +46,12 @@ done
 [ "$failed" = 0 ] || { echo "db:test: pgTAP tests failed" >&2; exit 1; }
 
 "${psql[@]}" -f "$root/supabase/seed.sql" >/dev/null
-echo "db:test: supabase/seed.sql loads"
+seeded="$("${psql[@]}" -t -A -c "select count(*) from public.public_shops")"
+expected="$(node -e "console.log(require(process.argv[1]).length)" "$root/supabase/seed/shops.json")"
+[ "$seeded" = "$expected" ] || { echo "db:test: public_shops has $seeded shops, supabase/seed/shops.json has $expected" >&2; exit 1; }
+echo "db:test: supabase/seed.sql loads, $seeded shops in public_shops"
+# The comparison and end-to-end tests below run on the fixture shops alone.
+"${psql[@]}" -c "delete from public.shops" >/dev/null
 seed="$work/seed.sql"
 npx tsx "$root/scripts/seed/build-seed.ts" --shops "$root/supabase/tests/fixtures/shops.json" --out "$seed" >/dev/null
 "${psql[@]}" -f "$seed" >/dev/null
