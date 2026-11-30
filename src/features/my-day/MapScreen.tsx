@@ -16,7 +16,6 @@ import { MarkerBadge } from './MarkerBadge';
 import { regionFor } from './region';
 import { walkingRoutes } from './routes';
 import { StopControls } from './StopControls';
-import { UndoSnackbar } from './UndoSnackbar';
 import { useMyDay, type DayView } from './useMyDay';
 import { usePlanActions } from './usePlanActions';
 
@@ -82,16 +81,11 @@ function MapContent({
   ]);
 
   return (
-    <Screen
-      edges={['top']}
-      scroll={false}
-      footer={
-        actions.pending ? (
-          <UndoSnackbar pending={actions.pending} onUndo={actions.undo} />
-        ) : undefined
-      }
-    >
+    <Screen edges={['top']} scroll={false}>
       <Text variant="title">{t('map.title')}</Text>
+      <Text variant="heading">
+        {t('myDay.leaveBy', { time: formatTime(view.leaveBy, locale) })}
+      </Text>
       <View style={[styles.map, { height: height / 2 }]}>
         <MapView
           style={StyleSheet.absoluteFill}
@@ -163,15 +157,6 @@ function MapContent({
         style={styles.list}
         contentContainerStyle={styles.listContent}
       >
-        <Text variant="heading">
-          {t('myDay.leaveBy', { time: formatTime(view.leaveBy, locale) })}
-        </Text>
-        {legs.some((leg) => leg.walking) ? (
-          <Text variant="caption" color="textMuted">
-            {t('map.routeNoteWalking')}
-          </Text>
-        ) : null}
-
         {view.stops.length > 0 ? (
           <>
             <Text variant="heading">{t('myDay.stopsTitle')}</Text>

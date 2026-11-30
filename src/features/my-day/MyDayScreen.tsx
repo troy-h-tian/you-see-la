@@ -13,7 +13,6 @@ import { DemoTitle } from '@/features/demo/DemoTitle';
 import { StopControls } from './StopControls';
 import { SuggestionCard } from './SuggestionCard';
 import type { TimelineEntry } from './timeline';
-import { UndoSnackbar } from './UndoSnackbar';
 import { useMyDay, type DayView } from './useMyDay';
 import { usePlanActions } from './usePlanActions';
 
@@ -64,14 +63,7 @@ function DayContent({
     router.push({ pathname: '/shop/[id]', params: { id: shop.id } });
 
   return (
-    <Screen
-      edges={['top']}
-      footer={
-        actions.pending ? (
-          <UndoSnackbar pending={actions.pending} onUndo={actions.undo} />
-        ) : undefined
-      }
-    >
+    <Screen edges={['top']}>
       <View style={styles.header}>
         <DemoTitle>{t('myDay.title')}</DemoTitle>
         <Text variant="body" color="textMuted">

@@ -109,8 +109,6 @@
     "matches": "Coincide con: {{interests}}",
     "nothingOpen": "No hay nada abierto en tu ruta antes del evento.",
     "noShopData": "Todavía no hay comercios que sugerir. La lista de comercios del corredor no está cargada.",
-    "undo": "Deshacer",
-    "undoNamed": "Deshacer: quitar {{shop}}",
     "openShop": "Abrir {{shop}}",
     "earlier": "Antes",
     "later": "Después",
@@ -127,8 +125,7 @@
     "noShops": "Todavía no hay comercios que mostrar.",
     "suggestion_one": "{{shop}}, unos {{count}} min más",
     "suggestion_many": "{{shop}}, unos {{count}} min más",
-    "suggestion_other": "{{shop}}, unos {{count}} min más",
-    "routeNoteWalking": "Las líneas continuas siguen las calles. Las discontinuas son rectas, donde aún no tenemos una ruta a pie."
+    "suggestion_other": "{{shop}}, unos {{count}} min más"
   },
   "alert": {
     "title": "¡{{shop}} está aquí mismo!",

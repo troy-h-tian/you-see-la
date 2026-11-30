@@ -103,8 +103,6 @@
     "matches": "Matches: {{interests}}",
     "nothingOpen": "Nothing open on your route before the event.",
     "noShopData": "No shops to suggest yet. The shop list for the corridor isn't loaded.",
-    "undo": "Undo",
-    "undoNamed": "Undo adding {{shop}}",
     "openShop": "Open {{shop}}",
     "earlier": "Earlier",
     "later": "Later",
@@ -120,8 +118,7 @@
     "routeUpdated": "Route updated. Leave by {{time}}.",
     "noShops": "No shops to show yet.",
     "suggestion_one": "{{shop}}, about {{count}} min extra",
-    "suggestion_other": "{{shop}}, about {{count}} min extra",
-    "routeNoteWalking": "Solid lines follow the streets. Dashed lines are straight, where we don't have a walking route yet."
+    "suggestion_other": "{{shop}}, about {{count}} min extra"
   },
   "alert": {
     "title": "{{shop}} is right here!",
