@@ -4,7 +4,7 @@ import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import MapView, { Marker, Polyline } from 'react-native-maps';
 import { useTranslation } from 'react-i18next';
 import { Button, Divider, ListRow, Screen, Text } from '@/design/components';
-import { borderWidth, color, largeFontScale, space } from '@/design/tokens';
+import { borderWidth, color, space } from '@/design/tokens';
 import type { LatLng, Shop } from '@/domain/types';
 import { formatTime } from '@/i18n/format';
 import { selectLocale, useAppStore } from '@/state/store';
@@ -58,7 +58,7 @@ function MapContent({
   const { t } = useTranslation();
   const router = useRouter();
   const locale = useAppStore(selectLocale);
-  const { height, fontScale } = useWindowDimensions();
+  const { height } = useWindowDimensions();
   const [selected, setSelected] = useState<Shop | null>(null);
   const [undo, setUndo] = useState<{ shop: Shop; eventId: string } | null>(
     null,
@@ -137,12 +137,7 @@ function MapContent({
           ? t('myDay.leaveNow')
           : t('myDay.leaveBy', { time: formatTime(view.leaveBy, locale) })}
       </Text>
-      <View
-        style={[
-          styles.map,
-          { height: height / (fontScale >= largeFontScale ? 3 : 2) },
-        ]}
-      >
+      <View style={[styles.map, { height: height / 2 }]}>
         <MapView
           style={StyleSheet.absoluteFill}
           initialRegion={region}
@@ -169,14 +164,14 @@ function MapContent({
             coordinate={coordinate(view.origin)}
             accessibilityLabel={t('map.you')}
           >
-            <MarkerBadge kind="start" />
+            <MarkerBadge mapTarget kind="start" />
           </Marker>
           <Marker
             identifier="venue"
             coordinate={coordinate(view.venue.location)}
             accessibilityLabel={`${t('map.venue')}: ${view.venue.name}`}
           >
-            <MarkerBadge kind="venue" />
+            <MarkerBadge mapTarget kind="venue" />
           </Marker>
           {view.stops.map((shop, index) => (
             <Marker
@@ -187,7 +182,7 @@ function MapContent({
               stopPropagation
               onPress={() => setSelected(shop)}
             >
-              <MarkerBadge kind="stop" number={index + 1} />
+              <MarkerBadge mapTarget kind="stop" number={index + 1} />
             </Marker>
           ))}
           {view.suggestions.map((stop) => (
@@ -202,7 +197,7 @@ function MapContent({
               stopPropagation
               onPress={() => setSelected(stop.shop)}
             >
-              <MarkerBadge kind="suggestion" />
+              <MarkerBadge mapTarget kind="suggestion" />
             </Marker>
           ))}
         </MapView>

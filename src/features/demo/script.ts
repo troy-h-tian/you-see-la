@@ -9,6 +9,7 @@ import type { Interest, InterestId, LatLng, Shop } from '@/domain/types';
 import { START_AREAS } from '@/location/areas';
 import type { PathPoint } from '@/location/simulated';
 
+export const DEMO_EVENT_ID = 'swimming-finals-2028-07-22';
 export const DEMO_START = new Date('2028-07-22T12:00:00-07:00');
 export const DEMO_ORIGIN = START_AREAS[0]!.location;
 const DEMO_ALERT_SHOP = 'black-lantern-books-n12875899101';

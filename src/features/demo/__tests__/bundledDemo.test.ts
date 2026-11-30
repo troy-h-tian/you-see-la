@@ -9,7 +9,13 @@ import { leaveBy } from '@/domain/detour';
 import { openStatusAt } from '@/domain/hours';
 import { rankStops } from '@/domain/ranking';
 import { walkingRoutes } from '@/features/my-day/routes';
-import { DEMO_ORIGIN, DEMO_START, demoScript, demoVisitor } from '../script';
+import {
+  DEMO_EVENT_ID,
+  DEMO_ORIGIN,
+  DEMO_START,
+  demoScript,
+  demoVisitor,
+} from '../script';
 
 it('rehearses the exact bundled ticket, recommendations, and ordinary proximity alert', async () => {
   const [events, venues, shops, categories] = await Promise.all([
@@ -18,7 +24,7 @@ it('rehearses the exact bundled ticket, recommendations, and ordinary proximity 
     shopRepository.getAll(),
     interestRepository.getAll(),
   ]);
-  const event = events.find((candidate) => candidate.isDemo)!;
+  const event = events.find(({ id }) => id === DEMO_EVENT_ID)!;
   const venue = venues.find(({ id }) => id === event.venueId)!;
   const context = { event, venue, origin: DEMO_ORIGIN, now: DEMO_START };
   const script = demoScript(shops, DEMO_ORIGIN, venue.location, DEMO_START);

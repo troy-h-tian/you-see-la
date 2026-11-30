@@ -1,4 +1,6 @@
-# Live demo script (12 minutes)
+# Archived rehearsal script (12 minutes)
+
+Use [the two-minute run sheet](DEMO-2MIN.md) and [cue card](DEMO-2MIN-CUES.md) for Demo Day. The original rehearsal below describes the earlier controls and catalog.
 
 The demo runs on one phone in Expo Go, mirrored to the projector. Everything the audience sees is the real app on the simulated clock and walk, driven from the demo controls.
 

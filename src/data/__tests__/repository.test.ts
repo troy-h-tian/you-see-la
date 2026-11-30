@@ -71,3 +71,36 @@ describe('JSON repositories', () => {
     expect(event?.venueId).toBe('sofi-stadium');
   });
 });
+
+it('uses bundled shop, event and venue data in demo mode even with a backend configured', async () => {
+  const saved = process.env;
+  const fetchSpy = jest
+    .spyOn(globalThis, 'fetch')
+    .mockRejectedValue(new Error('Offline'));
+  process.env = {
+    ...saved,
+    EXPO_PUBLIC_DEMO: '1',
+    EXPO_PUBLIC_SUPABASE_URL: 'https://fixture.supabase.test',
+    EXPO_PUBLIC_SUPABASE_ANON_KEY: 'fixture-test-key',
+  };
+  try {
+    await jest.isolateModulesAsync(async () => {
+      const repositories =
+        jest.requireActual<typeof import('../repository')>('../repository');
+      const [shops, events, venues] = await Promise.all([
+        repositories.shopRepository.getAll(),
+        repositories.eventRepository.getAll(),
+        repositories.venueRepository.getAll(),
+      ]);
+      expect(shops.some((shop) => shop.name === 'Black Lantern Books')).toBe(
+        true,
+      );
+      expect(events.some((event) => event.isDemo)).toBe(true);
+      expect(venues.some((venue) => venue.id === 'sofi-stadium')).toBe(true);
+      expect(fetchSpy).not.toHaveBeenCalled();
+    });
+  } finally {
+    process.env = saved;
+    fetchSpy.mockRestore();
+  }
+});

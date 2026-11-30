@@ -8,8 +8,8 @@ import {
 } from '@/data/repository';
 import type { Interest, LA28Event, Shop, Venue } from '@/domain/types';
 import { DEMO_ORIGIN, DEMO_START, demoLocation } from '@/location/session';
-import { selectPlan, useAppStore } from '@/state/store';
 import {
+  DEMO_EVENT_ID,
   demoScript,
   demoVisitor,
   type DemoScript,
@@ -37,16 +37,13 @@ export interface LoadedScript extends DemoScript {
 let appliedKey: string | null = null;
 
 /**
- * The demo script for the planned event's venue (or the first demo event's, before there's a plan),
- * put on the simulated walk the first time it is worked out.
+ * Loads the rehearsal event and applies its scripted path once.
  */
 export function useDemoScript(): LoadedScript | null {
-  const plan = useAppStore(selectPlan);
   const loaded = useLoaded(loadAll, []);
-  const eventId = plan?.eventId;
   const script = useMemo(
-    () => (loaded.status === 'ready' ? build(loaded.data, eventId) : null),
-    [loaded, eventId],
+    () => (loaded.status === 'ready' ? build(loaded.data) : null),
+    [loaded],
   );
 
   useEffect(() => {
@@ -60,10 +57,10 @@ export function useDemoScript(): LoadedScript | null {
 
 function build(
   data: Awaited<ReturnType<typeof loadAll>>,
-  eventId: string | undefined,
 ): (LoadedScript & { key: string }) | null {
   const event =
-    data.events.find((candidate) => candidate.id === eventId) ??
+    data.events.find((candidate) => candidate.id === DEMO_EVENT_ID) ??
+    data.events.find((candidate) => candidate.isDemo) ??
     [...data.events].sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0];
   const venue = data.venues.find(
     (candidate) => candidate.id === event?.venueId,
