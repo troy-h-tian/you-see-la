@@ -40,7 +40,7 @@ export function StopControls({
         />
       ) : null}
       <Button
-        variant="quiet"
+        variant="secondary"
         icon="trash-2"
         label={t('myDay.removeStop')}
         accessibilityLabel={t('myDay.removeStopNamed', { shop: shop.name })}
