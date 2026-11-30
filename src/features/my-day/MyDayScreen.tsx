@@ -97,11 +97,6 @@ function DayContent({
             />
           ))}
         </View>
-        {view.stops.length === 0 ? (
-          <Text variant="caption" color="textMuted">
-            {t('myDay.noStops')}
-          </Text>
-        ) : null}
       </View>
 
       <View style={styles.section}>

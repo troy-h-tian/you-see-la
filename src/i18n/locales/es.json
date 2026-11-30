@@ -90,7 +90,6 @@
     "leaveBy": "Sal antes de las {{time}}",
     "noEvent": "Agrega un boleto para planear tu día.",
     "stopsTitle": "Tus paradas",
-    "noStops": "Todavía no hay paradas. Agrega una de la lista de abajo o del mapa.",
     "suggestedTitle": "De camino",
     "detour_one": "unos {{count}} min más",
     "detour_many": "unos {{count}} min más",

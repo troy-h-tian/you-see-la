@@ -172,30 +172,28 @@ function MapContent({
           </Text>
         ) : null}
 
-        <Text variant="heading">{t('myDay.stopsTitle')}</Text>
-        {view.stops.length === 0 ? (
-          <Text variant="body" color="textMuted">
-            {t('myDay.noStops')}
-          </Text>
-        ) : (
-          view.stops.map((shop, index) => (
-            <View key={shop.id} style={styles.stop}>
-              <ListRow
-                title={shop.name}
-                subtitle={t('map.stop', { number: index + 1 })}
-                onPress={() => open(shop)}
-                accessibilityLabel={t('myDay.openShop', { shop: shop.name })}
-              />
-              <StopControls
-                shop={shop}
-                index={index}
-                count={view.stops.length}
-                onMove={actions.move}
-                onRemove={actions.remove}
-              />
-            </View>
-          ))
-        )}
+        {view.stops.length > 0 ? (
+          <>
+            <Text variant="heading">{t('myDay.stopsTitle')}</Text>
+            {view.stops.map((shop, index) => (
+              <View key={shop.id} style={styles.stop}>
+                <ListRow
+                  title={shop.name}
+                  subtitle={t('map.stop', { number: index + 1 })}
+                  onPress={() => open(shop)}
+                  accessibilityLabel={t('myDay.openShop', { shop: shop.name })}
+                />
+                <StopControls
+                  shop={shop}
+                  index={index}
+                  count={view.stops.length}
+                  onMove={actions.move}
+                  onRemove={actions.remove}
+                />
+              </View>
+            ))}
+          </>
+        ) : null}
 
         <Divider />
 

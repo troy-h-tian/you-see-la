@@ -86,7 +86,6 @@
     "leaveBy": "Leave by {{time}}",
     "noEvent": "Add a ticket to plan your day.",
     "stopsTitle": "Your stops",
-    "noStops": "No stops yet. Add one from the list below or from the map.",
     "suggestedTitle": "On your way",
     "detour_one": "about {{count}} min extra",
     "detour_other": "about {{count}} min extra",
