@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Button, Card, Icon, Screen, Text } from '@/design/components';
+import { Button, Card, Screen, Text } from '@/design/components';
 import { space } from '@/design/tokens';
 import { useLoaded } from '@/data/hooks';
 import { shopRepository, venueRepository } from '@/data/repository';
@@ -51,36 +51,26 @@ export function NearbyScreen() {
       </View>
       {nearest && km ? (
         <Card>
-          <View style={styles.fact}>
-            <Icon name="map-pin" color="accent" />
-            <View style={styles.factText}>
-              <Text variant="heading">
-                {t('nearby.nearestVenue', {
-                  venue: nearest.name,
-                  distance: km,
-                })}
-              </Text>
-              <Text variant="caption" color="textMuted">
-                {t('common.walkMinutes', {
-                  count: walkingMinutes(here, nearest.location),
-                })}
-              </Text>
-            </View>
-          </View>
+          <Text variant="heading">
+            {t('nearby.nearestVenue', {
+              venue: nearest.name,
+              distance: km,
+            })}
+          </Text>
+          <Text variant="body" color="textMuted">
+            {t('common.walkMinutes', {
+              count: walkingMinutes(here, nearest.location),
+            })}
+          </Text>
         </Card>
       ) : null}
       {shopCount !== null ? (
         <Card>
-          <View style={styles.fact}>
-            <Icon name="shopping-bag" color="accent" />
-            <View style={styles.factText}>
-              <Text variant="heading">
-                {shopCount > 0
-                  ? t('nearby.shopCount', { count: shopCount })
-                  : t('nearby.noShops')}
-              </Text>
-            </View>
-          </View>
+          <Text variant="heading">
+            {shopCount > 0
+              ? t('nearby.shopCount', { count: shopCount })
+              : t('nearby.noShops')}
+          </Text>
         </Card>
       ) : null}
       <Text variant="body">{t('nearby.plan')}</Text>
@@ -90,6 +80,4 @@ export function NearbyScreen() {
 
 const styles = StyleSheet.create({
   intro: { gap: space.sm },
-  fact: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
-  factText: { flex: 1, gap: space.xs },
 });

@@ -33,7 +33,7 @@ export default function RootLayout() {
           options={{
             title: '',
             headerBackTitle: t('common.back'),
-            headerTintColor: color.accent,
+            headerTintColor: color.text,
             headerStyle: { backgroundColor: color.bg },
             headerShadowVisible: false,
           }}
@@ -44,7 +44,7 @@ export default function RootLayout() {
         options={{
           title: '',
           headerBackTitle: t('common.back'),
-          headerTintColor: color.accent,
+          headerTintColor: color.text,
           headerStyle: { backgroundColor: color.bg },
           headerShadowVisible: false,
         }}

@@ -6,10 +6,15 @@ import {
   shopRepository,
   venueRepository,
 } from '@/data/repository';
-import type { Interest, Shop } from '@/domain/types';
+import type { Interest, LA28Event, Shop, Venue } from '@/domain/types';
 import { DEMO_ORIGIN, DEMO_START, demoLocation } from '@/location/session';
 import { selectPlan, useAppStore } from '@/state/store';
-import { demoScript, type DemoScript } from './script';
+import {
+  demoScript,
+  demoVisitor,
+  type DemoScript,
+  type DemoVisitor,
+} from './script';
 
 async function loadAll() {
   const [shops, events, venues, interests] = await Promise.all([
@@ -24,6 +29,8 @@ async function loadAll() {
 export interface LoadedScript extends DemoScript {
   /** The interest to pick in onboarding so the alert shop matches, or null without an alert shop. */
   interest: Interest | null;
+  /** A ready-made visitor for the event, for skipping onboarding. */
+  visitor: DemoVisitor & { event: LA28Event; venue: Venue };
 }
 
 /** The walk that is on the simulated location source now, so opening the controls doesn't restart it. */
@@ -58,7 +65,7 @@ function build(
   const venue = data.venues.find(
     (candidate) => candidate.id === event?.venueId,
   );
-  if (!venue) return null;
+  if (!event || !venue) return null;
   const script = demoScript(
     data.shops,
     DEMO_ORIGIN,
@@ -68,6 +75,16 @@ function build(
   return {
     ...script,
     interest: interestFor(script.alertShop, data.interests),
+    visitor: {
+      ...demoVisitor(data.shops, data.interests, script.alertShop, {
+        origin: DEMO_ORIGIN,
+        event,
+        venue,
+        now: DEMO_START,
+      }),
+      event,
+      venue,
+    },
     key: `${venue.id}:${script.alertShop?.id ?? 'none'}`,
   };
 }

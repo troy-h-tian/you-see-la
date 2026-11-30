@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
-import { color, space } from '../tokens';
+import { borderWidth, color, space } from '../tokens';
 
 export interface ScreenProps {
   children: ReactNode;
@@ -39,10 +39,17 @@ export function Screen({
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: color.bg },
   fill: { flex: 1 },
-  content: { padding: space.lg, gap: space.lg },
+  content: {
+    paddingHorizontal: space.xl,
+    paddingTop: space.lg,
+    paddingBottom: space.xxl,
+    gap: space.xl,
+  },
   footer: {
-    paddingHorizontal: space.lg,
+    paddingHorizontal: space.xl,
     paddingVertical: space.md,
     gap: space.sm,
+    borderTopWidth: borderWidth.hairline,
+    borderTopColor: color.border,
   },
 });

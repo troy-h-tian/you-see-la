@@ -7,6 +7,7 @@ import {
   Icon,
   ListRow,
   PhotoOrPlaceholder,
+  RouteStep,
   Text,
 } from '../components';
 import { color, type } from '../tokens';
@@ -247,5 +248,57 @@ describe('Icon and Divider', () => {
     );
     expect(screen.getByRole('image', { name: 'Hours' })).toBeOnTheScreen();
     expect(screen.getAllByRole('image')).toHaveLength(1);
+  });
+});
+
+describe('RouteStep', () => {
+  it('shows the time, title and subtitle without becoming a control', async () => {
+    await render(
+      <RouteStep
+        time="12:40 PM"
+        title="Fixture Bakery"
+        subtitle="about 20 min here"
+      />,
+    );
+    expect(screen.getByText('12:40 PM')).toBeOnTheScreen();
+    expect(screen.getByText('Fixture Bakery')).toBeOnTheScreen();
+    expect(screen.getByText('about 20 min here')).toBeOnTheScreen();
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('opens from its title and keeps its children as separate controls', async () => {
+    const onPress = jest.fn();
+    const onRemove = jest.fn();
+    await render(
+      <RouteStep
+        node="stop"
+        time="12:40 PM"
+        title="Fixture Bakery"
+        onPress={onPress}
+        accessibilityLabel="Open Fixture Bakery"
+      >
+        <Button label="Remove" onPress={onRemove} />
+      </RouteStep>,
+    );
+    const open = screen.getByRole('button', { name: 'Open Fixture Bakery' });
+    expect(open).toHaveStyle({ minHeight: 44 });
+    await fireEvent.press(open);
+    await fireEvent.press(screen.getByRole('button', { name: 'Remove' }));
+    expect(onPress).toHaveBeenCalledTimes(1);
+    expect(onRemove).toHaveBeenCalledTimes(1);
+  });
+
+  it('builds an accessibility label from its text when pressable', async () => {
+    await render(
+      <RouteStep
+        time="6:00 PM"
+        title="Doors open"
+        node="end"
+        onPress={jest.fn()}
+      />,
+    );
+    expect(
+      screen.getByRole('button', { name: '6:00 PM, Doors open' }),
+    ).toBeOnTheScreen();
   });
 });

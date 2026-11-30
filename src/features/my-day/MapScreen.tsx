@@ -16,7 +16,6 @@ import { MarkerBadge } from './MarkerBadge';
 import { regionFor } from './region';
 import { walkingRoutes } from './routes';
 import { StopControls } from './StopControls';
-import { UndoSnackbar } from './UndoSnackbar';
 import { useMyDay, type DayView } from './useMyDay';
 import { usePlanActions } from './usePlanActions';
 
@@ -82,16 +81,11 @@ function MapContent({
   ]);
 
   return (
-    <Screen
-      edges={['top']}
-      scroll={false}
-      footer={
-        actions.pending ? (
-          <UndoSnackbar pending={actions.pending} onUndo={actions.undo} />
-        ) : undefined
-      }
-    >
+    <Screen edges={['top']} scroll={false}>
       <Text variant="title">{t('map.title')}</Text>
+      <Text variant="heading">
+        {t('myDay.leaveBy', { time: formatTime(view.leaveBy, locale) })}
+      </Text>
       <View style={[styles.map, { height: height / 2 }]}>
         <MapView
           style={StyleSheet.absoluteFill}
@@ -163,39 +157,28 @@ function MapContent({
         style={styles.list}
         contentContainerStyle={styles.listContent}
       >
-        <Text variant="heading">
-          {t('myDay.leaveBy', { time: formatTime(view.leaveBy, locale) })}
-        </Text>
-        <Text variant="caption" color="textMuted">
-          {legs.some((leg) => leg.walking)
-            ? t('map.routeNoteWalking')
-            : t('map.routeNote')}
-        </Text>
-
-        <Text variant="heading">{t('myDay.stopsTitle')}</Text>
-        {view.stops.length === 0 ? (
-          <Text variant="body" color="textMuted">
-            {t('myDay.noStops')}
-          </Text>
-        ) : (
-          view.stops.map((shop, index) => (
-            <View key={shop.id} style={styles.stop}>
-              <ListRow
-                title={shop.name}
-                subtitle={t('map.stop', { number: index + 1 })}
-                onPress={() => open(shop)}
-                accessibilityLabel={t('myDay.openShop', { shop: shop.name })}
-              />
-              <StopControls
-                shop={shop}
-                index={index}
-                count={view.stops.length}
-                onMove={actions.move}
-                onRemove={actions.remove}
-              />
-            </View>
-          ))
-        )}
+        {view.stops.length > 0 ? (
+          <>
+            <Text variant="heading">{t('myDay.stopsTitle')}</Text>
+            {view.stops.map((shop, index) => (
+              <View key={shop.id} style={styles.stop}>
+                <ListRow
+                  title={shop.name}
+                  subtitle={t('map.stop', { number: index + 1 })}
+                  onPress={() => open(shop)}
+                  accessibilityLabel={t('myDay.openShop', { shop: shop.name })}
+                />
+                <StopControls
+                  shop={shop}
+                  index={index}
+                  count={view.stops.length}
+                  onMove={actions.move}
+                  onRemove={actions.remove}
+                />
+              </View>
+            ))}
+          </>
+        ) : null}
 
         <Divider />
 

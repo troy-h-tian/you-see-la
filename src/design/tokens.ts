@@ -1,19 +1,20 @@
 // Design tokens: the only place raw colors, sizes and durations are allowed. See docs/DESIGN.md.
 
 export const color = {
-  bg: '#F6F1E8',
-  surface: '#FFFCF6',
-  surfacePressed: '#EEE6D8',
-  placeholder: '#E8DFD1',
-  text: '#1E1A16',
-  textMuted: '#5B534A',
-  accent: '#A4441F',
-  accentPressed: '#86361A',
-  onAccent: '#FFFFFF',
-  border: '#D9CFBF',
-  borderStrong: '#857A6C',
-  success: '#2B6A3F',
-  danger: '#A3243B',
+  bg: '#F7F7F4',
+  surface: '#FFFFFF',
+  surfacePressed: '#EAEAE5',
+  placeholder: '#E4E4DE',
+  text: '#161616',
+  textMuted: '#55554F',
+  /** A fill only, like a painted sign: never text or a thin line, which it's too light for. */
+  accent: '#FFC629',
+  accentPressed: '#F0B400',
+  onAccent: '#161616',
+  border: '#D8D8D1',
+  borderStrong: '#71716A',
+  success: '#1C6B3A',
+  danger: '#B3261E',
 } as const;
 
 export type ColorToken = keyof typeof color;
@@ -32,19 +33,21 @@ export const space = {
 export type SpaceToken = keyof typeof space;
 
 export const radius = {
-  sm: 4,
-  md: 8,
-  lg: 12,
+  sm: 2,
+  md: 4,
+  lg: 6,
 } as const;
 
 export const borderWidth = {
   hairline: 1,
+  /** The ink rule that opens a section and draws the route line. */
+  rule: 2,
 } as const;
 
 /** Font family names as registered with expo-font in app/_layout.tsx. */
 export const fontFamily = {
+  displayExtraBold: 'Archivo_800ExtraBold',
   displayBold: 'Archivo_700Bold',
-  displaySemiBold: 'Archivo_600SemiBold',
   body: 'IBMPlexSans_400Regular',
   bodySemiBold: 'IBMPlexSans_600SemiBold',
 } as const;
@@ -59,19 +62,19 @@ interface TypeStyle {
 
 export const type = {
   display: {
-    fontFamily: fontFamily.displayBold,
-    fontSize: 32,
-    lineHeight: 38,
+    fontFamily: fontFamily.displayExtraBold,
+    fontSize: 40,
+    lineHeight: 44,
     maxFontSizeMultiplier: 1.6,
   },
   title: {
-    fontFamily: fontFamily.displayBold,
-    fontSize: 24,
+    fontFamily: fontFamily.displayExtraBold,
+    fontSize: 26,
     lineHeight: 30,
     maxFontSizeMultiplier: 1.8,
   },
   heading: {
-    fontFamily: fontFamily.displaySemiBold,
+    fontFamily: fontFamily.displayBold,
     fontSize: 18,
     lineHeight: 24,
     maxFontSizeMultiplier: 2,
@@ -113,6 +116,10 @@ export const size = {
   control: 48,
   /** Width-to-height ratio of shop photos and their placeholder. */
   photoAspect: 4 / 3,
+  /** Width of the time column on the My Day route. */
+  timeColumn: 72,
+  /** Side of a stop marker on the route line. */
+  routeNode: 14,
 } as const;
 
 /** System font scale at which rows stack their content vertically. */
@@ -137,12 +144,11 @@ export const contrastPairs: readonly {
   { fg: 'text', bg: 'bg', use: 'body' },
   { fg: 'text', bg: 'surface', use: 'body' },
   { fg: 'text', bg: 'surfacePressed', use: 'body' },
+  { fg: 'text', bg: 'placeholder', use: 'body' },
   { fg: 'textMuted', bg: 'bg', use: 'body' },
   { fg: 'textMuted', bg: 'surface', use: 'body' },
+  { fg: 'textMuted', bg: 'surfacePressed', use: 'body' },
   { fg: 'textMuted', bg: 'placeholder', use: 'body' },
-  { fg: 'accent', bg: 'bg', use: 'body' },
-  { fg: 'accent', bg: 'surface', use: 'body' },
-  { fg: 'accent', bg: 'surfacePressed', use: 'body' },
   { fg: 'onAccent', bg: 'accent', use: 'body' },
   { fg: 'onAccent', bg: 'accentPressed', use: 'body' },
   { fg: 'success', bg: 'surface', use: 'body' },

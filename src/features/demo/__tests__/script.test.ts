@@ -1,6 +1,7 @@
 import { alertConfig, shouldAlert } from '@/domain/alerts';
 import { distanceMeters } from '@/domain/geo';
 import {
+  EVENT,
   NOON,
   ORIGIN,
   SOFI,
@@ -8,7 +9,15 @@ import {
   everyDay,
   fixtureShop,
 } from '@/domain/__testutils__/helpers';
-import { STEP_METERS, demoScript, pickAlertShop, walkPath } from '../script';
+import type { Interest } from '@/domain/types';
+import {
+  DEMO_VISITOR_INTERESTS,
+  STEP_METERS,
+  demoScript,
+  demoVisitor,
+  pickAlertShop,
+  walkPath,
+} from '../script';
 
 const venue = SOFI.location;
 
@@ -89,5 +98,47 @@ describe('demoScript', () => {
     expect(script.alertShop).toBeNull();
     expect(script.beforeAlertStep).toBeNull();
     expect(script.path.at(-1)?.position).toEqual(venue);
+  });
+});
+
+describe('demoVisitor', () => {
+  const interest = (id: string): Interest => ({
+    id,
+    group: 'food',
+    name: { en: id },
+    icon: 'tag',
+  });
+  const interests = ['books', 'coffee', 'records', 'gifts', 'vintage'].map(
+    interest,
+  );
+  const context = { origin: ORIGIN, event: EVENT, venue: SOFI, now: NOON };
+  const alertShop = fixtureShop({ id: 'alert', interests: ['vintage'] });
+  const shops = [
+    alertShop,
+    fixtureShop({ id: 'coffee-1', interests: ['coffee'] }),
+    fixtureShop({ id: 'coffee-2', interests: ['coffee'] }),
+    fixtureShop({ id: 'coffee-3', interests: ['coffee', 'vintage'] }),
+    fixtureShop({ id: 'gifts-1', interests: ['gifts'] }),
+    fixtureShop({ id: 'gifts-2', interests: ['gifts'] }),
+    fixtureShop({ id: 'records-1', interests: ['records'] }),
+  ];
+
+  it("picks the alert shop's interest, then the ones with the most shops", () => {
+    const visitor = demoVisitor(shops, interests, alertShop, context);
+    expect(visitor.interests).toEqual(['vintage', 'coffee', 'gifts']);
+    expect(visitor.interests).toHaveLength(DEMO_VISITOR_INTERESTS);
+  });
+
+  it('plans a different kind of shop than the alert, and never the alert shop', () => {
+    const visitor = demoVisitor(shops, interests, alertShop, context);
+    expect(visitor.stop?.id).toBe('coffee-1');
+    expect(visitor.stop?.interests).not.toContain('vintage');
+  });
+
+  it('skips interests no shop has and plans nothing without shops to rank', () => {
+    expect(demoVisitor([], interests, null, context)).toEqual({
+      interests: [],
+      stop: null,
+    });
   });
 });

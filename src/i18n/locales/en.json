@@ -86,7 +86,6 @@
     "leaveBy": "Leave by {{time}}",
     "noEvent": "Add a ticket to plan your day.",
     "stopsTitle": "Your stops",
-    "noStops": "No stops yet. Add one from the list below or from the map.",
     "suggestedTitle": "On your way",
     "detour_one": "about {{count}} min extra",
     "detour_other": "about {{count}} min extra",
@@ -98,15 +97,12 @@
     "removeStopNamed": "Remove {{shop}} from my day",
     "moveUp": "Move {{shop}} earlier",
     "moveDown": "Move {{shop}} later",
-    "estimate": "Walking times are estimates.",
     "now": "Now, {{time}}",
     "leaveNow": "Leave now",
     "behind": "You'll reach {{venue}} at {{time}}, with less than {{minutes}} minutes to spare.",
     "matches": "Matches: {{interests}}",
     "nothingOpen": "Nothing open on your route before the event.",
     "noShopData": "No shops to suggest yet. The shop list for the corridor isn't loaded.",
-    "undo": "Undo",
-    "undoNamed": "Undo adding {{shop}}",
     "openShop": "Open {{shop}}",
     "earlier": "Earlier",
     "later": "Later",
@@ -122,9 +118,7 @@
     "routeUpdated": "Route updated. Leave by {{time}}.",
     "noShops": "No shops to show yet.",
     "suggestion_one": "{{shop}}, about {{count}} min extra",
-    "suggestion_other": "{{shop}}, about {{count}} min extra",
-    "routeNote": "Lines join your stops in order. They aren't walking routes.",
-    "routeNoteWalking": "Solid lines follow the streets. Dashed lines are straight, where we don't have a walking route yet."
+    "suggestion_other": "{{shop}}, about {{count}} min extra"
   },
   "alert": {
     "title": "{{shop}} is right here!",
@@ -181,8 +175,6 @@
     "interestCount_other": "{{count}} interests",
     "startOver": "Start over",
     "startOverBody": "This clears your events, interests and stops.",
-    "about": "About this app",
-    "aboutBody": "A UCLA student project for LA28 visitors. It isn't affiliated with LA28 or the Olympic and Paralympic Games.",
     "privacy": "Privacy",
     "privacyHint": "What this app keeps and what it sends"
   },
@@ -209,7 +201,10 @@
     "resetBody": "Clears every choice and opens the welcome screen.",
     "nextStepHint": "Closes these controls, then takes one step.",
     "liveLocation": "The app is following this phone's location or a picked station. The walk and clock controls switch it back to the demo walk.",
-    "useWalk": "Use the demo walk"
+    "useWalk": "Use the demo walk",
+    "visitorTitle": "Demo visitor",
+    "visitorBody": "Skips setup: the demo ticket, a few interests that make the walk alert, and one stop already planned.",
+    "visitor": "Skip setup as the demo visitor"
   },
   "privacy": {
     "title": "Your privacy",

@@ -37,15 +37,15 @@ const palette: Record<
     bg: 'accent',
     pressedBg: 'accentPressed',
     fg: 'onAccent',
-    border: null,
+    border: 'text',
   },
   secondary: {
     bg: 'surface',
     pressedBg: 'surfacePressed',
-    fg: 'accent',
+    fg: 'text',
     border: 'borderStrong',
   },
-  quiet: { bg: null, pressedBg: 'surfacePressed', fg: 'accent', border: null },
+  quiet: { bg: null, pressedBg: 'surfacePressed', fg: 'text', border: null },
 };
 
 export function Button({
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
   base: {
     minHeight: size.control,
     minWidth: size.touchTarget,
-    borderRadius: radius.md,
+    borderRadius: radius.sm,
     paddingHorizontal: space.lg,
     paddingVertical: space.sm,
     justifyContent: 'center',

@@ -19,6 +19,7 @@ import { useStartOver } from '@/state/startOver';
 import { selectLocale, useAppStore } from '@/state/store';
 import { CLOCK_PRESETS } from './script';
 import { useDemoScript } from './useDemoScript';
+import { useDemoVisitor } from './useDemoVisitor';
 
 /**
  * The presenter's controls. Steps that move the walk close the controls first, so the nearby
@@ -35,6 +36,7 @@ export function DemoPanel({
   const reduceMotion = useReduceMotion();
   const script = useDemoScript();
   const startOver = useStartOver();
+  const loadVisitor = useDemoVisitor();
   const now = useNow();
   const mode = useLocationMode();
   // Re-renders on every step, so the step count stays current.
@@ -158,6 +160,23 @@ export function DemoPanel({
             icon="globe"
             label={t('demo.switchLanguage', { language: names[other] })}
             onPress={() => setLocale(other)}
+          />
+        </View>
+
+        <View style={styles.section}>
+          <Text variant="heading">{t('demo.visitorTitle')}</Text>
+          <Text variant="body" color="textMuted">
+            {t('demo.visitorBody')}
+          </Text>
+          <Button
+            variant="secondary"
+            label={t('demo.visitor')}
+            disabled={!loadVisitor}
+            onPress={() => {
+              if (!loadVisitor) return;
+              onClose();
+              loadVisitor();
+            }}
           />
         </View>
 

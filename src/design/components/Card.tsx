@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { borderWidth, color, radius, space } from '../tokens';
+import { borderWidth, color, space } from '../tokens';
 
 interface StaticCardProps {
   children: ReactNode;
@@ -17,19 +17,17 @@ interface PressableCardProps {
 
 export type CardProps = StaticCardProps | PressableCardProps;
 
+/** A section opened by an ink rule, like a listing on a menu board. Sits on the ground, not in a box. */
 export function Card({ children, onPress, accessibilityLabel }: CardProps) {
   if (onPress === undefined) {
-    return <View style={[styles.base, styles.idle]}>{children}</View>;
+    return <View style={styles.base}>{children}</View>;
   }
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       onPress={onPress}
-      style={({ pressed }) => [
-        styles.base,
-        pressed ? styles.pressed : styles.idle,
-      ]}
+      style={({ pressed }) => [styles.base, pressed && styles.pressed]}
     >
       {children}
     </Pressable>
@@ -38,13 +36,11 @@ export function Card({ children, onPress, accessibilityLabel }: CardProps) {
 
 const styles = StyleSheet.create({
   base: {
-    borderRadius: radius.lg,
-    borderWidth: borderWidth.hairline,
-    borderColor: color.border,
-    padding: space.lg,
+    borderTopWidth: borderWidth.rule,
+    borderTopColor: color.text,
+    paddingTop: space.md,
+    paddingBottom: space.sm,
     gap: space.md,
-    overflow: 'hidden',
   },
-  idle: { backgroundColor: color.surface },
   pressed: { backgroundColor: color.surfacePressed },
 });

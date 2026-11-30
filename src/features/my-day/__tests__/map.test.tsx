@@ -133,17 +133,18 @@ describe('Map', () => {
     expect(screen.getByText('1')).toBeOnTheScreen();
   });
 
-  it('adds from the list, offers Undo, and Undo puts the plan back', async () => {
+  it('adds from the list without a message, and Remove puts the plan back', async () => {
     await openMap();
     await fireEvent.press(
       screen.getByRole('button', {
         name: 'Add Fixture Vintage Threads to my day',
       }),
     );
-    expect(screen.getByText(/^Route updated\. Leave by /)).toBeOnTheScreen();
+    expect(plannedIds()).toHaveLength(1);
+    expect(screen.queryByText(/^Route updated/)).toBeNull();
     await fireEvent.press(
       screen.getByRole('button', {
-        name: 'Undo adding Fixture Vintage Threads',
+        name: 'Remove Fixture Vintage Threads from my day',
       }),
     );
     expect(plannedIds()).toEqual([]);

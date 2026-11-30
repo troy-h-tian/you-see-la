@@ -1,4 +1,4 @@
-import { act, fireEvent } from '@testing-library/react-native';
+import { fireEvent } from '@testing-library/react-native';
 import { renderRouter, screen } from 'expo-router/testing-library';
 import { planConfig } from '@/domain/detour';
 import { walkingMinutesExact } from '@/domain/geo';
@@ -177,7 +177,7 @@ describe('My Day', () => {
     expect(screen.getByText('about 20 min here')).toBeOnTheScreen();
   });
 
-  it('Undo restores the exact previous plan', async () => {
+  it('removing the stop just added restores the exact previous plan', async () => {
     await openMyDay();
     await fireEvent.press(
       screen.getByRole('button', {
@@ -191,40 +191,15 @@ describe('My Day', () => {
     );
     expect(useAppStore.getState().plan?.stops).toHaveLength(2);
     await fireEvent.press(
-      screen.getByRole('button', { name: 'Undo adding Fixture Records Co.' }),
+      screen.getByRole('button', {
+        name: 'Remove Fixture Records Co. from my day',
+      }),
     );
     expect(useAppStore.getState().plan).toEqual(before);
     expect(useAppStore.getState().stopLocations).toEqual(beforeLocations);
     expect(
       screen.getByRole('button', { name: 'Add Fixture Records Co. to my day' }),
     ).toBeOnTheScreen();
-  });
-
-  it('takes the Undo offer down after five seconds', async () => {
-    jest.useFakeTimers();
-    try {
-      await openMyDay();
-      await fireEvent.press(
-        screen.getByRole('button', {
-          name: 'Add Fixture Records Co. to my day',
-        }),
-      );
-      expect(
-        screen.getByRole('button', { name: 'Undo adding Fixture Records Co.' }),
-      ).toBeOnTheScreen();
-      await act(async () => jest.advanceTimersByTime(4_900));
-      expect(
-        screen.getByRole('button', { name: 'Undo adding Fixture Records Co.' }),
-      ).toBeOnTheScreen();
-      await act(async () => jest.advanceTimersByTime(200));
-      expect(
-        screen.queryByRole('button', {
-          name: 'Undo adding Fixture Records Co.',
-        }),
-      ).toBeNull();
-    } finally {
-      jest.useRealTimers();
-    }
   });
 
   it('reorders and removes stops, updating leave-by each time', async () => {

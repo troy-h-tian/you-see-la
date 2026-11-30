@@ -133,11 +133,6 @@ export function YouScreen() {
       <Divider />
 
       <View style={styles.section}>
-        <Text variant="heading">{t('you.about')}</Text>
-        <Text variant="body">{t('you.aboutBody')}</Text>
-        <Text variant="caption" color="textMuted">
-          {t('common.dataCredit')}
-        </Text>
         <ListRow
           icon="info"
           title={t('you.privacy')}

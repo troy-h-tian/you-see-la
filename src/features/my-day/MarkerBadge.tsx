@@ -44,9 +44,9 @@ const styles = StyleSheet.create({
     minWidth: space.xxl,
     minHeight: space.xxl,
     padding: space.xs,
-    borderRadius: radius.md,
-    borderWidth: borderWidth.hairline,
+    borderRadius: radius.sm,
+    borderWidth: borderWidth.rule,
   },
-  filled: { backgroundColor: color.accent, borderColor: color.accentPressed },
+  filled: { backgroundColor: color.accent, borderColor: color.text },
   outlined: { backgroundColor: color.surface, borderColor: color.borderStrong },
 });
