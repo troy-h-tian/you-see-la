@@ -84,6 +84,6 @@ const styles = StyleSheet.create({
     borderWidth: borderWidth.hairline,
     borderColor: color.borderStrong,
   },
-  selected: { backgroundColor: color.accent, borderColor: color.accent },
+  selected: { backgroundColor: color.accent, borderColor: color.text },
   disabled: { borderColor: color.border },
 });

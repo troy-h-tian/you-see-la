@@ -11,6 +11,7 @@ import {
   iconNames,
   ListRow,
   PhotoOrPlaceholder,
+  RouteStep,
   Screen,
   Text,
 } from './components';
@@ -32,6 +33,12 @@ const sample = {
   chips: 'Chips',
   cards: 'Cards',
   rows: 'List rows',
+  route: 'Route steps',
+  routeNow: 'Now, 12:00 PM',
+  routeNowTime: '12:00 PM',
+  routeStopTime: '12:40 PM',
+  routeEnd: 'Fixture event starts at 6:00 PM',
+  routeEndTime: '6:00 PM',
   photos: 'Photo or placeholder',
   icons: 'Icons',
   dividers: 'Divider',
@@ -164,6 +171,27 @@ export function Gallery() {
           <Button label={sample.primary} onPress={noop} variant="secondary" />
         }
       />
+
+      <Text variant="heading">{sample.route}</Text>
+      <View>
+        <RouteStep first time={sample.routeNowTime} title={sample.routeNow} />
+        <RouteStep
+          node="stop"
+          time={sample.routeStopTime}
+          title={sample.cardTitle}
+          subtitle={sample.rowDetail}
+          onPress={noop}
+          accessibilityLabel={sample.cardPressable}
+        >
+          <Button label={sample.quiet} onPress={noop} variant="quiet" />
+        </RouteStep>
+        <RouteStep
+          last
+          node="end"
+          time={sample.routeEndTime}
+          title={sample.routeEnd}
+        />
+      </View>
 
       <Text variant="heading">{sample.photos}</Text>
       <PhotoOrPlaceholder
