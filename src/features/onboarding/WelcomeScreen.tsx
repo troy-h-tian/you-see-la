@@ -3,6 +3,8 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Button, Chip, Screen, Text } from '@/design/components';
 import { space } from '@/design/tokens';
+import { demoEnabled } from '@/features/demo/flag';
+import { DemoVisitorButton } from '@/features/demo/DemoVisitorButton';
 import { LOCALES } from '@/i18n/config';
 import { setLocale } from '@/i18n';
 import { selectLocale, useAppStore } from '@/state/store';
@@ -21,10 +23,13 @@ export function WelcomeScreen() {
   return (
     <Screen
       footer={
-        <Button
-          label={t('welcome.start')}
-          onPress={() => router.push('/(onboarding)/location')}
-        />
+        <>
+          <Button
+            label={t('welcome.start')}
+            onPress={() => router.push('/(onboarding)/location')}
+          />
+          {demoEnabled ? <DemoVisitorButton /> : null}
+        </>
       }
     >
       <View style={styles.intro}>

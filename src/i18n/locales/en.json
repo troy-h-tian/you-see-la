@@ -209,7 +209,10 @@
     "resetBody": "Clears every choice and opens the welcome screen.",
     "nextStepHint": "Closes these controls, then takes one step.",
     "liveLocation": "The app is following this phone's location or a picked station. The walk and clock controls switch it back to the demo walk.",
-    "useWalk": "Use the demo walk"
+    "useWalk": "Use the demo walk",
+    "visitorTitle": "Demo visitor",
+    "visitorBody": "Skips setup: the demo ticket, a few interests that make the walk alert, and one stop already planned.",
+    "visitor": "Skip setup as the demo visitor"
   },
   "privacy": {
     "title": "Your privacy",

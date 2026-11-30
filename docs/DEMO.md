@@ -23,6 +23,7 @@ Hold the **My Day** title for 2 seconds. They exist in development builds (`npm 
 - **Clock:** 12:00 PM, 3:00 PM and 5:00 PM on Saturday, July 22, 2028. The walk is planned at noon.
 - **Walk:** "Jump to the alert" closes the controls and, a moment later, takes the one step that brings the alert shop into range. "Next step" closes them and takes one step. "Restart the walk" goes back to the station.
 - **Language:** Switch to Español, or back to English.
+- **Demo visitor:** "Skip setup as the demo visitor" lands on My Day as if onboarding had just finished: the demo ticket, the interest the walk's alert needs plus the two with the most shops, and the best-ranked other shop already added, in the language on screen. Every pick comes from the data. The same button sits under **Get started** on Welcome, for rehearsals and for jumping back in after a crash. The alert shop is never pre-added, so "Jump to the alert" still works.
 - **Start the demo over:** "Reset to first launch" clears every choice and opens Welcome in the phone's language.
 
 The walk doesn't move the clock. Set the clock first, then walk.

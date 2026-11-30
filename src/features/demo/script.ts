@@ -4,7 +4,8 @@ import { alertConfig } from '@/domain/alerts';
 import { detourMinutes } from '@/domain/detour';
 import { distanceMeters, walkingMinutesExact } from '@/domain/geo';
 import { openStatusAt } from '@/domain/hours';
-import type { LatLng, Shop } from '@/domain/types';
+import { rankStops, type RankContext } from '@/domain/ranking';
+import type { Interest, InterestId, LatLng, Shop } from '@/domain/types';
 import { DEMO_START } from '@/location/session';
 import type { PathPoint } from '@/location/simulated';
 
@@ -93,4 +94,47 @@ export function demoScript(
       alertConfig.radiusMeters,
   );
   return { alertShop, path, beforeAlertStep: Math.max(0, inRange - 1) };
+}
+
+/** How many interests the demo visitor has: enough to fill My Day, under the five-pick limit. */
+export const DEMO_VISITOR_INTERESTS = 3;
+
+export interface DemoVisitor {
+  interests: InterestId[];
+  /** A shop already in the plan, so My Day opens with a stop on the timeline. Never the alert shop. */
+  stop: Shop | null;
+}
+
+/**
+ * A visitor as if onboarding had just finished: the interest that makes the alert shop alert,
+ * then the interests with the most shops, and the best-ranked other shop already added.
+ * The stop prefers a different interest from the first, so My Day shows more than one kind of shop.
+ */
+export function demoVisitor(
+  shops: readonly Shop[],
+  interests: readonly Interest[],
+  alertShop: Shop | null,
+  context: Omit<RankContext, 'interests' | 'plannedShops'>,
+): DemoVisitor {
+  const shopCount = (id: InterestId) =>
+    shops.filter((shop) => shop.interests.includes(id)).length;
+  const first = interests.find((interest) =>
+    alertShop?.interests.includes(interest.id),
+  );
+  const rest = interests
+    .filter((interest) => interest !== first && shopCount(interest.id) > 0)
+    .sort((a, b) => shopCount(b.id) - shopCount(a.id));
+  const picked = [...(first ? [first] : []), ...rest]
+    .slice(0, DEMO_VISITOR_INTERESTS)
+    .map((interest) => interest.id);
+  const ranked = rankStops(shops, {
+    ...context,
+    interests: picked,
+    plannedShops: [],
+  }).filter((stop) => stop.shop.id !== alertShop?.id);
+  const stop =
+    ranked.find(
+      (candidate) => !candidate.shop.interests.includes(picked[0]!),
+    ) ?? ranked[0];
+  return { interests: picked, stop: stop?.shop ?? null };
 }

@@ -217,7 +217,10 @@
     "resetBody": "Borra todas las elecciones y abre la pantalla de bienvenida.",
     "nextStepHint": "Cierra estos controles y luego da un paso.",
     "liveLocation": "La app usa la ubicación de este teléfono o una estación elegida. Los controles del paseo y del reloj vuelven al paseo de demostración.",
-    "useWalk": "Usar el paseo de demostración"
+    "useWalk": "Usar el paseo de demostración",
+    "visitorTitle": "Visitante de demo",
+    "visitorBody": "Salta la configuración: el boleto de la demo, algunos intereses que hacen que aparezca el aviso y una parada ya planeada.",
+    "visitor": "Saltar la configuración como visitante de demo"
   },
   "privacy": {
     "title": "Tu privacidad",

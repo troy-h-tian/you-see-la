@@ -193,6 +193,47 @@ it('steps the walk and says when no shop on the way can alert', async () => {
   expect(screen.getByText(`Step 1 of ${total}`)).toBeOnTheScreen();
 });
 
+it('skips setup as the demo visitor, in the language on screen, and still alerts', async () => {
+  const planned = fixtureShop({
+    id: 'fixture-demo-records',
+    name: 'Fixture Records Co.',
+    interests: ['records'],
+    location: between(DEMO_ORIGIN, SOFI, 0.2),
+  });
+  mockShops = [alertShop, planned];
+  await renderRouter('./app', { initialUrl: '/' });
+  await fireEvent.press(
+    await screen.findByRole('checkbox', { name: 'Español' }),
+  );
+  await fireEvent.press(
+    await screen.findByRole('button', {
+      name: 'Saltar la configuración como visitante de demo',
+    }),
+  );
+
+  expect(await screen.findByText('Fixture Records Co.')).toBeOnTheScreen();
+  const state = useAppStore.getState();
+  expect(state.locale).toBe('es');
+  expect(state.onboardingComplete).toBe(true);
+  expect(state.eventIds).toEqual(['fixture-demo-afternoon']);
+  expect(state.interests).toEqual(['coffee', 'records']);
+  expect(state.plan?.stops.map((stop) => stop.shopId)).toEqual([
+    'fixture-demo-records',
+  ]);
+
+  await fireEvent(
+    await screen.findByRole('header', { name: 'Mi día' }),
+    'longPress',
+  );
+  jest.useFakeTimers();
+  await fireEvent.press(
+    await screen.findByRole('button', { name: 'Ir al aviso' }),
+  );
+  await act(async () => jest.advanceTimersByTime(STEP_PAUSE_MS));
+  jest.useRealTimers();
+  expect(await screen.findByTestId('confetti')).toBeOnTheScreen();
+});
+
 it('holds its layout at the largest text size', async () => {
   await onboard();
   await act(async () =>
