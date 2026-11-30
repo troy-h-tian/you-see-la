@@ -1,8 +1,8 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Button, Chip, Screen, Text } from '@/design/components';
-import { space } from '@/design/tokens';
+import { Button, Chip, Icon, Screen, Text } from '@/design/components';
+import { borderWidth, color, radius, size, space } from '@/design/tokens';
 import { demoEnabled, isDemoBuild } from '@/features/demo/flag';
 import { DemoVisitorButton } from '@/features/demo/DemoVisitorButton';
 import { LOCALES } from '@/i18n/config';
@@ -41,10 +41,23 @@ export function WelcomeScreen() {
       }
     >
       <View style={styles.intro}>
-        <Text variant="display">{t('welcome.title')}</Text>
-        <Text variant="body" color="textMuted">
+        <Text variant="label" color="surface">
+          {t('welcome.guide')}
+        </Text>
+        <Text variant="display" color="surface">
+          {t('welcome.title')}
+        </Text>
+        <Text variant="body" color="surface">
           {t('welcome.body')}
         </Text>
+        <View style={styles.line}>
+          <Icon name="map" size="sm" color="surface" />
+          <View style={styles.lineLabel}>
+            <Text variant="label" color="surface">
+              {t('welcome.corridor')}
+            </Text>
+          </View>
+        </View>
       </View>
       <View style={styles.group}>
         <Text variant="heading">{t('welcome.chooseLanguage')}</Text>
@@ -64,7 +77,24 @@ export function WelcomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  intro: { gap: space.sm, paddingTop: space.xxl },
+  intro: {
+    gap: space.md,
+    minHeight: size.welcomePanel,
+    justifyContent: 'center',
+    borderRadius: radius.md,
+    backgroundColor: color.text,
+    padding: space.xl,
+  },
+  line: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+    borderTopWidth: borderWidth.hairline,
+    borderColor: color.borderStrong,
+    marginTop: space.sm,
+    paddingTop: space.md,
+  },
+  lineLabel: { flex: 1 },
   group: { gap: space.md },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
 });

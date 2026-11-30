@@ -35,6 +35,9 @@ const sample = {
   rows: 'List rows',
   route: 'Route steps',
   routeNow: 'Now, 12:00 PM',
+  widePlaceholderLabel: 'Category plate without a photo',
+  routeLeave: 'Leave by 12:20 PM',
+  routeLeaveTime: '12:20 PM',
   routeNowTime: '12:00 PM',
   routeStopTime: '12:40 PM',
   routeEnd: 'Fixture event starts at 6:00 PM',
@@ -176,6 +179,11 @@ export function Gallery() {
       <View>
         <RouteStep first time={sample.routeNowTime} title={sample.routeNow} />
         <RouteStep
+          node="leave"
+          time={sample.routeLeaveTime}
+          title={sample.routeLeave}
+        />
+        <RouteStep
           node="stop"
           time={sample.routeStopTime}
           title={sample.cardTitle}
@@ -198,6 +206,13 @@ export function Gallery() {
         image={null}
         icon="disc"
         accessibilityLabel={sample.placeholderLabel}
+      />
+      <PhotoOrPlaceholder
+        image={null}
+        icon="disc"
+        accessibilityLabel={sample.widePlaceholderLabel}
+        categoryLabel={sample.cardTitle}
+        widePlaceholder
       />
 
       <Text variant="heading">{sample.icons}</Text>

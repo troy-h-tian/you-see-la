@@ -22,6 +22,7 @@ export interface PhotoOrPlaceholderProps {
   /** Describes the photo, or names the shop for the placeholder. */
   accessibilityLabel: string;
   widePlaceholder?: boolean;
+  categoryLabel?: string;
 }
 
 /** Shop photos are always a 4:3 rectangle with the credit below. Never cropped to a circle. */
@@ -30,6 +31,7 @@ export function PhotoOrPlaceholder({
   icon,
   accessibilityLabel,
   widePlaceholder = false,
+  categoryLabel,
 }: PhotoOrPlaceholderProps) {
   if (image === null) {
     return (
@@ -40,13 +42,22 @@ export function PhotoOrPlaceholder({
         style={[
           styles.frame,
           styles.placeholder,
-          widePlaceholder && styles.wide,
+          widePlaceholder ? styles.wide : styles.photoAspect,
         ]}
       >
-        <View style={styles.rule} />
+        {categoryLabel ? null : <View style={styles.rule} />}
         <View style={styles.sign}>
-          <Icon name={icon} size="md" color="text" />
+          <Icon
+            name={icon}
+            size={widePlaceholder ? 'lg' : 'md'}
+            color="surface"
+          />
         </View>
+        {categoryLabel ? (
+          <View style={styles.category}>
+            <Text variant="heading">{categoryLabel}</Text>
+          </View>
+        ) : null}
         <View style={styles.rule} />
       </View>
     );
@@ -59,7 +70,7 @@ export function PhotoOrPlaceholder({
         accessibilityRole="image"
         accessibilityLabel={accessibilityLabel}
         resizeMode="cover"
-        style={styles.frame}
+        style={[styles.frame, styles.photoAspect]}
       />
       <Text variant="caption" color="textMuted">
         {image.credit}
@@ -72,9 +83,9 @@ const styles = StyleSheet.create({
   wrap: { gap: space.xs },
   frame: {
     width: '100%',
-    aspectRatio: size.photoAspect,
     borderRadius: radius.md,
   },
+  photoAspect: { aspectRatio: size.photoAspect },
   placeholder: {
     backgroundColor: color.surface,
     alignItems: 'center',
@@ -86,10 +97,12 @@ const styles = StyleSheet.create({
     borderColor: color.border,
   },
   wide: {
-    aspectRatio: size.widePlaceholderAspect,
-    gap: space.sm,
-    padding: space.xl,
+    minHeight: size.shopPlate,
+    gap: space.md,
+    justifyContent: 'flex-start',
+    padding: space.lg,
   },
+  category: { flexShrink: 1 },
   rule: {
     flex: 1,
     height: borderWidth.hairline,
@@ -97,6 +110,7 @@ const styles = StyleSheet.create({
   },
   sign: {
     padding: space.sm,
+    backgroundColor: color.text,
     borderWidth: borderWidth.rule,
     borderColor: color.text,
     borderRadius: radius.sm,

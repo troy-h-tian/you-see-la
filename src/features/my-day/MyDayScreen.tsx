@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { RouteStep, Screen, Text } from '@/design/components';
-import { space } from '@/design/tokens';
+import { borderWidth, color, space } from '@/design/tokens';
 import { planConfig } from '@/domain/detour';
 import type { Shop } from '@/domain/types';
 import { trackRecommended } from '@/analytics/client';
@@ -74,7 +74,7 @@ function DayContent({
         </Text>
       </View>
 
-      <View style={styles.section}>
+      <View style={[styles.section, styles.timeline]}>
         <View>
           {view.timeline.map((entry, index) => (
             <TimelineRow
@@ -156,6 +156,7 @@ function TimelineRow({
       return (
         <RouteStep
           {...step}
+          node="leave"
           title={
             entry.late ? t('myDay.leaveNow') : t('myDay.leaveBy', { time })
           }
@@ -214,5 +215,10 @@ function TimelineRow({
 const styles = StyleSheet.create({
   header: { gap: space.xs },
   section: { gap: space.md },
+  timeline: {
+    borderBottomWidth: borderWidth.hairline,
+    borderBottomColor: color.border,
+    paddingBottom: space.lg,
+  },
   notes: { gap: space.xs },
 });

@@ -96,6 +96,7 @@ function ShopCard({
   const plan = useAppStore(selectPlan);
   const now = useNow();
   const image = useShopImage(shop.photo);
+  const category = interests.find((interest) => interest.id === shop.category);
   const planned = plan?.stops.some((stop) => stop.shopId === shop.id) ?? false;
   const venue = venues.find(
     (candidate) =>
@@ -141,6 +142,7 @@ function ShopCard({
         icon={interestIcon(interests, shop.category)}
         accessibilityLabel={shop.name}
         widePlaceholder
+        categoryLabel={category ? localized(category.name, locale) : undefined}
       />
       <ReasonLine labels={reasons} />
 

@@ -9,7 +9,7 @@ Rejected alternatives:
 - A warm paper ground with a terracotta accent and soft bordered cards (the design until P15). By 2026 cream, terracotta and rounded hairline cards were one of the most recognizable looks of generated interfaces, and every block in a box gave every block the same weight.
 - A dark "night game" theme with a bright electric accent. It read as a generic sports or ticketing app, leaned toward Olympic branding the product must avoid, and is harder to read in Southern California daylight, where people use this app on the sidewalk.
 
-On the demo route, the map keeps the same ink line and adds a labeled legend. The suggested stops are round plus signs, the venue is a dark star, and the planned stops are numbered yellow squares. Map selections open a flat panel below the route. A category plate with two thin rules fills the space when a shop has no permitted image. The shop card uses the wide plate so the hours and directions stay closer to its name.
+On the demo route, the map keeps the same ink line and adds a labeled legend. The suggested stops are round plus signs, the venue is a dark star, and the planned stops are numbered yellow squares. Map selections open a flat panel below the route. Welcome uses an ink sign panel that names the corridor. On My Day, the departure row has a shaded label and the shop thumbnail and name share one tap target. Category plates use a Feather glyph on an ink square. In the shop detail, the plate names the category and expands for large text. This keeps a shop’s hours and directions near its name until the team can add a permitted photo.
 
 ## Tokens
 

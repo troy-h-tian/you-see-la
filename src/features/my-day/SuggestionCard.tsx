@@ -35,21 +35,16 @@ export function SuggestionCard({
   const image = useShopImage(shop.photo);
   return (
     <Card>
-      <View style={[styles.row, styles.top, stacked && styles.stacked]}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('myDay.openShop', { shop: shop.name })}
-          onPress={onOpen}
-          style={({ pressed }) => [styles.name, pressed && styles.pressed]}
-        >
-          <View style={styles.grow}>
-            <Text variant="title">{shop.name}</Text>
-            <Text variant="body" color="textMuted">
-              {shop.neighborhood}
-            </Text>
-          </View>
-          <Icon name="chevron-right" color="textMuted" />
-        </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t('myDay.openShop', { shop: shop.name })}
+        onPress={onOpen}
+        style={({ pressed }) => [
+          styles.name,
+          stacked && styles.stacked,
+          pressed && styles.pressed,
+        ]}
+      >
         <View style={stacked ? styles.photoFull : styles.photoThumb}>
           <PhotoOrPlaceholder
             image={image}
@@ -57,7 +52,16 @@ export function SuggestionCard({
             accessibilityLabel={shop.name}
           />
         </View>
-      </View>
+        <View style={styles.details}>
+          <View style={styles.grow}>
+            <Text variant="title">{shop.name}</Text>
+            <Text variant="body" color="textMuted">
+              {shop.neighborhood}
+            </Text>
+          </View>
+          <Icon name="chevron-right" color="textMuted" />
+        </View>
+      </Pressable>
       <ReasonLine
         labels={reasonLabels(shop, stop.reasons, chosen, interests, locale, t)}
       />
@@ -86,18 +90,22 @@ export function SuggestionCard({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: space.lg },
-  top: { alignItems: 'flex-start' },
   bottom: { alignItems: 'center' },
   stacked: { flexDirection: 'column', alignItems: 'stretch' },
   name: {
-    flex: 1,
     minHeight: size.touchTarget,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+  },
+  details: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: space.xs,
   },
   grow: { flex: 1, gap: space.xs },
   pressed: { backgroundColor: color.surfacePressed },
-  photoThumb: { width: '34%' },
+  photoThumb: { width: '24%' },
   photoFull: { width: '100%' },
 });

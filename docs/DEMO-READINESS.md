@@ -157,12 +157,14 @@ Black Lantern Books’ record has Saturday hours, address, website and an editor
 
 | Check                       | Result                                                                                                                                                      |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| npm run check               | Pass. 55 Jest suites and 372 tests passed. Two suites and nine tests need a local database environment and were skipped here.                               |
+| npm run check               | Pass. 55 Jest suites and 374 tests passed. Two suites and nine tests need a local database environment and were skipped here.                               |
 | Native boot and walkthrough | iOS Simulator and Expo Go. The app bundled and the rehearsed path had no red or yellow app overlay. The navigation warning on direct-linked Back was fixed. |
 | Expo Doctor                 | 20/20 checks passed.                                                                                                                                        |
 | Strict locale check         | 0 errors and 0 draft strings.                                                                                                                               |
 | Data check                  | 0 errors. Eight records have unlisted hours and use an honest fallback.                                                                                     |
 
 The [silent Simulator recording](demo-run.mp4) runs exactly 120.000 seconds. It follows the timed run sheet through the regular location alert and the Spanish switch. Use the [two-minute run sheet](DEMO-2MIN.md) for real-phone checks and rehearsal. The [cue card](DEMO-2MIN-CUES.md) is for the presenter.
+
+The visual polish adds a corridor sign to Welcome, a highlighted departure time, and category signs on shops without approved photos. The cue card follows the same two-minute order.
 
 **Demo-ready**
