@@ -1,10 +1,13 @@
 # Design
 
-## Direction: storefront paper
+## Direction: street signs and a route line
 
-You See LA should feel like walking Crenshaw Boulevard, Degnan in Leimert Park or Market Street in Inglewood, not like an Olympics product. Those streets are sun-bleached stucco, hand-painted window lettering, terracotta tile and canvas awnings, with a shop's name doing most of the work. So the app sits on a warm paper ground, sets names in a sturdy sign-painter's grotesque, keeps body text in a plain humanist sans, and uses one terracotta accent the way a storefront uses its awning: for the thing you're meant to walk toward. Corners are slightly softened, like a painted sign, never pill-round. Space is generous so the shop's name and the reason it's recommended carry the screen.
+You See LA should feel like walking Crenshaw Boulevard, Degnan in Leimert Park or Market Street in Inglewood, not like an Olympics product. What you read on those streets is signage: black lettering on white or yellow, painted plates with square corners, and the green-and-white street names you navigate by. So the app is ink on near-white, sets names in a heavy grotesque, and keeps one sign yellow for the things you're meant to act on, the way a storefront paints its name. Sections open with an ink rule instead of sitting in boxes. My Day is drawn as a strip map: times on the left, the route line, and a marker for each step, because the product is a route with stops on it.
 
-Rejected alternative: a dark "night game" theme with a bright electric accent. It read as a generic sports or ticketing app, leaned toward Olympic branding the product must avoid, and is harder to read in Southern California daylight, where people use this app on the sidewalk.
+Rejected alternatives:
+
+- A warm paper ground with a terracotta accent and soft bordered cards (the design until P15). By 2026 cream, terracotta and rounded hairline cards were one of the most recognizable looks of generated interfaces, and every block in a box gave every block the same weight.
+- A dark "night game" theme with a bright electric accent. It read as a generic sports or ticketing app, leaned toward Olympic branding the product must avoid, and is harder to read in Southern California daylight, where people use this app on the sidewalk.
 
 ## Tokens
 
@@ -12,21 +15,23 @@ All values live in `src/design/tokens.ts`. Screens use the token names, never th
 
 ### Color
 
-| Token            | Value   | Use                                             | Contrast                          |
-| ---------------- | ------- | ----------------------------------------------- | --------------------------------- |
-| `bg`             | #F6F1E8 | Screen ground (stucco)                          | –                                 |
-| `surface`        | #FFFCF6 | Cards, secondary buttons, unselected chips      | –                                 |
-| `surfacePressed` | #EEE6D8 | Pressed state of surfaces                       | –                                 |
-| `placeholder`    | #E8DFD1 | Photo placeholder, tag chips, disabled fills    | –                                 |
-| `text`           | #1E1A16 | Primary text                                    | 15.4:1 on bg, 16.9:1 on surface   |
-| `textMuted`      | #5B534A | Secondary text, decorative icons                | 6.7:1 on bg, 5.7:1 on placeholder |
-| `accent`         | #A4441F | The one accent: primary actions, selected chips | 5.5:1 on bg, 6.0:1 on surface     |
-| `accentPressed`  | #86361A | Pressed primary button                          | 8.2:1 with onAccent               |
-| `onAccent`       | #FFFFFF | Text and icons on accent                        | 6.1:1 on accent                   |
-| `border`         | #D9CFBF | Hairlines and card edges (decorative)           | –                                 |
-| `borderStrong`   | #857A6C | Outlines that identify a control                | 3.7:1 on bg                       |
-| `success`        | #2B6A3F | "Open now"                                      | 6.3:1 on surface                  |
-| `danger`         | #A3243B | "Closed", errors                                | 7.1:1 on surface                  |
+| Token            | Value   | Use                                                                           | Contrast                          |
+| ---------------- | ------- | ----------------------------------------------------------------------------- | --------------------------------- |
+| `bg`             | #F7F7F4 | Screen ground                                                                 | -                                 |
+| `surface`        | #FFFFFF | Secondary buttons, unselected chips, sheets                                   | -                                 |
+| `surfacePressed` | #EAEAE5 | Pressed state of surfaces and pressable rows                                  | -                                 |
+| `placeholder`    | #E4E4DE | Photo placeholder, tag chips, disabled fills                                  | -                                 |
+| `text`           | #161616 | Primary text, section rules, the route line, control outlines                 | 16.9:1 on bg, 18.1:1 on surface   |
+| `textMuted`      | #55554F | Secondary text, decorative icons                                              | 7.0:1 on bg, 5.9:1 on placeholder |
+| `accent`         | #FFC629 | The one accent, as a fill only: primary buttons, selected chips, stop markers | - (too light for text or lines)   |
+| `accentPressed`  | #F0B400 | Pressed primary button                                                        | 9.7:1 with onAccent               |
+| `onAccent`       | #161616 | Text and icons on accent                                                      | 11.5:1 on accent                  |
+| `border`         | #D8D8D1 | Hairlines (decorative)                                                        | -                                 |
+| `borderStrong`   | #71716A | Outlines of secondary controls                                                | 4.6:1 on bg                       |
+| `success`        | #1C6B3A | "Open now"                                                                    | 6.5:1 on surface                  |
+| `danger`         | #B3261E | "Closed", errors                                                              | 6.5:1 on surface                  |
+
+Yellow never carries information on its own: anything filled with it also has an ink outline, and selected states also show a check.
 
 The contrast test (`src/design/__tests__/contrast.test.ts`) checks every pair in `contrastPairs`: 4.5:1 for body text, 3:1 for large text, icons and control outlines.
 
@@ -34,9 +39,9 @@ The contrast test (`src/design/__tests__/contrast.test.ts`) checks every pair in
 
 | Token     | Family                 | Size / line height | Max scale |
 | --------- | ---------------------- | ------------------ | --------- |
-| `display` | Archivo Bold           | 32 / 38            | 1.6×      |
-| `title`   | Archivo Bold           | 24 / 30            | 1.8×      |
-| `heading` | Archivo SemiBold       | 18 / 24            | 2×        |
+| `display` | Archivo ExtraBold      | 40 / 44            | 1.6×      |
+| `title`   | Archivo ExtraBold      | 26 / 30            | 1.8×      |
+| `heading` | Archivo Bold           | 18 / 24            | 2×        |
 | `body`    | IBM Plex Sans Regular  | 16 / 24            | 2.4×      |
 | `label`   | IBM Plex Sans SemiBold | 15 / 20            | 2.4×      |
 | `caption` | IBM Plex Sans Regular  | 13 / 18            | 2.4×      |
@@ -45,48 +50,49 @@ Both families are free (SIL Open Font License) and load once through expo-font i
 
 ### Space, radius, size, motion
 
-| Group            | Tokens                                                               |
-| ---------------- | -------------------------------------------------------------------- |
-| `space`          | none 0, xs 4, sm 8, md 12, lg 16, xl 24, xxl 32, xxxl 48             |
-| `radius`         | sm 4 (chips), md 8 (buttons, photos), lg 12 (cards)                  |
-| `borderWidth`    | hairline 1                                                           |
-| `iconSize`       | sm 16, md 20, lg 32                                                  |
-| `size`           | touchTarget 44, control 48, photoAspect 4:3                          |
-| `largeFontScale` | 1.5: rows stack vertically at or above this system font scale        |
-| `motion`         | quick 150 ms, standard 250 ms, celebrate 1200 ms (nearby alert only) |
+| Group            | Tokens                                                                   |
+| ---------------- | ------------------------------------------------------------------------ |
+| `space`          | none 0, xs 4, sm 8, md 12, lg 16, xl 24, xxl 32, xxxl 48                 |
+| `radius`         | sm 2 (buttons, chips, markers), md 4 (photos), lg 6 (sheet corners)      |
+| `borderWidth`    | hairline 1, rule 2 (section rules, the route line, markers)              |
+| `iconSize`       | sm 16, md 20, lg 32                                                      |
+| `size`           | touchTarget 44, control 48, photoAspect 4:3, timeColumn 72, routeNode 14 |
+| `largeFontScale` | 1.5: rows stack vertically at or above this system font scale            |
+| `motion`         | quick 150 ms, standard 250 ms, celebrate 1200 ms (nearby alert only)     |
 
 ## Components
 
 All in `src/design/components`, exported from its `index.ts`. Each takes token names, not raw values. `/dev/ui` (development builds only) shows every component in every state.
 
-| Component            | What it's for                                                                             | States                                                                                                      |
-| -------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `Screen`             | Safe area, `bg` ground, standard padding, scrolling by default, optional pinned footer    | scroll / fixed, with footer                                                                                 |
-| `Text`               | Every piece of text, by type token and color token                                        | six variants; display, title and heading are announced as headers                                           |
-| `Button`             | Actions                                                                                   | primary, secondary, quiet; pressed; disabled with an optional hint saying why; optional icon; min 48pt tall |
-| `Chip`               | Selectable interest chips, or static reason tags                                          | unselected, selected (filled with a check), disabled, static tag                                            |
-| `Card`               | A grouped block, optionally one pressable control                                         | static, pressable                                                                                           |
-| `ListRow`            | A row with title, subtitle, icon, detail and an accessory or chevron                      | static, pressable, with accessory, stacked at large text                                                    |
-| `PhotoOrPlaceholder` | A shop photo with its credit, or the calm placeholder with the category icon              | photo, placeholder                                                                                          |
-| `Icon`               | The one icon set: Feather, from `@expo/vector-icons`, limited to the names in `iconNames` | labelled (read aloud) or decorative (hidden)                                                                |
-| `Divider`            | A hairline between groups                                                                 | optional vertical inset                                                                                     |
+| Component            | What it's for                                                                                                 | States                                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `Screen`             | Safe area, `bg` ground, standard padding, scrolling by default, optional pinned footer                        | scroll / fixed, with footer                                                                                 |
+| `Text`               | Every piece of text, by type token and color token                                                            | six variants; display, title and heading are announced as headers                                           |
+| `Button`             | Actions                                                                                                       | primary, secondary, quiet; pressed; disabled with an optional hint saying why; optional icon; min 48pt tall |
+| `Chip`               | Selectable interest chips, or static reason tags                                                              | unselected, selected (filled with a check), disabled, static tag                                            |
+| `Card`               | A section opened by an ink rule, sitting on the ground rather than in a box; optionally one pressable control | static, pressable                                                                                           |
+| `ListRow`            | A row with title, subtitle, icon, detail and an accessory or chevron                                          | static, pressable, with accessory, stacked at large text                                                    |
+| `RouteStep`          | One step of the day on the strip map: time, route line with a marker, title and optional controls             | point, stop (yellow), end (ink); first and last trim the line; pressable; time moves inline at large text   |
+| `PhotoOrPlaceholder` | A shop photo with its credit, or the calm placeholder with the category icon                                  | photo, placeholder                                                                                          |
+| `Icon`               | The one icon set: Feather, from `@expo/vector-icons`, limited to the names in `iconNames`                     | labelled (read aloud) or decorative (hidden)                                                                |
+| `Divider`            | A hairline between groups                                                                                     | optional vertical inset                                                                                     |
 
 ## Do and don't
 
-| Do                                                                                            | Don't                                                                                                                     |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Use one accent per screen, for the main action or the current selection                       | Put two accent-colored buttons side by side; make the second one secondary or quiet                                       |
-| Use the `accent` color only through `Button`, `Chip` and tokens                               | Tint backgrounds, cards or headings with the accent                                                                       |
-| Show photos as 4:3 rectangles with the credit underneath                                      | Crop photos to circles, add filters, or show a photo without its credit                                                   |
-| Use `PhotoOrPlaceholder` with the category icon when there's no photo                         | Use stock, AI-generated or scraped images to fill the gap                                                                 |
-| Pick icons from `iconNames` in the Feather set                                                | Use emoji as icons, mix in another icon family, or draw custom glyphs                                                     |
-| Signal state with text or an icon as well as color (the check on a selected chip, "Open now") | Rely on color alone, or on red and green alone                                                                            |
-| Use flat surfaces with a hairline `border`                                                    | Use gradients, glassmorphism, blur, or more than one shadow                                                               |
-| Keep motion to `motion.quick` and `motion.standard` fades and slides                          | Bounce, pulse, sparkle or spring anything; confetti belongs only to the nearby alert, and none at all under Reduce Motion |
-| Let text wrap and rows stack at large font sizes                                              | Fix heights on text containers or truncate names to fit one line                                                          |
-| Keep every pressable at least 44pt and give it a role and label                               | Make icon-only controls without an accessibility label                                                                    |
-| Set shop names in `title` or `heading` and let them lead                                      | Use display type for UI chrome, or put more than one display line on a screen                                             |
-| Take every color, size, radius, space and duration from tokens                                | Write a hex value or numeric size in `app/` or `src/features/` (`npm run check:design` fails)                             |
+| Do                                                                                            | Don't                                                                                                                        |
+| --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Use the accent for the main action, the current selection and your stops                      | Put two accent-colored buttons side by side; make the second one secondary or quiet                                          |
+| Use the `accent` color only as a fill, through `Button`, `Chip`, `RouteStep` and map markers  | Use yellow for text, icons, thin lines or backgrounds; tint cards or headings with it                                        |
+| Show photos as 4:3 rectangles with the credit underneath                                      | Crop photos to circles, add filters, or show a photo without its credit                                                      |
+| Use `PhotoOrPlaceholder` with the category icon when there's no photo                         | Use stock, AI-generated or scraped images to fill the gap                                                                    |
+| Pick icons from `iconNames` in the Feather set                                                | Use emoji as icons, mix in another icon family, or draw custom glyphs                                                        |
+| Signal state with text or an icon as well as color (the check on a selected chip, "Open now") | Rely on color alone, or on red and green alone                                                                               |
+| Separate sections with an ink rule and space; show reasons as a line of text                  | Box every block in a rounded bordered card, nest cards, or turn every fact into a chip; no gradients, glass, blur or shadows |
+| Keep motion to `motion.quick` and `motion.standard` fades and slides                          | Bounce, pulse, sparkle or spring anything; confetti belongs only to the nearby alert, and none at all under Reduce Motion    |
+| Let text wrap and rows stack at large font sizes                                              | Fix heights on text containers or truncate names to fit one line                                                             |
+| Keep every pressable at least 44pt and give it a role and label                               | Make icon-only controls without an accessibility label                                                                       |
+| Set shop names in `title` or `heading` and let them lead                                      | Use display type for UI chrome, or put more than one display line on a screen                                                |
+| Take every color, size, radius, space and duration from tokens                                | Write a hex value or numeric size in `app/` or `src/features/` (`npm run check:design` fails)                                |
 
 ## Adding a component
 
