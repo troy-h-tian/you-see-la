@@ -5,7 +5,7 @@ Ben runs one phone in Expo Go and speaks while tapping. Start the clock on Welco
 ## Five minutes before
 
 - Charge the phone, turn on Do Not Disturb, raise brightness, and turn off auto-lock. Use the default text size and turn Reduce Motion off for rehearsal and presentation.
-- Update Expo Go. Start the project with `EXPO_PUBLIC_DEMO=1 npx expo start` and load it over the same Wi-Fi or an Expo tunnel. Wait for Welcome and the local data to load.
+- Update Expo Go. Start the project with `EXPO_PUBLIC_DEMO=1 npx expo start` and load it over the same Wi-Fi or an Expo tunnel. Dismiss Expo Go’s first-run developer tip if it appears and wait for Welcome.
 - Tap **Skip setup as the demo visitor**, open **Map** once to warm the tiles, and return to **My Day**.
 - Hold **My Day** for two seconds. Tap **Set demo clock to noon**, then scroll to **Reset to first launch**. Reset opens Welcome and also restores noon, clears the plan and alert history, and resets the walk. Select **English** if the phone defaults to Spanish.
 - Test screen mirroring. Open the backup video on the presentation computer at 0:00 and keep the cue card nearby.
