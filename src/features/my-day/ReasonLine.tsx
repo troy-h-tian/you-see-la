@@ -1,23 +1,18 @@
-import { Fragment } from 'react';
-import { Text } from '@/design/components';
+import { StyleSheet, View } from 'react-native';
+import { Chip } from '@/design/components';
+import { space } from '@/design/tokens';
 
-const SEPARATOR = '  ·  ';
-
-/** Why a shop is recommended, read as one line of text rather than a row of chips. */
 export function ReasonLine({ labels }: { labels: readonly string[] }) {
   if (labels.length === 0) return null;
   return (
-    <Text variant="label">
-      {labels.map((label, index) => (
-        <Fragment key={label}>
-          {index > 0 ? (
-            <Text variant="label" color="textMuted">
-              {SEPARATOR}
-            </Text>
-          ) : null}
-          <Text variant="label">{label}</Text>
-        </Fragment>
+    <View style={styles.reasons}>
+      {labels.map((label) => (
+        <Chip key={label} label={label} />
       ))}
-    </Text>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  reasons: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
+});

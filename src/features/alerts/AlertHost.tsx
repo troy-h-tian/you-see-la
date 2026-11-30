@@ -16,6 +16,8 @@ import { distanceMeters } from '@/domain/geo';
 import type { LatLng } from '@/domain/types';
 import type { LocationSource } from '@/location/LocationSource';
 import { appClock, appLocation } from '@/location/session';
+import { subscribeToDemoAlert } from '@/features/demo/alertPreview';
+import { demoEnabled } from '@/features/demo/flag';
 import { selectPlan, useAppStore } from '@/state/store';
 import { NearbySheet, type NearbyAlert } from './NearbySheet';
 
@@ -52,10 +54,11 @@ export function AlertHost({
     const check = (position: LatLng) => {
       if (!data.current || AppState.currentState === 'background') return;
       const state = useAppStore.getState();
+      if (!state.plan) return;
       const now = clock.now();
       const shop = shouldAlert(position, now, data.current.shops, {
         interests: state.interests,
-        plannedShopIds: state.plan?.stops.map((stop) => stop.shopId) ?? [],
+        plannedShopIds: state.plan.stops.map((stop) => stop.shopId),
         alertsShown: state.alertsShown,
         lastAlertAt: state.lastAlertAt,
       });
@@ -64,6 +67,19 @@ export function AlertHost({
       setActive({ shop, meters: distanceMeters(position, shop.location) });
     };
     return location.subscribe(check);
+  }, [location, clock]);
+
+  useEffect(() => {
+    if (!demoEnabled) return;
+    return subscribeToDemoAlert((shopId) => {
+      const shop = data.current?.shops.find((record) => record.id === shopId);
+      if (!shop) return;
+      useAppStore.getState().recordAlert(shop.id, clock.now().toISOString());
+      setActive({
+        shop,
+        meters: distanceMeters(location.current(), shop.location),
+      });
+    });
   }, [location, clock]);
 
   if (!active || loaded.status !== 'ready') return null;

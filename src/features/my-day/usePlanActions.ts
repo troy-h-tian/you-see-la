@@ -9,6 +9,7 @@ import type { Shop } from '@/domain/types';
 import { formatTime } from '@/i18n/format';
 import { appClock } from '@/location/session';
 import { selectLocale, useAppStore } from '@/state/store';
+import { walkingRoutes } from './routes';
 import type { DayView } from './useMyDay';
 
 export function usePlanActions(view: DayView | null) {
@@ -53,6 +54,7 @@ export function usePlanActions(view: DayView | null) {
           stops,
           destination: view.venue.location,
           startsAt: new Date(view.event.startsAt),
+          walk: walkingRoutes.minutes,
         }),
         locale,
       );
@@ -64,21 +66,9 @@ export function usePlanActions(view: DayView | null) {
     [view, transition, t, locale],
   );
 
-  const remove = useCallback(
-    (shopId: string) => {
-      transition();
-      useAppStore.getState().removeStop(shopId);
-    },
-    [transition],
-  );
-
-  const move = useCallback(
-    (from: number, to: number) => {
-      transition();
-      useAppStore.getState().moveStop(from, to);
-    },
-    [transition],
-  );
+  const remove = (shopId: string) => useAppStore.getState().removeStop(shopId);
+  const move = (from: number, to: number) =>
+    useAppStore.getState().moveStop(from, to);
 
   return { add, remove, move };
 }

@@ -130,10 +130,12 @@ it('runs the whole demo from first launch to the alert and back', async () => {
 
   jest.useFakeTimers();
   await fireEvent.press(
-    screen.getByRole('button', { name: 'Jump to the alert' }),
+    screen.getByRole('button', { name: 'Jump just before the alert' }),
   );
   expect(screen.queryByRole('header', { name: 'Demo controls' })).toBeNull();
   expect(useAppStore.getState().alertsShown).toEqual([]);
+  await openControls();
+  await fireEvent.press(screen.getByRole('button', { name: 'Next step' }));
   await act(async () => jest.advanceTimersByTime(STEP_PAUSE_MS));
   jest.useRealTimers();
 
@@ -173,7 +175,7 @@ it('steps the walk and says when no shop on the way can alert', async () => {
     ),
   ).toBeOnTheScreen();
   expect(
-    screen.getByRole('button', { name: 'Jump to the alert' }).props
+    screen.getByRole('button', { name: 'Jump just before the alert' }).props
       .accessibilityState,
   ).toMatchObject({ disabled: true });
   const total = demoLocation.stepCount;
@@ -227,7 +229,7 @@ it('skips setup as the demo visitor, in the language on screen, and still alerts
   );
   jest.useFakeTimers();
   await fireEvent.press(
-    await screen.findByRole('button', { name: 'Ir al aviso' }),
+    await screen.findByRole('button', { name: 'Mostrar el aviso ahora' }),
   );
   await act(async () => jest.advanceTimersByTime(STEP_PAUSE_MS));
   jest.useRealTimers();

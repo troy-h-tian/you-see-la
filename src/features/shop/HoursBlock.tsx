@@ -2,6 +2,7 @@ import { Linking, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Button, Text } from '@/design/components';
 import { space } from '@/design/tokens';
+import { todaysHours } from '@/domain/hours';
 import type { LocaleCode, Shop } from '@/domain/types';
 import { DISPLAY_TIME_ZONE } from '@/i18n/config';
 import { formatTime } from '@/i18n/format';
@@ -61,6 +62,8 @@ export function HoursBlock({
       break;
   }
 
+  const hours = shop.hours ? todaysHours(shop.hours, now) : [];
+
   return (
     <View style={styles.block}>
       <Text variant="heading">{t('shop.hoursTitle')}</Text>
@@ -68,14 +71,20 @@ export function HoursBlock({
         {state}
       </Text>
       {detail ? <Text variant="body">{detail}</Text> : null}
-      {status.kind === 'unknown' && shop.website ? (
+      {hours.map(({ open, close }) => (
+        <Text key={open.toISOString()} variant="body" color="textMuted">
+          {t('shop.hoursWindow', { open: time(open), close: time(close) })}
+        </Text>
+      ))}
+      {shop.website ? (
         <Button
           variant="quiet"
           icon="external-link"
           label={t('shop.website')}
           accessibilityLabel={t('shop.websiteNamed', { shop: shop.name })}
           onPress={() => {
-            if (shop.website) void Linking.openURL(shop.website);
+            if (shop.website)
+              void Linking.openURL(shop.website).catch(() => {});
           }}
         />
       ) : null}

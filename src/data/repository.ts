@@ -2,6 +2,7 @@
 // Supabase URL and anon key in the environment the data comes from Supabase, with the bundled JSON
 // as the offline fallback; without them, from the bundled JSON alone.
 import { z } from 'zod';
+import { isDemoBuild } from '../features/demo/flag';
 import type { Interest, LA28Event, Shop, Venue } from '../domain/types';
 import eventsJson from './events.json';
 import interestsJson from './interests.json';
@@ -60,7 +61,7 @@ export function createJsonRepository<T extends { id: string }>(
 const bundledShops = createJsonRepository('shop', shopSchema, shopsJson);
 const bundledEvents = createJsonRepository('event', eventSchema, eventsJson);
 const bundledVenues = createJsonRepository('venue', venueSchema, venuesJson);
-const config = supabaseConfig();
+const config = isDemoBuild ? null : supabaseConfig();
 
 export const shopRepository: ShopRepository = config
   ? createRemoteRepository({

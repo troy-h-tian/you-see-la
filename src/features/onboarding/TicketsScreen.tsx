@@ -10,11 +10,19 @@ import { formatDay, formatTime, localized } from '@/i18n/format';
 import { selectEventIds, selectLocale, useAppStore } from '@/state/store';
 import { BackButton } from './BackButton';
 
-export function TicketsScreen() {
+interface TicketEditor {
+  selected: readonly string[];
+  onToggle: (id: string) => void;
+  onSave: () => void;
+  onCancel: () => void;
+}
+
+export function TicketsScreen({ editor }: { editor?: TicketEditor } = {}) {
   const { t } = useTranslation();
   const router = useRouter();
   const locale = useAppStore(selectLocale);
-  const eventIds = useAppStore(selectEventIds);
+  const chosen = useAppStore(selectEventIds);
+  const eventIds = editor?.selected ?? chosen;
   const toggleEvent = useAppStore((state) => state.toggleEvent);
   const data = useLoaded(async () => {
     const [events, venues] = await Promise.all([
@@ -32,13 +40,14 @@ export function TicketsScreen() {
           a.startsAt.localeCompare(b.startsAt),
         )
       : [];
-  const ready = eventIds.length > 0;
+  const ready = editor ? data.status === 'ready' : eventIds.length > 0;
 
   return (
     <Screen
+      edges={editor ? ['top'] : undefined}
       footer={
         <>
-          {!ready ? (
+          {editor ? null : !ready ? (
             <Text variant="caption" color="textMuted" align="center">
               {t('tickets.needOne')}
             </Text>
@@ -48,17 +57,34 @@ export function TicketsScreen() {
             </Text>
           )}
           <Button
-            label={t('common.continue')}
+            label={editor ? t('you.save') : t('common.continue')}
             disabled={!ready}
-            accessibilityHint={ready ? undefined : t('tickets.needOne')}
-            onPress={() => router.push('/(onboarding)/interests')}
+            accessibilityHint={
+              ready || editor ? undefined : t('tickets.needOne')
+            }
+            onPress={
+              editor?.onSave ?? (() => router.push('/(onboarding)/interests'))
+            }
           />
         </>
       }
     >
-      <BackButton />
+      {editor ? (
+        <View style={styles.back}>
+          <Button
+            variant="quiet"
+            icon="chevron-left"
+            label={t('common.cancel')}
+            onPress={editor.onCancel}
+          />
+        </View>
+      ) : (
+        <BackButton />
+      )}
       <View style={styles.intro}>
-        <Text variant="title">{t('tickets.title')}</Text>
+        <Text variant="title">
+          {t(editor ? 'you.editTickets' : 'tickets.title')}
+        </Text>
         <Text variant="body" color="textMuted">
           {t('tickets.body')}
         </Text>
@@ -78,12 +104,12 @@ export function TicketsScreen() {
               <Chip
                 label={localized(event.name, locale)}
                 selected={eventIds.includes(event.id)}
-                onToggle={() => toggleEvent(event.id)}
+                onToggle={() => (editor?.onToggle ?? toggleEvent)(event.id)}
               />
               <Text variant="body">{formatDay(start, locale)}</Text>
               <Text variant="caption" color="textMuted">
                 {t('tickets.eventAt', {
-                  venue: venue?.name ?? event.venueId,
+                  venue: venue?.name ?? t('tickets.venueUnavailable'),
                   time: formatTime(start, locale),
                 })}
               </Text>
@@ -97,6 +123,7 @@ export function TicketsScreen() {
 }
 
 const styles = StyleSheet.create({
+  back: { alignSelf: 'flex-start' },
   intro: { gap: space.sm },
   event: { gap: space.sm },
 });

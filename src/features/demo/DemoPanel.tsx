@@ -2,7 +2,6 @@ import { Modal, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Button, Chip, Divider, Screen, Text } from '@/design/components';
 import { space } from '@/design/tokens';
-import { useReduceMotion } from '@/design/useReduceMotion';
 import type { LocaleCode } from '@/domain/types';
 import { setLocale } from '@/i18n';
 import { LOCALES } from '@/i18n/config';
@@ -17,7 +16,8 @@ import {
 } from '@/location/session';
 import { useStartOver } from '@/state/startOver';
 import { selectLocale, useAppStore } from '@/state/store';
-import { CLOCK_PRESETS } from './script';
+import { previewDemoAlert } from './alertPreview';
+import { CLOCK_PRESETS, DEMO_START } from './script';
 import { useDemoScript } from './useDemoScript';
 import { useDemoVisitor } from './useDemoVisitor';
 
@@ -33,7 +33,6 @@ export function DemoPanel({
 }) {
   const { t } = useTranslation();
   const locale = useAppStore(selectLocale);
-  const reduceMotion = useReduceMotion();
   const script = useDemoScript();
   const startOver = useStartOver();
   const loadVisitor = useDemoVisitor();
@@ -47,11 +46,22 @@ export function DemoPanel({
   };
   const other = LOCALES.find((code) => code !== locale) ?? locale;
   const beforeAlert = script?.beforeAlertStep ?? null;
+  const alertShop = script?.alertShop;
+  const hasMatch = useAppStore(
+    (state) =>
+      alertShop?.interests.some((id) => state.interests.includes(id)) ?? false,
+  );
+  const jump = (then?: () => void) => {
+    if (beforeAlert === null) return;
+    demoLocation.jumpTo(beforeAlert, { notify: false });
+    startDemoWalk();
+    onClose(then);
+  };
 
   return (
     <Modal
       visible
-      animationType={reduceMotion ? 'none' : 'slide'}
+      animationType="none"
       presentationStyle="pageSheet"
       onRequestClose={() => onClose()}
     >
@@ -93,6 +103,14 @@ export function DemoPanel({
           <Text variant="body">
             {t('demo.clockNow', { time: formatTime(now, locale) })}
           </Text>
+          <Button
+            variant="secondary"
+            label={t('demo.setClock')}
+            onPress={() => {
+              startDemoWalk();
+              setDemoTime(DEMO_START);
+            }}
+          />
           <View style={styles.chips}>
             {CLOCK_PRESETS.map((preset) => (
               <Chip
@@ -125,13 +143,24 @@ export function DemoPanel({
             label={t('demo.beforeAlert')}
             accessibilityHint={t('demo.beforeAlertHint')}
             disabled={beforeAlert === null}
+            onPress={() => jump()}
+          />
+          <Button
+            variant="secondary"
+            label={t('demo.triggerAlert')}
+            disabled={!alertShop || !hasMatch}
             onPress={() => {
-              if (beforeAlert === null) return;
+              if (!alertShop || beforeAlert === null) return;
+              demoLocation.jumpTo(beforeAlert + 1, { notify: false });
               startDemoWalk();
-              demoLocation.jumpTo(beforeAlert);
-              onClose(() => demoLocation.step());
+              onClose(() => previewDemoAlert(alertShop.id));
             }}
           />
+          {alertShop && !hasMatch ? (
+            <Text variant="body" color="textMuted">
+              {t('demo.alertNeedsInterest')}
+            </Text>
+          ) : null}
           <Button
             variant="secondary"
             label={t('demo.nextStep')}
@@ -148,7 +177,8 @@ export function DemoPanel({
             label={t('demo.restartWalk')}
             onPress={() => {
               startDemoWalk();
-              demoLocation.jumpTo(0);
+              demoLocation.reset();
+              useAppStore.getState().clearAlertHistory();
             }}
           />
         </View>

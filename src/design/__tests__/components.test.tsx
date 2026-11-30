@@ -214,7 +214,7 @@ describe('PhotoOrPlaceholder', () => {
     );
     const placeholder = screen.getByRole('image', { name: 'No photo yet' });
     expect(placeholder).toHaveStyle({
-      backgroundColor: color.placeholder,
+      backgroundColor: color.surface,
       aspectRatio: 4 / 3,
     });
   });

@@ -3,10 +3,12 @@ import { useEffect, useState } from 'react';
 import {
   AccessibilityInfo,
   Modal,
+  ScrollView,
   StyleSheet,
   useWindowDimensions,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import ConfettiCannon from 'react-native-confetti-cannon';
 import { useTranslation } from 'react-i18next';
 import { Button, Text } from '@/design/components';
@@ -75,40 +77,41 @@ export function NearbySheet({
 
   if (motionAllowed === null) return null;
   return (
-    <Modal
-      transparent
-      visible
-      animationType={motionAllowed ? 'slide' : 'none'}
-      onRequestClose={onDismiss}
-    >
+    <Modal transparent visible animationType="none" onRequestClose={onDismiss}>
       <View style={styles.backdrop}>
-        <View style={styles.sheet} accessibilityViewIsModal>
-          <Text variant="title">
-            {t('alert.title', { shop: alert.shop.name })}
-          </Text>
-          <Text variant="body">
-            {t('alert.bodyMatched', {
-              meters,
-              interest: interest ? localized(interest.name, locale) : '',
-            })}
-          </Text>
-          <View style={styles.actions}>
-            <Button label={t('alert.view')} onPress={onView} />
-            {canAdd ? (
+        <SafeAreaView
+          edges={['bottom']}
+          style={styles.sheet}
+          accessibilityViewIsModal
+        >
+          <ScrollView bounces={false} contentContainerStyle={styles.content}>
+            <Text variant="title">
+              {t('alert.title', { shop: alert.shop.name })}
+            </Text>
+            <Text variant="body">
+              {t('alert.bodyMatched', {
+                meters,
+                interest: interest ? localized(interest.name, locale) : '',
+              })}
+            </Text>
+            <View style={styles.actions}>
+              <Button label={t('alert.view')} onPress={onView} />
+              {canAdd ? (
+                <Button
+                  variant="secondary"
+                  icon="plus"
+                  label={t('alert.add')}
+                  onPress={onAdd}
+                />
+              ) : null}
               <Button
-                variant="secondary"
-                icon="plus"
-                label={t('alert.add')}
-                onPress={onAdd}
+                variant="quiet"
+                label={t('alert.dismiss')}
+                onPress={onDismiss}
               />
-            ) : null}
-            <Button
-              variant="quiet"
-              label={t('alert.dismiss')}
-              onPress={onDismiss}
-            />
-          </View>
-        </View>
+            </View>
+          </ScrollView>
+        </SafeAreaView>
       </View>
       {motionAllowed ? (
         <ConfettiCannon
@@ -121,7 +124,7 @@ export function NearbySheet({
             color.accent,
             color.accentPressed,
             color.borderStrong,
-            color.success,
+            color.text,
           ]}
         />
       ) : null}
@@ -132,13 +135,13 @@ export function NearbySheet({
 const styles = StyleSheet.create({
   backdrop: { flex: 1, justifyContent: 'flex-end' },
   sheet: {
-    gap: space.md,
-    padding: space.xl,
+    maxHeight: '90%',
     backgroundColor: color.surface,
     borderColor: color.text,
     borderTopWidth: borderWidth.rule,
     borderTopLeftRadius: radius.lg,
     borderTopRightRadius: radius.lg,
   },
+  content: { gap: space.md, padding: space.xl },
   actions: { gap: space.sm },
 });

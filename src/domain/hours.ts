@@ -142,3 +142,14 @@ export function opensNext(hours: WeeklyHours | null, date: Date): Date | null {
   );
   return next ? instantAt(now.year, now.month, now.day, next.open) : null;
 }
+
+/** The listed windows that touch today's date in Los Angeles, including overnight hours. */
+export function todaysHours(hours: WeeklyHours, date: Date) {
+  const { weekday, year, month, day } = localTime(date);
+  return windowsAround(hours, weekday, -1, 0)
+    .filter((window) => window.close > 0)
+    .map((window) => ({
+      open: instantAt(year, month, day, Math.max(0, window.open)),
+      close: instantAt(year, month, day, window.close),
+    }));
+}

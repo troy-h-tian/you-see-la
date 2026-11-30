@@ -1,4 +1,4 @@
-import { fireEvent } from '@testing-library/react-native';
+import { act, fireEvent } from '@testing-library/react-native';
 import { renderRouter, screen } from 'expo-router/testing-library';
 import { between, fixtureShop, SOFI } from '@/domain/__testutils__/helpers';
 import type { Shop } from '@/domain/types';
@@ -16,11 +16,11 @@ jest.mock('react-native-maps', () => {
     children,
     identifier,
     accessibilityLabel,
-    onCalloutPress,
+    onPress,
   }: MockProps) =>
     React.createElement(
       View,
-      { testID: `marker-${identifier}`, accessibilityLabel, onCalloutPress },
+      { testID: `marker-${identifier}`, accessibilityLabel, onPress },
       children,
     );
   const Polyline = ({ coordinates, lineDashPattern }: MockProps) =>
@@ -118,10 +118,11 @@ describe('Map', () => {
 
   it('adds a stop from a marker callout, numbered, with a dashed leg each side', async () => {
     await openMap();
-    await fireEvent(
+    await fireEvent.press(
       screen.getByTestId('marker-suggestion-fixture-records'),
-      'calloutPress',
     );
+    expect(plannedIds()).toEqual([]);
+    await fireEvent.press(screen.getByRole('button', { name: 'Add to route' }));
     expect(plannedIds()).toEqual(['fixture-records']);
     expect(screen.getByTestId('marker-stop-fixture-records')).toBeOnTheScreen();
     expect(
@@ -130,24 +131,29 @@ describe('Map', () => {
     const legs = screen.getAllByTestId('leg');
     expect(legs).toHaveLength(2);
     for (const leg of legs) expect(leg.props.lineDashPattern).toHaveLength(2);
-    expect(screen.getByText('1')).toBeOnTheScreen();
+    expect(screen.getByTestId('marker-stop-fixture-records')).toHaveTextContent(
+      '1',
+    );
   });
 
-  it('adds from the list without a message, and Remove puts the plan back', async () => {
+  it('undoes the most recent add and expires after five seconds', async () => {
     await openMap();
-    await fireEvent.press(
-      screen.getByRole('button', {
-        name: 'Add Fixture Vintage Threads to my day',
-      }),
-    );
-    expect(plannedIds()).toHaveLength(1);
-    expect(screen.queryByText(/^Route updated/)).toBeNull();
-    await fireEvent.press(
-      screen.getByRole('button', {
-        name: 'Remove Fixture Vintage Threads from my day',
-      }),
-    );
-    expect(plannedIds()).toEqual([]);
+    const name = 'Add Fixture Vintage Threads to my day';
+    jest.useFakeTimers();
+    try {
+      await fireEvent.press(screen.getByRole('button', { name }));
+      expect(plannedIds()).toEqual(['fixture-vintage']);
+      await fireEvent.press(screen.getByRole('button', { name: 'Undo' }));
+      expect(plannedIds()).toEqual([]);
+      await fireEvent.press(screen.getByRole('button', { name }));
+      await act(async () => jest.advanceTimersByTime(4999));
+      expect(screen.getByRole('button', { name: 'Undo' })).toBeOnTheScreen();
+      await act(async () => jest.advanceTimersByTime(1));
+      expect(screen.queryByRole('button', { name: 'Undo' })).toBeNull();
+      expect(plannedIds()).toEqual(['fixture-vintage']);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('puts a new stop at the best position and lets you reorder and remove', async () => {

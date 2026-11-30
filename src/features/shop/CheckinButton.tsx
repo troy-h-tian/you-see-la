@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { track } from '@/analytics/client';
+import { isDemoBuild } from '@/features/demo/flag';
 import { Button, Text } from '@/design/components';
 import { space } from '@/design/tokens';
 import { supabaseConfig } from '@/data/supabase';
@@ -21,7 +22,7 @@ export function CheckinButton({ shop }: { shop: Shop }) {
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<CheckinResult | null>(null);
   const config = supabaseConfig();
-  if (!config) return null;
+  if (!config || isDemoBuild) return null;
 
   const near = distanceMeters(here, shop.location) <= CHECKIN_RADIUS_METERS;
   const finished = result === 'recorded' || result === 'already';

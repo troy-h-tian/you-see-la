@@ -8,6 +8,7 @@ import {
 } from '@/data/repository';
 import { useLoaded } from '@/data/hooks';
 import { leaveBy } from '@/domain/detour';
+import { openStatusAt } from '@/domain/hours';
 import { rankStops } from '@/domain/ranking';
 import type {
   Interest,
@@ -40,6 +41,7 @@ export interface DayView {
   timeline: TimelineEntry[];
   suggestions: RecommendedStop[];
   shopCount: number;
+  allShopsClosed: boolean;
   shopsById: ReadonlyMap<string, Shop>;
   interests: Interest[];
 }
@@ -113,6 +115,9 @@ export function useMyDay(): MyDayState {
         }),
         suggestions: rankStops(shops, context).slice(0, SUGGESTION_LIMIT),
         shopCount: shops.length,
+        allShopsClosed:
+          shops.length > 0 &&
+          shops.every((shop) => openStatusAt(shop.hours, now) === 'closed'),
         shopsById: byId,
         interests,
       },

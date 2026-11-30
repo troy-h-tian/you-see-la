@@ -116,10 +116,12 @@ export const size = {
   control: 48,
   /** Width-to-height ratio of shop photos and their placeholder. */
   photoAspect: 4 / 3,
+  widePlaceholderAspect: 3,
   /** Width of the time column on the My Day route. */
   timeColumn: 72,
   /** Side of a stop marker on the route line. */
   routeNode: 14,
+  mapMarker: 32,
 } as const;
 
 /** System font scale at which rows stack their content vertically. */

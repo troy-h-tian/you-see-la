@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +19,12 @@ import {
 } from '@/data/repository';
 import type { LocaleCode } from '@/domain/types';
 import { setLocale } from '@/i18n';
+import { appLocation } from '@/location/session';
+import {
+  InterestsScreen,
+  MAX_INTERESTS,
+} from '@/features/onboarding/InterestsScreen';
+import { TicketsScreen } from '@/features/onboarding/TicketsScreen';
 import { LOCALES } from '@/i18n/config';
 import { formatTime, formatWeekday, localized } from '@/i18n/format';
 import { interestIcon } from '@/features/my-day/icons';
@@ -45,6 +52,10 @@ export function YouScreen() {
   const chosen = useAppStore(selectInterests);
   const data = useLoaded(loadAll, []);
   const startOver = useStartOver();
+  const [editor, setEditor] = useState<{
+    mode: 'tickets' | 'interests';
+    selected: string[];
+  } | null>(null);
   // Each language is named in itself, as on the welcome screen.
   const names: Record<LocaleCode, string> = {
     en: t('welcome.languageEn'),
@@ -66,6 +77,40 @@ export function YouScreen() {
       { text: t('common.cancel'), style: 'cancel' },
       { text: t('you.startOver'), style: 'destructive', onPress: startOver },
     ]);
+
+  if (editor) {
+    const props = {
+      selected: editor.selected,
+      onToggle: (id: string) =>
+        setEditor((draft) => {
+          if (!draft) return null;
+          const alreadySelected = draft.selected.includes(id);
+          if (
+            draft.mode === 'interests' &&
+            !alreadySelected &&
+            draft.selected.length >= MAX_INTERESTS
+          )
+            return draft;
+          const selected = alreadySelected
+            ? draft.selected.filter((item) => item !== id)
+            : [...draft.selected, id];
+          return { ...draft, selected };
+        }),
+      onSave: () => {
+        const state = useAppStore.getState();
+        if (editor.mode === 'tickets')
+          state.setTickets(editor.selected, appLocation.current());
+        else state.setInterests(editor.selected);
+        setEditor(null);
+      },
+      onCancel: () => setEditor(null),
+    };
+    return editor.mode === 'tickets' ? (
+      <TicketsScreen editor={props} />
+    ) : (
+      <InterestsScreen editor={props} />
+    );
+  }
 
   return (
     <Screen edges={['top']}>
@@ -112,6 +157,11 @@ export function YouScreen() {
             );
           })
         )}
+        <Button
+          variant="quiet"
+          label={t('you.editTickets')}
+          onPress={() => setEditor({ mode: 'tickets', selected: eventIds })}
+        />
       </View>
 
       <View style={styles.section}>
@@ -128,6 +178,11 @@ export function YouScreen() {
             />
           ))}
         </View>
+        <Button
+          variant="quiet"
+          label={t('you.editInterests')}
+          onPress={() => setEditor({ mode: 'interests', selected: chosen })}
+        />
       </View>
 
       <Divider />

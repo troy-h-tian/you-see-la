@@ -93,6 +93,7 @@ describe('Shop card', () => {
     expect(screen.getByText('Family-owned')).toBeOnTheScreen();
     expect(screen.getByText('Open now')).toBeOnTheScreen();
     expect(screen.getByText(/^Open until 6:00\sPM$/)).toBeOnTheScreen();
+    expect(screen.getByText(/^10:00\sAM–6:00\sPM$/)).toBeOnTheScreen();
     expect(screen.getByText("Owner's pick")).toBeOnTheScreen();
     expect(screen.getByText('Ask for the fixture pressing.')).toBeOnTheScreen();
     expect(screen.getByText('$$')).toBeOnTheScreen();

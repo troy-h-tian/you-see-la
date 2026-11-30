@@ -13,26 +13,15 @@ import {
   type WatchPosition,
 } from './device';
 import type { LocationSource } from './LocationSource';
-import { SimulatedLocationSource, type PathPoint } from './simulated';
+import { SimulatedLocationSource } from './simulated';
 
-/** Noon on the demo event's day, Los Angeles time. */
-export const DEMO_START = new Date('2028-07-22T12:00:00-07:00');
+import { DEMO_ORIGIN, DEMO_START, walkPath } from '@/features/demo/script';
 
-/** Approximately Hyde Park station on the K Line (Crenshaw Blvd at Slauson Ave). */
-export const DEMO_ORIGIN: LatLng = { lat: 33.9887, lng: -118.3309 };
+export { DEMO_ORIGIN, DEMO_START };
 
-/** Approximately SoFi Stadium. The walk heads there in 20 steps, one a minute. */
+/** The initial walk, before the demo script has loaded its alert shop. */
 const DEMO_DESTINATION: LatLng = { lat: 33.9535, lng: -118.3392 };
-
-export const DEMO_PATH: PathPoint[] = Array.from({ length: 21 }, (_, step) => ({
-  position: {
-    lat:
-      DEMO_ORIGIN.lat + ((DEMO_DESTINATION.lat - DEMO_ORIGIN.lat) * step) / 20,
-    lng:
-      DEMO_ORIGIN.lng + ((DEMO_DESTINATION.lng - DEMO_ORIGIN.lng) * step) / 20,
-  },
-  offsetSeconds: step * 60,
-}));
+export const DEMO_PATH = walkPath([DEMO_ORIGIN, DEMO_DESTINATION]);
 
 export const demoClock = new SimulatedClock(DEMO_START);
 export const demoLocation = new SimulatedLocationSource(DEMO_PATH);

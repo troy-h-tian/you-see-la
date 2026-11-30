@@ -9,6 +9,8 @@ Rejected alternatives:
 - A warm paper ground with a terracotta accent and soft bordered cards (the design until P15). By 2026 cream, terracotta and rounded hairline cards were one of the most recognizable looks of generated interfaces, and every block in a box gave every block the same weight.
 - A dark "night game" theme with a bright electric accent. It read as a generic sports or ticketing app, leaned toward Olympic branding the product must avoid, and is harder to read in Southern California daylight, where people use this app on the sidewalk.
 
+On the demo route, the map keeps the same ink line and adds a labeled legend. The suggested stops are round plus signs, the venue is a dark star, and the planned stops are numbered yellow squares. Map selections open a flat panel below the route. A category plate with two thin rules fills the space when a shop has no permitted image. The shop card uses the wide plate so the hours and directions stay closer to its name.
+
 ## Tokens
 
 All values live in `src/design/tokens.ts`. Screens use the token names, never the values.

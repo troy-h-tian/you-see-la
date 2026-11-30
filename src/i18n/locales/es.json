@@ -68,7 +68,8 @@
     "selected_one": "{{count}} evento agregado",
     "selected_many": "{{count}} eventos agregados",
     "selected_other": "{{count}} eventos agregados",
-    "needOne": "Elige al menos un evento para continuar."
+    "needOne": "Elige al menos un evento para continuar.",
+    "venueUnavailable": "Lugar no disponible"
   },
   "interests": {
     "title": "¿Qué te gusta?",
@@ -112,11 +113,11 @@
     "openShop": "Abrir {{shop}}",
     "earlier": "Antes",
     "later": "Después",
-    "forEvent": "{{event}} en {{venue}}"
+    "forEvent": "{{event}} en {{venue}}",
+    "noMatches": "No hay paradas que encajen con tus intereses y el horario del evento."
   },
   "map": {
     "title": "Mapa",
-    "routeA11y": "Mapa de tu camino a {{venue}} con {{count}} paradas",
     "you": "Tú",
     "venue": "Sede",
     "stop": "Parada {{number}}",
@@ -125,7 +126,15 @@
     "noShops": "Todavía no hay comercios que mostrar.",
     "suggestion_one": "{{shop}}, unos {{count}} min más",
     "suggestion_many": "{{shop}}, unos {{count}} min más",
-    "suggestion_other": "{{shop}}, unos {{count}} min más"
+    "suggestion_other": "{{shop}}, unos {{count}} min más",
+    "stopAdded": "Se agregó {{shop}} a tu ruta.",
+    "undo": "Deshacer",
+    "viewShop": "Ver la tienda",
+    "start": "Inicio",
+    "planned": "Planeada",
+    "suggested": "Sugerida",
+    "routeA11y_one": "Mapa de tu caminata a {{venue}} con {{count}} parada",
+    "routeA11y_other": "Mapa de tu caminata a {{venue}} con {{count}} paradas"
   },
   "alert": {
     "title": "¡{{shop}} está aquí mismo!",
@@ -140,7 +149,7 @@
     "closedNow": "Cerrado ahora",
     "opensAt": "Abre el {{day}} a las {{time}}",
     "hoursUnknown": "Horario no publicado",
-    "hoursTitle": "Horario",
+    "hoursTitle": "Horario de hoy",
     "ownersPick": "Recomendación del dueño",
     "price": "Precio",
     "price_1": "$",
@@ -153,7 +162,7 @@
     "addToDay": "Agregar a mi día",
     "reasonFamilyOwned": "Negocio familiar",
     "reasonNovel": "Único en su tipo",
-    "reasonBestInTown": "El mejor de la zona en lo suyo",
+    "reasonBestInTown": "Reconocido por su calidad",
     "photoCredit": "Foto: {{credit}}",
     "notFound": "No encontramos este comercio.",
     "closingSoon": "Cierra pronto, a las {{time}}",
@@ -170,7 +179,8 @@
       "done": "Gracias. Contamos tu visita.",
       "already": "Ya registraste tu visita aquí hoy.",
       "failed": "No se pudo enviar. Inténtalo de nuevo."
-    }
+    },
+    "hoursWindow": "{{open}}–{{close}}"
   },
   "you": {
     "title": "Tú",
@@ -184,7 +194,10 @@
     "startOver": "Empezar de nuevo",
     "startOverBody": "Esto borra tus eventos, intereses y paradas.",
     "privacy": "Privacidad",
-    "privacyHint": "Lo que esta app guarda y lo que envía"
+    "privacyHint": "Lo que esta app guarda y lo que envía",
+    "editTickets": "Editar entradas",
+    "editInterests": "Editar intereses",
+    "save": "Guardar cambios"
   },
   "demo": {
     "title": "Controles de la demo",
@@ -199,8 +212,8 @@
     "walkTitle": "Recorrido",
     "walkStep": "Paso {{step}} de {{total}}",
     "nextStep": "Siguiente paso",
-    "beforeAlert": "Ir al aviso",
-    "beforeAlertHint": "Cierra estos controles y luego camina hasta el alcance de la tienda del aviso.",
+    "beforeAlert": "Saltar al paso previo al aviso",
+    "beforeAlertHint": "Avanza hasta el paso anterior a la llegada a la tienda.",
     "restartWalk": "Reiniciar el recorrido",
     "languageTitle": "Idioma",
     "switchLanguage": "Cambiar a {{language}}",
@@ -212,7 +225,10 @@
     "useWalk": "Usar el paseo de demostración",
     "visitorTitle": "Visitante de demo",
     "visitorBody": "Salta la configuración: el boleto de la demo, algunos intereses que hacen que aparezca el aviso y una parada ya planeada.",
-    "visitor": "Saltar la configuración como visitante de demo"
+    "visitor": "Saltar la configuración como visitante de demo",
+    "triggerAlert": "Mostrar el aviso ahora",
+    "alertNeedsInterest": "Primero elige el interés sugerido.",
+    "setClock": "Poner el reloj de la demo al mediodía"
   },
   "privacy": {
     "title": "Tu privacidad",

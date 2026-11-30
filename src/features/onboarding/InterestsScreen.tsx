@@ -39,11 +39,19 @@ function iconFor(interest: Interest): IconName {
     : 'tag';
 }
 
-export function InterestsScreen() {
+interface InterestEditor {
+  selected: readonly string[];
+  onToggle: (id: string) => void;
+  onSave: () => void;
+  onCancel: () => void;
+}
+
+export function InterestsScreen({ editor }: { editor?: InterestEditor } = {}) {
   const { t } = useTranslation();
   const router = useRouter();
   const locale = useAppStore(selectLocale);
-  const picked = useAppStore(selectInterests);
+  const chosen = useAppStore(selectInterests);
+  const picked = editor?.selected ?? chosen;
   const toggleInterest = useAppStore((state) => state.toggleInterest);
   const interests = useLoaded(() => interestRepository.getAll(), []);
   const full = picked.length >= MAX_INTERESTS;
@@ -61,6 +69,7 @@ export function InterestsScreen() {
 
   return (
     <Screen
+      edges={editor ? ['top'] : undefined}
       footer={
         <>
           <Text variant="caption" color="textMuted" align="center">
@@ -71,17 +80,30 @@ export function InterestsScreen() {
                 : t('interests.selected', { count: picked.length })}
           </Text>
           <Button
-            label={t('interests.done')}
+            label={editor ? t('you.save') : t('interests.done')}
             disabled={!ready}
             accessibilityHint={ready ? undefined : t('interests.needOne')}
-            onPress={finish}
+            onPress={editor?.onSave ?? finish}
           />
         </>
       }
     >
-      <BackButton />
+      {editor ? (
+        <View style={styles.back}>
+          <Button
+            variant="quiet"
+            icon="chevron-left"
+            label={t('common.cancel')}
+            onPress={editor.onCancel}
+          />
+        </View>
+      ) : (
+        <BackButton />
+      )}
       <View style={styles.intro}>
-        <Text variant="title">{t('interests.title')}</Text>
+        <Text variant="title">
+          {t(editor ? 'you.editInterests' : 'interests.title')}
+        </Text>
         <Text variant="body" color="textMuted">
           {t('interests.body')}
         </Text>
@@ -102,7 +124,9 @@ export function InterestsScreen() {
                         icon={iconFor(interest)}
                         selected={selected}
                         disabled={full && !selected}
-                        onToggle={() => toggleInterest(interest.id)}
+                        onToggle={() =>
+                          (editor?.onToggle ?? toggleInterest)(interest.id)
+                        }
                       />
                     );
                   })}
@@ -115,6 +139,7 @@ export function InterestsScreen() {
 }
 
 const styles = StyleSheet.create({
+  back: { alignSelf: 'flex-start' },
   intro: { gap: space.sm },
   group: { gap: space.md },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },

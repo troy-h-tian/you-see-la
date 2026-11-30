@@ -12,7 +12,11 @@ export function BackButton() {
         variant="quiet"
         icon="chevron-left"
         label={t('common.back')}
-        onPress={() => router.back()}
+        onPress={() =>
+          router.canGoBack()
+            ? router.back()
+            : router.replace('/(onboarding)/welcome')
+        }
       />
     </View>
   );
