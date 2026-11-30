@@ -1,14 +1,10 @@
 import { useRouter } from 'expo-router';
-import {
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import MapView, { Marker, Polyline } from 'react-native-maps';
 import { useTranslation } from 'react-i18next';
 import { Button, Divider, ListRow, Screen, Text } from '@/design/components';
-import { borderWidth, color, space } from '@/design/tokens';
+import { borderWidth, color, largeFontScale, space } from '@/design/tokens';
 import type { LatLng, Shop } from '@/domain/types';
 import { formatTime } from '@/i18n/format';
 import { selectLocale, useAppStore } from '@/state/store';
@@ -20,7 +16,8 @@ import { useMyDay, type DayView } from './useMyDay';
 import { usePlanActions } from './usePlanActions';
 
 /** Legs with a precomputed walking route follow the streets; the rest are straight and dashed. */
-const ROUTE_WIDTH = space.xs;
+const UNDO_MS = 5_000;
+const ROUTE_WIDTH = borderWidth.rule;
 const ROUTE_DASH = [space.sm, space.sm];
 
 const coordinate = (point: LatLng) => ({
@@ -61,7 +58,40 @@ function MapContent({
   const { t } = useTranslation();
   const router = useRouter();
   const locale = useAppStore(selectLocale);
-  const { height } = useWindowDimensions();
+  const { height, fontScale } = useWindowDimensions();
+  const [selected, setSelected] = useState<Shop | null>(null);
+  const [undo, setUndo] = useState<{ shop: Shop; eventId: string } | null>(
+    null,
+  );
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
+  const add = (shop: Shop) => {
+    actions.add(shop);
+    setSelected(null);
+    if (timer.current) clearTimeout(timer.current);
+    setUndo({ shop, eventId: view.event.id });
+    timer.current = setTimeout(() => setUndo(null), UNDO_MS);
+  };
+  const pending =
+    undo?.eventId === view.event.id &&
+    view.stops.some((shop) => shop.id === undo.shop.id)
+      ? undo.shop
+      : null;
+  const selection =
+    selected &&
+    (view.stops.some((shop) => shop.id === selected.id) ||
+      view.suggestions.some(({ shop }) => shop.id === selected.id))
+      ? selected
+      : null;
+  const late = view.timeline.some(
+    (entry) => entry.kind === 'leave' && entry.late,
+  );
+  const selectedPlanned = view.stops.some((shop) => shop.id === selection?.id);
   const open = (shop: Shop) =>
     router.push({ pathname: '/shop/[id]', params: { id: shop.id } });
 
@@ -81,15 +111,45 @@ function MapContent({
   ]);
 
   return (
-    <Screen edges={['top']} scroll={false}>
+    <Screen
+      edges={['top']}
+      footer={
+        pending ? (
+          <View style={styles.callout} accessibilityLiveRegion="polite">
+            <Text variant="label">
+              {t('map.stopAdded', { shop: pending.name })}
+            </Text>
+            <Button
+              variant="secondary"
+              label={t('map.undo')}
+              onPress={() => {
+                actions.remove(pending.id);
+                setUndo(null);
+              }}
+            />
+          </View>
+        ) : undefined
+      }
+    >
       <Text variant="title">{t('map.title')}</Text>
       <Text variant="heading">
-        {t('myDay.leaveBy', { time: formatTime(view.leaveBy, locale) })}
+        {late
+          ? t('myDay.leaveNow')
+          : t('myDay.leaveBy', { time: formatTime(view.leaveBy, locale) })}
       </Text>
-      <View style={[styles.map, { height: height / 2 }]}>
+      <View
+        style={[
+          styles.map,
+          { height: height / (fontScale >= largeFontScale ? 3 : 2) },
+        ]}
+      >
         <MapView
           style={StyleSheet.absoluteFill}
           initialRegion={region}
+          mapType={Platform.OS === 'ios' ? 'mutedStandard' : 'standard'}
+          toolbarEnabled={false}
+          showsPointsOfInterests={false}
+          onPress={() => setSelected(null)}
           accessibilityLabel={t('map.routeA11y', {
             venue: view.venue.name,
             count: view.stops.length,
@@ -107,7 +167,6 @@ function MapContent({
           <Marker
             identifier="start"
             coordinate={coordinate(view.origin)}
-            title={t('map.you')}
             accessibilityLabel={t('map.you')}
           >
             <MarkerBadge kind="start" />
@@ -115,8 +174,6 @@ function MapContent({
           <Marker
             identifier="venue"
             coordinate={coordinate(view.venue.location)}
-            title={view.venue.name}
-            description={t('map.venue')}
             accessibilityLabel={`${t('map.venue')}: ${view.venue.name}`}
           >
             <MarkerBadge kind="venue" />
@@ -126,10 +183,9 @@ function MapContent({
               key={shop.id}
               identifier={`stop-${shop.id}`}
               coordinate={coordinate(shop.location)}
-              title={shop.name}
-              description={t('map.stop', { number: index + 1 })}
               accessibilityLabel={`${t('map.stop', { number: index + 1 })}: ${shop.name}`}
-              onCalloutPress={() => open(shop)}
+              stopPropagation
+              onPress={() => setSelected(shop)}
             >
               <MarkerBadge kind="stop" number={index + 1} />
             </Marker>
@@ -139,13 +195,12 @@ function MapContent({
               key={stop.shop.id}
               identifier={`suggestion-${stop.shop.id}`}
               coordinate={coordinate(stop.shop.location)}
-              title={stop.shop.name}
-              description={t('map.addToRoute')}
               accessibilityLabel={t('map.suggestion', {
                 shop: stop.shop.name,
                 count: stop.detourMinutes,
               })}
-              onCalloutPress={() => actions.add(stop.shop)}
+              stopPropagation
+              onPress={() => setSelected(stop.shop)}
             >
               <MarkerBadge kind="suggestion" />
             </Marker>
@@ -153,10 +208,39 @@ function MapContent({
         </MapView>
       </View>
 
-      <ScrollView
-        style={styles.list}
-        contentContainerStyle={styles.listContent}
-      >
+      {selection ? (
+        <View style={[styles.callout, styles.markerCallout]}>
+          <Text variant="heading">{selection.name}</Text>
+          <Button
+            label={selectedPlanned ? t('map.viewShop') : t('map.addToRoute')}
+            onPress={() => (selectedPlanned ? open(selection) : add(selection))}
+          />
+          <Button
+            variant="quiet"
+            label={t('common.close')}
+            onPress={() => setSelected(null)}
+          />
+        </View>
+      ) : null}
+      <View style={styles.legend}>
+        <View style={styles.legendItem}>
+          <MarkerBadge kind="start" />
+          <Text variant="caption">{t('map.start')}</Text>
+        </View>
+        <View style={styles.legendItem}>
+          <MarkerBadge kind="venue" />
+          <Text variant="caption">{t('map.venue')}</Text>
+        </View>
+        <View style={styles.legendItem}>
+          <MarkerBadge kind="stop" number={1} />
+          <Text variant="caption">{t('map.planned')}</Text>
+        </View>
+        <View style={styles.legendItem}>
+          <MarkerBadge kind="suggestion" />
+          <Text variant="caption">{t('map.suggested')}</Text>
+        </View>
+      </View>
+      <View style={styles.list}>
         {view.stops.length > 0 ? (
           <>
             <Text variant="heading">{t('myDay.stopsTitle')}</Text>
@@ -185,7 +269,11 @@ function MapContent({
         <Text variant="heading">{t('myDay.suggestedTitle')}</Text>
         {view.suggestions.length === 0 ? (
           <Text variant="body">
-            {view.shopCount === 0 ? t('map.noShops') : t('myDay.nothingOpen')}
+            {view.shopCount === 0
+              ? t('map.noShops')
+              : view.allShopsClosed
+                ? t('myDay.nothingOpen')
+                : t('myDay.noMatches')}
           </Text>
         ) : (
           view.suggestions.map((stop) => (
@@ -201,7 +289,7 @@ function MapContent({
                   accessibilityLabel={t('myDay.addStopNamed', {
                     shop: stop.shop.name,
                   })}
-                  onPress={() => actions.add(stop.shop)}
+                  onPress={() => add(stop.shop)}
                 />
               }
             />
@@ -211,7 +299,7 @@ function MapContent({
         <Text variant="caption" color="textMuted">
           {t('common.dataCredit')}
         </Text>
-      </ScrollView>
+      </View>
     </Screen>
   );
 }
@@ -222,7 +310,15 @@ const styles = StyleSheet.create({
     borderColor: color.border,
     borderWidth: borderWidth.hairline,
   },
-  list: { flex: 1 },
-  listContent: { gap: space.md, paddingBottom: space.lg },
+  legend: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  list: { gap: space.md },
+  callout: { gap: space.sm },
+  markerCallout: {
+    padding: space.md,
+    backgroundColor: color.surface,
+    borderColor: color.text,
+    borderWidth: borderWidth.rule,
+  },
   stop: { gap: space.xs },
 });

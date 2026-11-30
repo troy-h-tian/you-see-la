@@ -94,3 +94,66 @@ it('holds its layout at the largest text size', async () => {
   ).toBeOnTheScreen();
   expect(error).not.toHaveBeenCalled();
 });
+
+it('edits interests as a draft and applies only the saved choices', async () => {
+  await renderRouter('./app', { initialUrl: '/you' });
+  const edit = () =>
+    fireEvent.press(screen.getByRole('button', { name: 'Edit interests' }));
+  await edit();
+  await fireEvent.press(
+    await screen.findByRole('checkbox', { name: 'Bookstores' }),
+  );
+  await fireEvent.press(screen.getByRole('button', { name: 'Cancel' }));
+  expect(useAppStore.getState().interests).toEqual(['coffee', 'records']);
+
+  await edit();
+  await fireEvent.press(
+    await screen.findByRole('checkbox', { name: 'Bookstores' }),
+  );
+  await fireEvent.press(screen.getByRole('button', { name: 'Save changes' }));
+  expect(await screen.findByText('Bookstores')).toBeOnTheScreen();
+  expect(useAppStore.getState().interests).toEqual([
+    'coffee',
+    'records',
+    'books',
+  ]);
+});
+
+it('clears the route when the last ticket is removed and creates a fresh route when it returns', async () => {
+  const state = useAppStore.getState();
+  state.addStop(
+    {
+      shopId: 'fixture-stop',
+      location: DEMO_ORIGIN,
+      addedAt: '2028-07-22T19:00:00Z',
+    },
+    DEMO_ORIGIN,
+  );
+  await renderRouter('./app', { initialUrl: '/you' });
+  const edit = () =>
+    fireEvent.press(screen.getByRole('button', { name: 'Edit tickets' }));
+  const select = async () =>
+    fireEvent.press(
+      await screen.findByRole('checkbox', {
+        name: 'Fixture demo event, afternoon',
+      }),
+    );
+  const save = () =>
+    fireEvent.press(screen.getByRole('button', { name: 'Save changes' }));
+
+  await edit();
+  await save();
+  expect(useAppStore.getState().plan?.stops).toHaveLength(1);
+  await edit();
+  await select();
+  await save();
+  expect(useAppStore.getState().plan).toBeNull();
+  expect(await screen.findByText('No tickets added')).toBeOnTheScreen();
+
+  await edit();
+  await select();
+  await save();
+  expect(useAppStore.getState().plan?.stops).toEqual([]);
+  expect(useAppStore.getState().plan?.eventId).toBe('fixture-demo-afternoon');
+  expect(useAppStore.getState().onboardingComplete).toBe(true);
+});

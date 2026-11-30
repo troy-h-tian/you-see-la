@@ -43,7 +43,9 @@
       "caribbean-african",
       "local-eats"
     ],
-    "tags": [],
+    "tags": [
+      "family-owned"
+    ],
     "priceLevel": null,
     "hours": {
       "0": [
@@ -94,9 +96,9 @@
     },
     "reviewed": {
       "by": "auto-pipeline",
-      "on": "2026-11-28"
+      "on": "2026-11-30"
     },
-    "baseScore": 0.2
+    "baseScore": 0.7
   },
   {
     "id": "advance-metal-products-w428536157",
@@ -247,7 +249,9 @@
     "interests": [
       "bakeries-sweets"
     ],
-    "tags": [],
+    "tags": [
+      "novel"
+    ],
     "priceLevel": null,
     "hours": {
       "0": [
@@ -288,9 +292,9 @@
     },
     "reviewed": {
       "by": "auto-pipeline",
-      "on": "2026-11-28"
+      "on": "2026-11-30"
     },
-    "baseScore": 0.2
+    "baseScore": 0.7
   },
   {
     "id": "art-practice-n10744564551",
@@ -576,7 +580,9 @@
     "interests": [
       "books"
     ],
-    "tags": [],
+    "tags": [
+      "novel"
+    ],
     "priceLevel": null,
     "hours": {
       "0": [
@@ -612,9 +618,9 @@
     },
     "reviewed": {
       "by": "auto-pipeline",
-      "on": "2026-11-28"
+      "on": "2026-11-30"
     },
-    "baseScore": 0.2
+    "baseScore": 0.7
   },
   {
     "id": "casa-gamino-family-restaurant-n4519304310",
@@ -1039,7 +1045,10 @@
     "interests": [
       "local-eats"
     ],
-    "tags": [],
+    "tags": [
+      "family-owned",
+      "best-in-town"
+    ],
     "priceLevel": null,
     "hours": {
       "0": [
@@ -1090,9 +1099,9 @@
     },
     "reviewed": {
       "by": "auto-pipeline",
-      "on": "2026-11-28"
+      "on": "2026-11-30"
     },
-    "baseScore": 0
+    "baseScore": 1
   },
   {
     "id": "earles-on-crenshaw-n14060252501",
@@ -1463,74 +1472,6 @@
       "on": "2026-11-28"
     },
     "baseScore": 0.2
-  },
-  {
-    "id": "hotville-w408845104",
-    "name": "Hotville",
-    "neighborhood": "Crenshaw Manor",
-    "address": "4070 Marlton Avenue",
-    "location": {
-      "lat": 34.010705,
-      "lng": -118.338852
-    },
-    "category": "local-eats",
-    "interests": [
-      "local-eats"
-    ],
-    "tags": [],
-    "priceLevel": null,
-    "hours": {
-      "0": [
-        {
-          "open": 660,
-          "close": 1260
-        }
-      ],
-      "1": [],
-      "2": [
-        {
-          "open": 660,
-          "close": 1260
-        }
-      ],
-      "3": [
-        {
-          "open": 660,
-          "close": 1260
-        }
-      ],
-      "4": [
-        {
-          "open": 660,
-          "close": 1260
-        }
-      ],
-      "5": [
-        {
-          "open": 660,
-          "close": 1260
-        }
-      ],
-      "6": [
-        {
-          "open": 660,
-          "close": 1260
-        }
-      ]
-    },
-    "ownersPick": null,
-    "languagesSpoken": [],
-    "website": null,
-    "photo": null,
-    "source": {
-      "osmId": "way/408845104",
-      "retrievedOn": "2026-11-28"
-    },
-    "reviewed": {
-      "by": "auto-pipeline",
-      "on": "2026-11-28"
-    },
-    "baseScore": 0.3
   },
   {
     "id": "in-cut-barber-salon-n11411714822",

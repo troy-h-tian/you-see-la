@@ -65,7 +65,7 @@ describe('LA28 near you', () => {
   it('shows the nearest venue and counts shops from the data', async () => {
     await renderRouter('./app', { initialUrl: '/nearby' });
     expect(
-      await screen.findByText('Kia Forum is 3.5 km from you'),
+      await screen.findByText('Kia Forum is 7.1 km from you'),
     ).toBeOnTheScreen();
     expect(
       await screen.findByText('6 local shops on the corridor'),

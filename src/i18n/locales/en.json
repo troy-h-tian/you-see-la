@@ -65,7 +65,8 @@
     "empty": "No demo events right now.",
     "selected_one": "{{count}} event added",
     "selected_other": "{{count}} events added",
-    "needOne": "Pick at least one event to continue."
+    "needOne": "Pick at least one event to continue.",
+    "venueUnavailable": "Venue unavailable"
   },
   "interests": {
     "title": "What are you into?",
@@ -106,11 +107,11 @@
     "openShop": "Open {{shop}}",
     "earlier": "Earlier",
     "later": "Later",
-    "forEvent": "{{event}} at {{venue}}"
+    "forEvent": "{{event}} at {{venue}}",
+    "noMatches": "No stops match your interests and fit before the event."
   },
   "map": {
     "title": "Map",
-    "routeA11y": "Map of your walk to {{venue}} with {{count}} stops",
     "you": "You",
     "venue": "Venue",
     "stop": "Stop {{number}}",
@@ -118,7 +119,15 @@
     "routeUpdated": "Route updated. Leave by {{time}}.",
     "noShops": "No shops to show yet.",
     "suggestion_one": "{{shop}}, about {{count}} min extra",
-    "suggestion_other": "{{shop}}, about {{count}} min extra"
+    "suggestion_other": "{{shop}}, about {{count}} min extra",
+    "stopAdded": "{{shop}} added to your route.",
+    "undo": "Undo",
+    "viewShop": "View shop",
+    "start": "Start",
+    "planned": "Planned",
+    "suggested": "Suggested",
+    "routeA11y_one": "Map of your walk to {{venue}} with {{count}} stop",
+    "routeA11y_other": "Map of your walk to {{venue}} with {{count}} stops"
   },
   "alert": {
     "title": "{{shop}} is right here!",
@@ -133,7 +142,7 @@
     "closedNow": "Closed now",
     "opensAt": "Opens {{day}} at {{time}}",
     "hoursUnknown": "Hours not listed",
-    "hoursTitle": "Hours",
+    "hoursTitle": "Today’s hours",
     "ownersPick": "Owner's pick",
     "price": "Price",
     "price_1": "$",
@@ -146,7 +155,7 @@
     "addToDay": "Add to my day",
     "reasonFamilyOwned": "Family-owned",
     "reasonNovel": "One of a kind",
-    "reasonBestInTown": "Best in town at what it does",
+    "reasonBestInTown": "Recognized for quality",
     "photoCredit": "Photo: {{credit}}",
     "notFound": "We couldn't find this shop.",
     "closingSoon": "Closes soon, at {{time}}",
@@ -163,7 +172,8 @@
       "done": "Thanks. We counted your visit.",
       "already": "You already checked in here today.",
       "failed": "That didn't go through. Try again."
-    }
+    },
+    "hoursWindow": "{{open}}–{{close}}"
   },
   "you": {
     "title": "You",
@@ -176,7 +186,10 @@
     "startOver": "Start over",
     "startOverBody": "This clears your events, interests and stops.",
     "privacy": "Privacy",
-    "privacyHint": "What this app keeps and what it sends"
+    "privacyHint": "What this app keeps and what it sends",
+    "editTickets": "Edit tickets",
+    "editInterests": "Edit interests",
+    "save": "Save changes"
   },
   "demo": {
     "title": "Demo controls",
@@ -191,8 +204,8 @@
     "walkTitle": "Walk",
     "walkStep": "Step {{step}} of {{total}}",
     "nextStep": "Next step",
-    "beforeAlert": "Jump to the alert",
-    "beforeAlertHint": "Closes these controls, then walks into range of the alert shop.",
+    "beforeAlert": "Jump just before the alert",
+    "beforeAlertHint": "Moves to the step before the shop comes into range.",
     "restartWalk": "Restart the walk",
     "languageTitle": "Language",
     "switchLanguage": "Switch to {{language}}",
@@ -204,7 +217,10 @@
     "useWalk": "Use the demo walk",
     "visitorTitle": "Demo visitor",
     "visitorBody": "Skips setup: the demo ticket, a few interests that make the walk alert, and one stop already planned.",
-    "visitor": "Skip setup as the demo visitor"
+    "visitor": "Skip setup as the demo visitor",
+    "triggerAlert": "Trigger alert now",
+    "alertNeedsInterest": "Choose the suggested interest first.",
+    "setClock": "Set demo clock to noon"
   },
   "privacy": {
     "title": "Your privacy",

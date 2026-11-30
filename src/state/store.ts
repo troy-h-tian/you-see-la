@@ -25,6 +25,7 @@ export interface AppState {
   toggleInterest(id: InterestId): void;
   setInterests(ids: readonly InterestId[]): void;
   toggleEvent(id: string): void;
+  setTickets(ids: readonly string[], origin: LatLng): void;
   /** Starts or replaces the plan for an event, keeping no stops. */
   startPlan(eventId: string, origin: LatLng): void;
   /** Adds a stop where it adds the least walking. Does nothing without a plan or if already planned. */
@@ -35,6 +36,7 @@ export interface AppState {
   removeStop(shopId: string): void;
   moveStop(from: number, to: number): void;
   recordAlert(shopId: string, at: string): void;
+  clearAlertHistory(): void;
   completeOnboarding(): void;
   reset(): void;
 }
@@ -73,6 +75,20 @@ export const useAppStore = create<AppState>()((set) => ({
   setInterests: (ids) => set({ interests: [...new Set(ids)] }),
   toggleEvent: (id) =>
     set((state) => ({ eventIds: toggle(state.eventIds, id) })),
+  setTickets: (ids, origin) =>
+    set((state) => {
+      const eventIds = [...new Set(ids)];
+      if (state.plan && eventIds.includes(state.plan.eventId))
+        return { eventIds };
+      const eventId = eventIds[0];
+      return {
+        eventIds,
+        plan: eventId
+          ? { eventId, origin: state.plan?.origin ?? origin, stops: [] }
+          : null,
+        stopLocations: {},
+      };
+    }),
   startPlan: (eventId, origin) =>
     set({ plan: { eventId, origin, stops: [] }, stopLocations: {} }),
   addStop: (stop, destination) =>
@@ -132,6 +148,7 @@ export const useAppStore = create<AppState>()((set) => ({
       alertsShown: [...new Set([...state.alertsShown, shopId])],
       lastAlertAt: at,
     })),
+  clearAlertHistory: () => set({ alertsShown: [], lastAlertAt: null }),
   completeOnboarding: () => set({ onboardingComplete: true }),
   reset: () => set(initialState),
 }));

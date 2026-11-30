@@ -99,7 +99,7 @@ describe('nearby alert', () => {
       await screen.findByText('Fixture first is right here!'),
     ).toBeOnTheScreen();
     expect(
-      screen.getByText('About 100 m away. Matches: Records and music gear.'),
+      screen.getByText('About 50 m away. Matches: Records and music gear.'),
     ).toBeOnTheScreen();
     expect(screen.getByTestId('confetti')).toBeOnTheScreen();
     expect(Haptics.impactAsync).toHaveBeenCalledWith('light');

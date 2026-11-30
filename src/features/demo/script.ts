@@ -6,8 +6,13 @@ import { distanceMeters, walkingMinutesExact } from '@/domain/geo';
 import { openStatusAt } from '@/domain/hours';
 import { rankStops, type RankContext } from '@/domain/ranking';
 import type { Interest, InterestId, LatLng, Shop } from '@/domain/types';
-import { DEMO_START } from '@/location/session';
+import { START_AREAS } from '@/location/areas';
 import type { PathPoint } from '@/location/simulated';
+
+export const DEMO_START = new Date('2028-07-22T12:00:00-07:00');
+export const DEMO_ORIGIN = START_AREAS[0]!.location;
+const DEMO_ALERT_SHOP = 'black-lantern-books-n12875899101';
+const SCRIPTED_INTERESTS = ['bakeries-sweets', 'local-eats', 'books'] as const;
 
 /** Spacing of walk steps. Under the alert radius, so a step can't jump past the alert shop. */
 export const STEP_METERS = alertConfig.radiusMeters - 20;
@@ -21,7 +26,7 @@ export const CLOCK_PRESETS: readonly Date[] = [0, 3, 5].map(
 export const HOLD_TO_OPEN_MS = 2000;
 
 /** Pause between the controls closing and the walk's next step, so the audience sees the screen first. */
-export const STEP_PAUSE_MS = 1500;
+export const STEP_PAUSE_MS = 300;
 
 export interface DemoScript {
   /** The shop the walk passes, or null when no shop with hours is open on the way. */
@@ -83,7 +88,13 @@ export function demoScript(
   venue: LatLng,
   at: Date,
 ): DemoScript {
-  const alertShop = pickAlertShop(shops, origin, venue, at);
+  const preferred = shops.find(
+    (shop) =>
+      shop.id === DEMO_ALERT_SHOP &&
+      shop.hours &&
+      openStatusAt(shop.hours, at) === 'open',
+  );
+  const alertShop = preferred ?? pickAlertShop(shops, origin, venue, at);
   const path = walkPath(
     alertShop ? [origin, alertShop.location, venue] : [origin, venue],
   );
@@ -124,9 +135,14 @@ export function demoVisitor(
   const rest = interests
     .filter((interest) => interest !== first && shopCount(interest.id) > 0)
     .sort((a, b) => shopCount(b.id) - shopCount(a.id));
-  const picked = [...(first ? [first] : []), ...rest]
-    .slice(0, DEMO_VISITOR_INTERESTS)
-    .map((interest) => interest.id);
+  const picked =
+    alertShop?.id === DEMO_ALERT_SHOP
+      ? SCRIPTED_INTERESTS.filter((id) =>
+          interests.some((interest) => interest.id === id),
+        )
+      : [...(first ? [first] : []), ...rest]
+          .slice(0, DEMO_VISITOR_INTERESTS)
+          .map((interest) => interest.id);
   const ranked = rankStops(shops, {
     ...context,
     interests: picked,

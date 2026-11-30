@@ -97,7 +97,9 @@ function DayContent({
           <Text variant="body">
             {view.shopCount === 0
               ? t('myDay.noShopData')
-              : t('myDay.nothingOpen')}
+              : view.allShopsClosed
+                ? t('myDay.nothingOpen')
+                : t('myDay.noMatches')}
           </Text>
         ) : (
           view.suggestions.map((stop) => (

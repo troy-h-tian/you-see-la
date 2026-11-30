@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pressable } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Text } from '@/design/components';
+import { size } from '@/design/tokens';
 import { DemoPanel } from './DemoPanel';
 import { demoEnabled } from './flag';
 import { HOLD_TO_OPEN_MS, STEP_PAUSE_MS } from './script';
@@ -37,6 +38,7 @@ export function DemoTitle({ children }: { children: string }) {
         onAccessibilityAction={(event) => {
           if (event.nativeEvent.actionName === 'longpress') setOpen(true);
         }}
+        style={styles.title}
         delayLongPress={HOLD_TO_OPEN_MS}
         onLongPress={() => setOpen(true)}
       >
@@ -48,3 +50,7 @@ export function DemoTitle({ children }: { children: string }) {
     </>
   );
 }
+
+const styles = StyleSheet.create({
+  title: { minHeight: size.touchTarget, justifyContent: 'center' },
+});

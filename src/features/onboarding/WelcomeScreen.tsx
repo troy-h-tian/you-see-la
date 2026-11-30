@@ -3,10 +3,11 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Button, Chip, Screen, Text } from '@/design/components';
 import { space } from '@/design/tokens';
-import { demoEnabled } from '@/features/demo/flag';
+import { demoEnabled, isDemoBuild } from '@/features/demo/flag';
 import { DemoVisitorButton } from '@/features/demo/DemoVisitorButton';
 import { LOCALES } from '@/i18n/config';
 import { setLocale } from '@/i18n';
+import { startDemoWalk } from '@/location/session';
 import { selectLocale, useAppStore } from '@/state/store';
 import type { LocaleCode } from '@/domain/types';
 
@@ -26,7 +27,14 @@ export function WelcomeScreen() {
         <>
           <Button
             label={t('welcome.start')}
-            onPress={() => router.push('/(onboarding)/location')}
+            onPress={() => {
+              if (isDemoBuild) {
+                startDemoWalk();
+                router.push('/(onboarding)/nearby');
+              } else {
+                router.push('/(onboarding)/location');
+              }
+            }}
           />
           {demoEnabled ? <DemoVisitorButton /> : null}
         </>

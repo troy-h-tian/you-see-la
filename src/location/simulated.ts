@@ -53,10 +53,10 @@ export class SimulatedLocationSource implements LocationSource {
   }
 
   /** Moves straight to a point on the path, clamped to its ends. */
-  jumpTo(index: number): void {
+  jumpTo(index: number, { notify = true } = {}): void {
     this.pause();
     this.index = Math.min(Math.max(0, index), this.path.length - 1);
-    this.emit();
+    if (notify) this.emit();
   }
 
   /** Moves to the next point. Returns false at the end of the path. */

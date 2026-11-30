@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useLoaded } from '@/data/hooks';
 import {
   eventRepository,
@@ -43,8 +43,11 @@ let appliedKey: string | null = null;
 export function useDemoScript(): LoadedScript | null {
   const plan = useAppStore(selectPlan);
   const loaded = useLoaded(loadAll, []);
-  const script =
-    loaded.status === 'ready' ? build(loaded.data, plan?.eventId) : null;
+  const eventId = plan?.eventId;
+  const script = useMemo(
+    () => (loaded.status === 'ready' ? build(loaded.data, eventId) : null),
+    [loaded, eventId],
+  );
 
   useEffect(() => {
     if (!script || script.key === appliedKey) return;

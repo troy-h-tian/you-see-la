@@ -50,36 +50,37 @@ export function ShopScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const loaded = useLoaded(() => load(id ?? ''), [id]);
 
-  if (loaded.status !== 'ready' || !loaded.data.shop) {
-    const message =
-      loaded.status === 'loading'
-        ? t('common.loading')
-        : loaded.status === 'error'
-          ? t('common.error')
-          : t('shop.notFound');
-    return (
-      <Screen edges={['bottom']}>
-        <Text variant="body">{message}</Text>
-        {loaded.status === 'ready' ? (
-          <Button
-            variant="secondary"
-            label={t('common.back')}
-            onPress={() =>
-              router.canGoBack() ? router.back() : router.replace('/(tabs)')
-            }
-          />
-        ) : null}
-      </Screen>
-    );
-  }
-  const { shop, interests, events, venues } = loaded.data;
+  const data = loaded.status === 'ready' ? loaded.data : null;
+  const back = () =>
+    router.canGoBack() ? router.back() : router.replace('/(tabs)');
+
   return (
-    <ShopCard
-      shop={shop}
-      interests={interests}
-      events={events}
-      venues={venues}
-    />
+    <Screen>
+      <View style={styles.back}>
+        <Button
+          variant="quiet"
+          icon="chevron-left"
+          label={t('common.back')}
+          onPress={back}
+        />
+      </View>
+      {data?.shop ? (
+        <ShopCard
+          shop={data.shop}
+          interests={data.interests}
+          events={data.events}
+          venues={data.venues}
+        />
+      ) : (
+        <Text variant="body">
+          {loaded.status === 'loading'
+            ? t('common.loading')
+            : loaded.status === 'error'
+              ? t('common.error')
+              : t('shop.notFound')}
+        </Text>
+      )}
+    </Screen>
   );
 }
 
@@ -125,12 +126,7 @@ function ShopCard({
   };
 
   return (
-    <Screen edges={['bottom']}>
-      <PhotoOrPlaceholder
-        image={image}
-        icon={interestIcon(interests, shop.category)}
-        accessibilityLabel={shop.name}
-      />
+    <>
       <View style={styles.group}>
         <Text variant="title">{shop.name}</Text>
         <Text variant="body" color="textMuted">
@@ -140,6 +136,12 @@ function ShopCard({
           {shop.address}
         </Text>
       </View>
+      <PhotoOrPlaceholder
+        image={image}
+        icon={interestIcon(interests, shop.category)}
+        accessibilityLabel={shop.name}
+        widePlaceholder
+      />
       <ReasonLine labels={reasons} />
 
       <View style={styles.actions}>
@@ -157,7 +159,9 @@ function ShopCard({
           label={t('shop.directions')}
           accessibilityLabel={t('shop.directionsTo', { shop: shop.name })}
           onPress={() =>
-            void Linking.openURL(directionsUrl(Platform.OS, shop.location))
+            void Linking.openURL(
+              directionsUrl(Platform.OS, shop.location),
+            ).catch(() => {})
           }
         />
         <CheckinButton shop={shop} />
@@ -205,11 +209,12 @@ function ShopCard({
           {t('shop.osmCredit')}
         </Text>
       </View>
-    </Screen>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
+  back: { alignSelf: 'flex-start' },
   group: { gap: space.xs },
   actions: { gap: space.sm },
 });
