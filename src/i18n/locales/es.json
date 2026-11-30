@@ -104,7 +104,6 @@
     "removeStopNamed": "Quitar {{shop}} de mi día",
     "moveUp": "Mover {{shop}} antes",
     "moveDown": "Mover {{shop}} después",
-    "estimate": "Los tiempos a pie son aproximados.",
     "now": "Ahora, {{time}}",
     "leaveNow": "Sal ahora",
     "behind": "Llegarás a {{venue}} a las {{time}}, con menos de {{minutes}} minutos de margen.",
@@ -130,7 +129,6 @@
     "suggestion_one": "{{shop}}, unos {{count}} min más",
     "suggestion_many": "{{shop}}, unos {{count}} min más",
     "suggestion_other": "{{shop}}, unos {{count}} min más",
-    "routeNote": "Las líneas unen tus paradas en orden. No son rutas a pie.",
     "routeNoteWalking": "Las líneas continuas siguen las calles. Las discontinuas son rectas, donde aún no tenemos una ruta a pie."
   },
   "alert": {
@@ -189,8 +187,6 @@
     "interestCount_other": "{{count}} intereses",
     "startOver": "Empezar de nuevo",
     "startOverBody": "Esto borra tus eventos, intereses y paradas.",
-    "about": "Sobre esta app",
-    "aboutBody": "Un proyecto estudiantil de UCLA para visitantes de LA28. No está afiliado con LA28 ni con los Juegos Olímpicos y Paralímpicos.",
     "privacy": "Privacidad",
     "privacyHint": "Lo que esta app guarda y lo que envía"
   },

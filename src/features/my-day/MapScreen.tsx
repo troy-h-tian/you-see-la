@@ -166,11 +166,11 @@ function MapContent({
         <Text variant="heading">
           {t('myDay.leaveBy', { time: formatTime(view.leaveBy, locale) })}
         </Text>
-        <Text variant="caption" color="textMuted">
-          {legs.some((leg) => leg.walking)
-            ? t('map.routeNoteWalking')
-            : t('map.routeNote')}
-        </Text>
+        {legs.some((leg) => leg.walking) ? (
+          <Text variant="caption" color="textMuted">
+            {t('map.routeNoteWalking')}
+          </Text>
+        ) : null}
 
         <Text variant="heading">{t('myDay.stopsTitle')}</Text>
         {view.stops.length === 0 ? (

@@ -127,9 +127,6 @@ function DayContent({
 
       <View style={styles.notes}>
         <Text variant="caption" color="textMuted">
-          {t('myDay.estimate')}
-        </Text>
-        <Text variant="caption" color="textMuted">
           {t('common.dataCredit')}
         </Text>
       </View>
