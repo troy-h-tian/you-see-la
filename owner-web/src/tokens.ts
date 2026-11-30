@@ -1,26 +1,26 @@
 // The app's design tokens (src/design/tokens.ts), copied for this separate site. A test keeps
 // the two in step. styles.css reads them as CSS variables.
 export const color = {
-  bg: '#F6F1E8',
-  surface: '#FFFCF6',
-  surfacePressed: '#EEE6D8',
-  text: '#1E1A16',
-  textMuted: '#5B534A',
-  accent: '#A4441F',
-  accentPressed: '#86361A',
-  onAccent: '#FFFFFF',
-  border: '#D9CFBF',
-  borderStrong: '#857A6C',
-  success: '#2B6A3F',
-  danger: '#A3243B',
+  bg: '#F7F7F4',
+  surface: '#FFFFFF',
+  surfacePressed: '#EAEAE5',
+  text: '#161616',
+  textMuted: '#55554F',
+  accent: '#FFC629',
+  accentPressed: '#F0B400',
+  onAccent: '#161616',
+  border: '#D8D8D1',
+  borderStrong: '#71716A',
+  success: '#1C6B3A',
+  danger: '#B3261E',
 } as const;
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
-export const radius = { sm: 4, md: 8, lg: 12 } as const;
-export const borderWidth = { hairline: 1 } as const;
+export const radius = { sm: 2, md: 4, lg: 6 } as const;
+export const borderWidth = { hairline: 1, rule: 2 } as const;
 export const size = { touchTarget: 44, control: 48 } as const;
 export const type = {
-  title: { fontSize: 24, lineHeight: 30 },
+  title: { fontSize: 26, lineHeight: 30 },
   heading: { fontSize: 18, lineHeight: 24 },
   body: { fontSize: 16, lineHeight: 24 },
   label: { fontSize: 15, lineHeight: 20 },

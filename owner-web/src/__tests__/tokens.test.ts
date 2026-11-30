@@ -14,7 +14,11 @@ function pairs(
   copied: Record<string, unknown>,
   source: Record<string, unknown>,
 ): [string, unknown, unknown][] {
-  return Object.entries(copied).map(([name, value]) => [name, value, source[name]]);
+  return Object.entries(copied).map(([name, value]) => [
+    name,
+    value,
+    source[name],
+  ]);
 }
 
 describe('owner page tokens', () => {
@@ -42,7 +46,7 @@ describe('owner page tokens', () => {
   });
 
   it('become CSS variables in rem, so text follows the browser setting', () => {
-    expect(site.cssVariables()).toContain('--color-accent: #A4441F;');
+    expect(site.cssVariables()).toContain('--color-accent: #FFC629;');
     expect(site.cssVariables()).toContain('--type-body-size: 1rem;');
   });
 });
