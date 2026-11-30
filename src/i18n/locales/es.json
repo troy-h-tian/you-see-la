@@ -32,11 +32,13 @@
   },
   "welcome": {
     "title": "You See LA",
-    "body": "Comercios locales camino a los Juegos, de Crenshaw a Inglewood.",
+    "body": "Encuentra una parada en el barrio de camino a tu evento.",
     "chooseLanguage": "Elige tu idioma",
     "languageEn": "English",
     "languageEs": "Español",
-    "start": "Empezar"
+    "start": "Empezar",
+    "guide": "Una guía local para los Juegos",
+    "corridor": "Crenshaw, Leimert Park e Inglewood"
   },
   "location": {
     "title": "¿Usar tu ubicación?",

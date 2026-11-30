@@ -31,11 +31,13 @@
   },
   "welcome": {
     "title": "You See LA",
-    "body": "Local shops on your way to the Games, from Crenshaw to Inglewood.",
+    "body": "Find a neighborhood stop on your way to your event.",
     "chooseLanguage": "Choose your language",
     "languageEn": "English",
     "languageEs": "Español",
-    "start": "Get started"
+    "start": "Get started",
+    "guide": "A local guide for the Games",
+    "corridor": "Crenshaw, Leimert Park and Inglewood"
   },
   "location": {
     "title": "Use your location?",

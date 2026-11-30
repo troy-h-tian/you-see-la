@@ -116,7 +116,9 @@ export const size = {
   control: 48,
   /** Width-to-height ratio of shop photos and their placeholder. */
   photoAspect: 4 / 3,
-  widePlaceholderAspect: 3,
+  welcomePanel: 248,
+  shopPlate: 104,
+  tabGlyphWidth: 56,
   /** Width of the time column on the My Day route. */
   timeColumn: 72,
   /** Side of a stop marker on the route line. */
@@ -145,6 +147,7 @@ export const contrastPairs: readonly {
 }[] = [
   { fg: 'text', bg: 'bg', use: 'body' },
   { fg: 'text', bg: 'surface', use: 'body' },
+  { fg: 'surface', bg: 'text', use: 'body' },
   { fg: 'text', bg: 'surfacePressed', use: 'body' },
   { fg: 'text', bg: 'placeholder', use: 'body' },
   { fg: 'textMuted', bg: 'bg', use: 'body' },

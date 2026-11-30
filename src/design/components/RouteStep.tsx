@@ -1,11 +1,18 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { borderWidth, color, largeFontScale, size, space } from '../tokens';
+import {
+  borderWidth,
+  color,
+  largeFontScale,
+  radius,
+  size,
+  space,
+} from '../tokens';
 import { Icon } from './Icon';
 import { Text } from './Text';
 
 /** A waypoint on the line, a stop you chose, or where the day ends. */
-export type RouteNode = 'point' | 'stop' | 'end';
+export type RouteNode = 'point' | 'leave' | 'stop' | 'end';
 
 export interface RouteStepProps {
   time: string;
@@ -39,7 +46,9 @@ export function RouteStep({
   const text = (
     <View style={styles.text}>
       {stacked ? <Text variant="label">{time}</Text> : null}
-      <Text variant={node === 'stop' ? 'heading' : 'label'}>{title}</Text>
+      <Text variant={node === 'stop' || node === 'leave' ? 'heading' : 'label'}>
+        {title}
+      </Text>
       {subtitle ? (
         <Text variant="caption" color="textMuted">
           {subtitle}
@@ -74,7 +83,15 @@ export function RouteStep({
             <Icon name="chevron-right" color="textMuted" />
           </Pressable>
         ) : (
-          <View style={styles.header}>{text}</View>
+          <View
+            style={[
+              styles.header,
+              styles.static,
+              node === 'leave' && styles.departure,
+            ]}
+          >
+            {text}
+          </View>
         )}
         {children}
       </View>
@@ -100,7 +117,7 @@ const styles = StyleSheet.create({
     borderColor: color.text,
   },
   body: { flex: 1, gap: space.xs },
-  bodyGap: { paddingBottom: space.md },
+  bodyGap: { paddingBottom: space.sm },
   header: {
     minHeight: size.touchTarget,
     flexDirection: 'row',
@@ -109,11 +126,20 @@ const styles = StyleSheet.create({
     paddingTop: space.md,
   },
   text: { flex: 1, gap: space.xs },
+  static: { minHeight: size.routeNode + space.lg },
+  departure: {
+    backgroundColor: color.placeholder,
+    borderRadius: radius.sm,
+    paddingHorizontal: space.md,
+    paddingVertical: space.sm,
+    marginTop: space.xs,
+  },
   pressed: { backgroundColor: color.surfacePressed },
 });
 
 const nodeStyles = StyleSheet.create({
   point: { backgroundColor: color.bg },
+  leave: { backgroundColor: color.text, borderRadius: size.routeNode / 2 },
   stop: { backgroundColor: color.accent },
   end: { backgroundColor: color.text },
 });

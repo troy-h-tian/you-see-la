@@ -219,6 +219,22 @@ describe('PhotoOrPlaceholder', () => {
     });
   });
 
+  it('labels the wide category plate when a shop has no approved photo', async () => {
+    await render(
+      <PhotoOrPlaceholder
+        image={null}
+        icon="book-open"
+        accessibilityLabel="Fixture Books"
+        categoryLabel="Bookstores"
+        widePlaceholder
+      />,
+    );
+    expect(
+      screen.getByRole('image', { name: 'Fixture Books' }),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('Bookstores')).toBeOnTheScreen();
+  });
+
   it('shows the photo with its credit, as a rectangle', async () => {
     await render(
       <PhotoOrPlaceholder
