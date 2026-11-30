@@ -1,17 +1,17 @@
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import {
   Button,
   Card,
-  Chip,
-  ListRow,
+  Icon,
   PhotoOrPlaceholder,
   Text,
 } from '@/design/components';
-import { space } from '@/design/tokens';
+import { color, largeFontScale, size, space } from '@/design/tokens';
 import type { Interest, RecommendedStop } from '@/domain/types';
 import { selectInterests, selectLocale, useAppStore } from '@/state/store';
 import { interestIcon } from './icons';
+import { ReasonLine } from './ReasonLine';
 import { reasonLabels } from './reasons';
 import { useShopImage } from '@/features/shop/useShopImage';
 
@@ -27,49 +27,77 @@ export function SuggestionCard({
   onOpen: () => void;
 }) {
   const { t } = useTranslation();
+  const { fontScale } = useWindowDimensions();
+  const stacked = fontScale >= largeFontScale;
   const locale = useAppStore(selectLocale);
   const chosen = useAppStore(selectInterests);
   const { shop } = stop;
   const image = useShopImage(shop.photo);
   return (
     <Card>
-      <PhotoOrPlaceholder
-        image={image}
-        icon={interestIcon(interests, shop.category)}
-        accessibilityLabel={shop.name}
-      />
-      <ListRow
-        title={shop.name}
-        subtitle={shop.neighborhood}
-        onPress={onOpen}
-        accessibilityLabel={t('myDay.openShop', { shop: shop.name })}
-      />
-      <View style={styles.chips}>
-        {reasonLabels(shop, stop.reasons, chosen, interests, locale, t).map(
-          (label) => (
-            <Chip key={label} label={label} />
-          ),
-        )}
+      <View style={[styles.row, styles.top, stacked && styles.stacked]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('myDay.openShop', { shop: shop.name })}
+          onPress={onOpen}
+          style={({ pressed }) => [styles.name, pressed && styles.pressed]}
+        >
+          <View style={styles.grow}>
+            <Text variant="title">{shop.name}</Text>
+            <Text variant="body" color="textMuted">
+              {shop.neighborhood}
+            </Text>
+          </View>
+          <Icon name="chevron-right" color="textMuted" />
+        </Pressable>
+        <View style={stacked ? styles.photoFull : styles.photoThumb}>
+          <PhotoOrPlaceholder
+            image={image}
+            icon={interestIcon(interests, shop.category)}
+            accessibilityLabel={shop.name}
+          />
+        </View>
       </View>
-      <Text variant="body">
-        {t('myDay.detour', { count: stop.detourMinutes })}
-      </Text>
-      {shop.hours === null ? (
-        <Text variant="caption" color="textMuted">
-          {t('shop.hoursUnknown')}
-        </Text>
-      ) : null}
-      <Button
-        variant="secondary"
-        icon="plus"
-        label={t('myDay.addStop')}
-        accessibilityLabel={t('myDay.addStopNamed', { shop: shop.name })}
-        onPress={onAdd}
+      <ReasonLine
+        labels={reasonLabels(shop, stop.reasons, chosen, interests, locale, t)}
       />
+      <View style={[styles.row, styles.bottom, stacked && styles.stacked]}>
+        <View style={styles.grow}>
+          <Text variant="body">
+            {t('myDay.detour', { count: stop.detourMinutes })}
+          </Text>
+          {shop.hours === null ? (
+            <Text variant="caption" color="textMuted">
+              {t('shop.hoursUnknown')}
+            </Text>
+          ) : null}
+        </View>
+        <Button
+          variant="secondary"
+          icon="plus"
+          label={t('myDay.addStop')}
+          accessibilityLabel={t('myDay.addStopNamed', { shop: shop.name })}
+          onPress={onAdd}
+        />
+      </View>
     </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  row: { flexDirection: 'row', gap: space.lg },
+  top: { alignItems: 'flex-start' },
+  bottom: { alignItems: 'center' },
+  stacked: { flexDirection: 'column', alignItems: 'stretch' },
+  name: {
+    flex: 1,
+    minHeight: size.touchTarget,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: space.xs,
+  },
+  grow: { flex: 1, gap: space.xs },
+  pressed: { backgroundColor: color.surfacePressed },
+  photoThumb: { width: '34%' },
+  photoFull: { width: '100%' },
 });

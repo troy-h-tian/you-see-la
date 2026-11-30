@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Divider, ListRow, Screen, Text } from '@/design/components';
+import { RouteStep, Screen, Text } from '@/design/components';
 import { space } from '@/design/tokens';
 import { planConfig } from '@/domain/detour';
 import type { Shop } from '@/domain/types';
@@ -83,16 +83,20 @@ function DayContent({
       </View>
 
       <View style={styles.section}>
-        {view.timeline.map((entry, index) => (
-          <TimelineRow
-            key={entry.kind === 'stop' ? entry.shop.id : entry.kind}
-            entry={entry}
-            view={view}
-            stopIndex={index - firstStopIndex(view.timeline)}
-            onOpen={open}
-            actions={actions}
-          />
-        ))}
+        <View>
+          {view.timeline.map((entry, index) => (
+            <TimelineRow
+              key={entry.kind === 'stop' ? entry.shop.id : entry.kind}
+              entry={entry}
+              view={view}
+              stopIndex={index - firstStopIndex(view.timeline)}
+              first={index === 0}
+              last={index === view.timeline.length - 1}
+              onOpen={open}
+              actions={actions}
+            />
+          ))}
+        </View>
         {view.stops.length === 0 ? (
           <Text variant="caption" color="textMuted">
             {t('myDay.noStops')}
@@ -100,10 +104,8 @@ function DayContent({
         ) : null}
       </View>
 
-      <Divider />
-
       <View style={styles.section}>
-        <Text variant="heading">{t('myDay.suggestedTitle')}</Text>
+        <Text variant="title">{t('myDay.suggestedTitle')}</Text>
         {view.suggestions.length === 0 ? (
           <Text variant="body">
             {view.shopCount === 0
@@ -143,26 +145,31 @@ function TimelineRow({
   entry,
   view,
   stopIndex,
+  first,
+  last,
   onOpen,
   actions,
 }: {
   entry: TimelineEntry;
   view: DayView;
   stopIndex: number;
+  first: boolean;
+  last: boolean;
   onOpen: (shop: Shop) => void;
   actions: ReturnType<typeof usePlanActions>;
 }) {
   const { t } = useTranslation();
   const locale = useAppStore(selectLocale);
   const time = formatTime(entry.at, locale);
+  const step = { time, first, last };
 
   switch (entry.kind) {
     case 'now':
-      return <ListRow icon="clock" title={t('myDay.now', { time })} />;
+      return <RouteStep {...step} title={t('myDay.now', { time })} />;
     case 'leave':
       return (
-        <ListRow
-          icon="navigation"
+        <RouteStep
+          {...step}
           title={
             entry.late ? t('myDay.leaveNow') : t('myDay.leaveBy', { time })
           }
@@ -170,15 +177,14 @@ function TimelineRow({
       );
     case 'stop':
       return (
-        <View style={styles.stop}>
-          <ListRow
-            icon="map-pin"
-            title={entry.shop.name}
-            subtitle={t('myDay.dwell', { count: entry.minutesThere })}
-            detail={time}
-            onPress={() => onOpen(entry.shop)}
-            accessibilityLabel={t('myDay.openShop', { shop: entry.shop.name })}
-          />
+        <RouteStep
+          {...step}
+          node="stop"
+          title={entry.shop.name}
+          subtitle={t('myDay.dwell', { count: entry.minutesThere })}
+          onPress={() => onOpen(entry.shop)}
+          accessibilityLabel={t('myDay.openShop', { shop: entry.shop.name })}
+        >
           <StopControls
             shop={entry.shop}
             index={stopIndex}
@@ -186,15 +192,14 @@ function TimelineRow({
             onMove={actions.move}
             onRemove={actions.remove}
           />
-        </View>
+        </RouteStep>
       );
     case 'arrive':
       return (
-        <View>
-          <ListRow
-            icon="map"
-            title={t('myDay.arriveBy', { venue: view.venue.name, time })}
-          />
+        <RouteStep
+          {...step}
+          title={t('myDay.arriveBy', { venue: view.venue.name, time })}
+        >
           {entry.late ? (
             <Text variant="caption" color="danger">
               {t('myDay.behind', {
@@ -204,12 +209,13 @@ function TimelineRow({
               })}
             </Text>
           ) : null}
-        </View>
+        </RouteStep>
       );
     case 'event':
       return (
-        <ListRow
-          icon="calendar"
+        <RouteStep
+          {...step}
+          node="end"
           title={t('myDay.eventStarts', {
             event: localized(view.event.name, locale),
             time,
@@ -222,6 +228,5 @@ function TimelineRow({
 const styles = StyleSheet.create({
   header: { gap: space.xs },
   section: { gap: space.md },
-  stop: { gap: space.xs },
   notes: { gap: space.xs },
 });

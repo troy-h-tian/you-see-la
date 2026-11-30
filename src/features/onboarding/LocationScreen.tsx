@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Button, Card, Chip, Icon, Screen, Text } from '@/design/components';
+import { Button, Card, Chip, Screen, Text } from '@/design/components';
 import { space } from '@/design/tokens';
 import { demoEnabled } from '@/features/demo/flag';
 import { START_AREAS } from '@/location/areas';
@@ -84,12 +84,7 @@ export function LocationScreen({
           </Text>
         </View>
         <Card>
-          <View style={styles.fact}>
-            <Icon name="info" color="accent" />
-            <View style={styles.factText}>
-              <Text variant="body">{t('location.privacy')}</Text>
-            </View>
-          </View>
+          <Text variant="body">{t('location.privacy')}</Text>
         </Card>
       </Screen>
     );
@@ -151,7 +146,5 @@ export function LocationScreen({
 
 const styles = StyleSheet.create({
   intro: { gap: space.sm },
-  fact: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
-  factText: { flex: 1 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
 });

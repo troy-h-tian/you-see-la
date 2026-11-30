@@ -3,8 +3,7 @@ import { Linking, Platform, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import {
   Button,
-  Chip,
-  Divider,
+  Card,
   ListRow,
   PhotoOrPlaceholder,
   Screen,
@@ -28,6 +27,7 @@ import {
   useAppStore,
 } from '@/state/store';
 import { interestIcon } from '../my-day/icons';
+import { ReasonLine } from '../my-day/ReasonLine';
 import { reasonLabels, reasonsFor } from '../my-day/reasons';
 import { CheckinButton } from './CheckinButton';
 import { directionsUrl } from './directions';
@@ -140,13 +140,7 @@ function ShopCard({
           {shop.address}
         </Text>
       </View>
-      {reasons.length > 0 ? (
-        <View style={styles.chips}>
-          {reasons.map((label) => (
-            <Chip key={label} label={label} />
-          ))}
-        </View>
-      ) : null}
+      <ReasonLine labels={reasons} />
 
       <View style={styles.actions}>
         {plan && (planned || venue) ? (
@@ -169,33 +163,40 @@ function ShopCard({
         <CheckinButton shop={shop} />
       </View>
 
-      <HoursBlock shop={shop} now={now} locale={locale} />
+      <Card>
+        <HoursBlock shop={shop} now={now} locale={locale} />
+      </Card>
 
       {shop.ownersPick ? (
-        <View style={styles.group}>
+        <Card>
           <Text variant="heading">{t('shop.ownersPick')}</Text>
           <Text variant="body">{localized(shop.ownersPick, locale)}</Text>
-        </View>
+        </Card>
       ) : null}
 
-      {shop.priceLevel !== null ? (
-        <ListRow
-          title={t('shop.price')}
-          detail={t(`shop.price_${shop.priceLevel}`)}
-        />
+      {shop.priceLevel !== null || shop.languagesSpoken.length > 0 ? (
+        <Card>
+          {shop.priceLevel !== null ? (
+            <ListRow
+              title={t('shop.price')}
+              detail={t(`shop.price_${shop.priceLevel}`)}
+            />
+          ) : null}
+          {shop.languagesSpoken.length > 0 ? (
+            <Text variant="body">
+              {t('shop.languages', {
+                languages: formatLanguages(
+                  shop.languagesSpoken,
+                  locale,
+                  (code) =>
+                    t(`common.language.${code}`, { defaultValue: code }),
+                ),
+              })}
+            </Text>
+          ) : null}
+        </Card>
       ) : null}
 
-      {shop.languagesSpoken.length > 0 ? (
-        <Text variant="body">
-          {t('shop.languages', {
-            languages: formatLanguages(shop.languagesSpoken, locale, (code) =>
-              t(`common.language.${code}`, { defaultValue: code }),
-            ),
-          })}
-        </Text>
-      ) : null}
-
-      <Divider />
       <View style={styles.group}>
         <Text variant="caption" color="textMuted">
           {t('shop.sourceNote')}
@@ -210,6 +211,5 @@ function ShopCard({
 
 const styles = StyleSheet.create({
   group: { gap: space.xs },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   actions: { gap: space.sm },
 });
