@@ -142,6 +142,10 @@ const leaveByText = (date: Date) =>
 describe('My Day', () => {
   it('shows the timeline from now to the event start', async () => {
     await openMyDay();
+    expect(screen.queryByText(/^Now, 12:00\sPM$/)).toBeNull();
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Show timeline' }),
+    );
     expect(screen.getByText(/^Now, 12:00\sPM$/)).toBeOnTheScreen();
     expect(
       screen.getByText(leaveByText(expectedLeaveBy([]))),

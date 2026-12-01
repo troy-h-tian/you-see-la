@@ -1,9 +1,9 @@
 import { useRouter } from 'expo-router';
-import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { RouteStep, Screen, Text } from '@/design/components';
-import { borderWidth, color, space } from '@/design/tokens';
+import { Button, Icon, RouteStep, Screen, Text } from '@/design/components';
+import { borderWidth, color, radius, size, space } from '@/design/tokens';
 import { planConfig } from '@/domain/detour';
 import type { Shop } from '@/domain/types';
 import { trackRecommended } from '@/analytics/client';
@@ -59,6 +59,19 @@ function DayContent({
   const { t } = useTranslation();
   const router = useRouter();
   const locale = useAppStore(selectLocale);
+  const [showTimeline, setShowTimeline] = useState(false);
+  const late = view.timeline.some(
+    (entry) => entry.kind === 'leave' && entry.late,
+  );
+  const visible = view.timeline
+    .filter((entry) => entry.kind !== 'leave')
+    .filter(
+      (entry) =>
+        showTimeline || entry.kind === 'stop' || entry.kind === 'arrive',
+    );
+  const timelineLabel = t(
+    showTimeline ? 'myDay.hideTimeline' : 'myDay.showTimeline',
+  );
   const open = (shop: Shop) =>
     router.push({ pathname: '/shop/[id]', params: { id: shop.id } });
 
@@ -74,20 +87,57 @@ function DayContent({
         </Text>
       </View>
 
-      <View style={[styles.section, styles.timeline]}>
-        <View>
-          {view.timeline.map((entry, index) => (
+      <View style={styles.ticket}>
+        <View style={styles.ticketMain}>
+          <Icon name="clock" color="textMuted" />
+          <View style={styles.ticketText}>
+            <Text variant="title">
+              {late
+                ? t('myDay.leaveNow')
+                : t('myDay.leaveBy', {
+                    time: formatTime(view.leaveBy, locale),
+                  })}
+            </Text>
+          </View>
+        </View>
+        <View style={styles.steps}>
+          {visible.map((entry, index) => (
             <TimelineRow
               key={entry.kind === 'stop' ? entry.shop.id : entry.kind}
               entry={entry}
               view={view}
-              stopIndex={index - firstStopIndex(view.timeline)}
               first={index === 0}
-              last={index === view.timeline.length - 1}
+              last={index === visible.length - 1}
               onOpen={open}
               actions={actions}
             />
           ))}
+        </View>
+        <View style={styles.routeActions}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={timelineLabel}
+            accessibilityState={{ expanded: showTimeline }}
+            onPress={() => setShowTimeline((shown) => !shown)}
+            style={({ pressed }) => [
+              styles.timelineToggle,
+              pressed && styles.pressed,
+            ]}
+          >
+            <Icon
+              name={showTimeline ? 'chevron-up' : 'chevron-down'}
+              size="sm"
+            />
+            <Text variant="label">{timelineLabel}</Text>
+          </Pressable>
+          {view.stops.length ? (
+            <Button
+              variant="quiet"
+              icon="map"
+              label={t('myDay.viewMap')}
+              onPress={() => router.navigate('/(tabs)/map')}
+            />
+          ) : null}
         </View>
       </View>
 
@@ -102,11 +152,12 @@ function DayContent({
                 : t('myDay.noMatches')}
           </Text>
         ) : (
-          view.suggestions.map((stop) => (
+          view.suggestions.map((stop, index) => (
             <SuggestionCard
               key={stop.shop.id}
               stop={stop}
               interests={view.interests}
+              featured={index === 0}
               onAdd={() => actions.add(stop.shop)}
               onOpen={() => open(stop.shop)}
             />
@@ -123,22 +174,16 @@ function DayContent({
   );
 }
 
-function firstStopIndex(timeline: readonly TimelineEntry[]): number {
-  return timeline.findIndex((entry) => entry.kind === 'stop');
-}
-
 function TimelineRow({
   entry,
   view,
-  stopIndex,
   first,
   last,
   onOpen,
   actions,
 }: {
-  entry: TimelineEntry;
+  entry: Exclude<TimelineEntry, { kind: 'leave' }>;
   view: DayView;
-  stopIndex: number;
   first: boolean;
   last: boolean;
   onOpen: (shop: Shop) => void;
@@ -152,16 +197,6 @@ function TimelineRow({
   switch (entry.kind) {
     case 'now':
       return <RouteStep {...step} title={t('myDay.now', { time })} />;
-    case 'leave':
-      return (
-        <RouteStep
-          {...step}
-          node="leave"
-          title={
-            entry.late ? t('myDay.leaveNow') : t('myDay.leaveBy', { time })
-          }
-        />
-      );
     case 'stop':
       return (
         <RouteStep
@@ -174,7 +209,7 @@ function TimelineRow({
         >
           <StopControls
             shop={entry.shop}
-            index={stopIndex}
+            index={view.stops.findIndex(({ id }) => id === entry.shop.id)}
             count={view.stops.length}
             onMove={actions.move}
             onRemove={actions.remove}
@@ -215,10 +250,38 @@ function TimelineRow({
 const styles = StyleSheet.create({
   header: { gap: space.xs },
   section: { gap: space.md },
-  timeline: {
+  ticket: {
+    backgroundColor: color.surface,
+    borderWidth: borderWidth.hairline,
+    borderColor: color.border,
+    borderRadius: radius.md,
+  },
+  ticketMain: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    paddingHorizontal: space.lg,
+    paddingVertical: space.md,
+    backgroundColor: color.placeholder,
     borderBottomWidth: borderWidth.hairline,
     borderBottomColor: color.border,
-    paddingBottom: space.lg,
   },
+  ticketText: { flex: 1 },
+  steps: { paddingHorizontal: space.lg },
+  routeActions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    paddingHorizontal: space.sm,
+  },
+  timelineToggle: {
+    minHeight: size.touchTarget,
+    minWidth: size.touchTarget,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.xs,
+    paddingHorizontal: space.sm,
+  },
+  pressed: { backgroundColor: color.surfacePressed },
   notes: { gap: space.xs },
 });

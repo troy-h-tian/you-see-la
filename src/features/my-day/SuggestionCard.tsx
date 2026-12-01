@@ -18,11 +18,13 @@ import { useShopImage } from '@/features/shop/useShopImage';
 export function SuggestionCard({
   stop,
   interests,
+  featured,
   onAdd,
   onOpen,
 }: {
   stop: RecommendedStop;
   interests: readonly Interest[];
+  featured: boolean;
   onAdd: () => void;
   onOpen: () => void;
 }) {
@@ -32,7 +34,7 @@ export function SuggestionCard({
   const locale = useAppStore(selectLocale);
   const chosen = useAppStore(selectInterests);
   const { shop } = stop;
-  const image = useShopImage(shop.photo);
+  const image = useShopImage(shop);
   return (
     <Card>
       <Pressable
@@ -77,7 +79,7 @@ export function SuggestionCard({
           ) : null}
         </View>
         <Button
-          variant="secondary"
+          variant={featured ? 'primary' : 'secondary'}
           icon="plus"
           label={t('myDay.addStop')}
           accessibilityLabel={t('myDay.addStopNamed', { shop: shop.name })}

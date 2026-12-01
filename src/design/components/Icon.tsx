@@ -19,6 +19,8 @@ export const iconNames = [
   'x',
   'chevron-right',
   'chevron-left',
+  'chevron-up',
+  'chevron-down',
   'external-link',
   'globe',
   'user',
