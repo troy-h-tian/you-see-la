@@ -55,15 +55,18 @@ export function ShopScreen() {
     router.canGoBack() ? router.back() : router.replace('/(tabs)');
 
   return (
-    <Screen>
-      <View style={styles.back}>
-        <Button
-          variant="quiet"
-          icon="chevron-left"
-          label={t('common.back')}
-          onPress={back}
-        />
-      </View>
+    <Screen
+      header={
+        <View style={styles.back}>
+          <Button
+            variant="quiet"
+            icon="chevron-left"
+            label={t('common.back')}
+            onPress={back}
+          />
+        </View>
+      }
+    >
       {data?.shop ? (
         <ShopCard
           shop={data.shop}
@@ -95,7 +98,7 @@ function ShopCard({
   const chosen = useAppStore(selectInterests);
   const plan = useAppStore(selectPlan);
   const now = useNow();
-  const image = useShopImage(shop.photo);
+  const image = useShopImage(shop);
   const category = interests.find((interest) => interest.id === shop.category);
   const planned = plan?.stops.some((stop) => stop.shopId === shop.id) ?? false;
   const venue = venues.find(

@@ -116,7 +116,7 @@ export const size = {
   control: 48,
   /** Width-to-height ratio of shop photos and their placeholder. */
   photoAspect: 4 / 3,
-  welcomePanel: 248,
+  editorialPhotoAspect: 2,
   shopPlate: 104,
   tabGlyphWidth: 56,
   /** Width of the time column on the My Day route. */

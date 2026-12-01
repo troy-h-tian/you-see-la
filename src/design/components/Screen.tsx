@@ -9,6 +9,7 @@ export interface ScreenProps {
   scroll?: boolean;
   /** Pinned below the scrolling content, for a screen's main action. */
   footer?: ReactNode;
+  header?: ReactNode;
   /** Tab screens pass ['top'] because the tab bar handles the bottom inset. */
   edges?: Edge[];
 }
@@ -17,10 +18,12 @@ export function Screen({
   children,
   scroll = true,
   footer,
+  header,
   edges = ['top', 'bottom'],
 }: ScreenProps) {
   return (
     <SafeAreaView edges={edges} style={styles.root}>
+      {header ? <View style={styles.header}>{header}</View> : null}
       {scroll ? (
         <ScrollView
           contentContainerStyle={styles.content}
@@ -45,6 +48,7 @@ const styles = StyleSheet.create({
     paddingBottom: space.xxl,
     gap: space.xl,
   },
+  header: { paddingHorizontal: space.xl, paddingTop: space.sm },
   footer: {
     paddingHorizontal: space.xl,
     paddingVertical: space.md,

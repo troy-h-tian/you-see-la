@@ -25,7 +25,7 @@ export interface PhotoOrPlaceholderProps {
   categoryLabel?: string;
 }
 
-/** Shop photos are always a 4:3 rectangle with the credit below. Never cropped to a circle. */
+/** Shop images always keep their credit visible. */
 export function PhotoOrPlaceholder({
   image,
   icon,
@@ -64,14 +64,22 @@ export function PhotoOrPlaceholder({
   }
   return (
     <View style={styles.wrap}>
-      <Image
-        source={image.source}
+      <View
         accessible
         accessibilityRole="image"
         accessibilityLabel={accessibilityLabel}
-        resizeMode="cover"
-        style={[styles.frame, styles.photoAspect]}
-      />
+        style={[
+          styles.frame,
+          widePlaceholder ? styles.editorialPhoto : styles.photoAspect,
+        ]}
+      >
+        <Image
+          source={image.source}
+          accessible={false}
+          resizeMode="cover"
+          style={styles.image}
+        />
+      </View>
       <Text variant="caption" color="textMuted">
         {image.credit}
       </Text>
@@ -84,8 +92,11 @@ const styles = StyleSheet.create({
   frame: {
     width: '100%',
     borderRadius: radius.md,
+    overflow: 'hidden',
   },
+  image: { width: '100%', height: '100%' },
   photoAspect: { aspectRatio: size.photoAspect },
+  editorialPhoto: { aspectRatio: size.editorialPhotoAspect },
   placeholder: {
     backgroundColor: color.surface,
     alignItems: 'center',

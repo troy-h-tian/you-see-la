@@ -38,7 +38,9 @@
     "languageEs": "Español",
     "start": "Empezar",
     "guide": "Una guía local para los Juegos",
-    "corridor": "Crenshaw, Leimert Park e Inglewood"
+    "corridor": "Crenshaw, Leimert Park e Inglewood",
+    "photoPlace": "Parque Leimert Plaza",
+    "photoCredit": "Jengod · CC BY-SA 4.0"
   },
   "location": {
     "title": "¿Usar tu ubicación?",
@@ -116,7 +118,10 @@
     "earlier": "Antes",
     "later": "Después",
     "forEvent": "{{event}} en {{venue}}",
-    "noMatches": "No hay paradas que encajen con tus intereses y el horario del evento."
+    "noMatches": "No hay paradas que encajen con tus intereses y el horario del evento.",
+    "showTimeline": "Ver horarios",
+    "hideTimeline": "Ocultar horarios",
+    "viewMap": "Ver mapa"
   },
   "map": {
     "title": "Mapa",

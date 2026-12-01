@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { Image, Linking, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Button, Chip, Icon, Screen, Text } from '@/design/components';
 import { borderWidth, color, radius, size, space } from '@/design/tokens';
@@ -59,6 +59,28 @@ export function WelcomeScreen() {
           </View>
         </View>
       </View>
+      <View style={styles.place}>
+        <View style={styles.photo}>
+          <Image
+            source={require('../../../assets/guide/leimert-plaza.jpg')}
+            accessibilityLabel={t('welcome.photoPlace')}
+            accessibilityRole="image"
+            style={styles.image}
+          />
+        </View>
+        <View style={styles.caption}>
+          <Text variant="label">{t('welcome.photoPlace')}</Text>
+          <Button
+            variant="quiet"
+            label={t('welcome.photoCredit')}
+            onPress={() => {
+              void Linking.openURL(
+                'https://commons.wikimedia.org/wiki/File:Leimert_Plaza_Park_2026_March_03.jpg',
+              ).catch(() => {});
+            }}
+          />
+        </View>
+      </View>
       <View style={styles.group}>
         <Text variant="heading">{t('welcome.chooseLanguage')}</Text>
         <View style={styles.chips}>
@@ -79,7 +101,6 @@ export function WelcomeScreen() {
 const styles = StyleSheet.create({
   intro: {
     gap: space.md,
-    minHeight: size.welcomePanel,
     justifyContent: 'center',
     borderRadius: radius.md,
     backgroundColor: color.text,
@@ -95,6 +116,20 @@ const styles = StyleSheet.create({
     paddingTop: space.md,
   },
   lineLabel: { flex: 1 },
+  place: { gap: space.xs },
+  photo: {
+    width: '100%',
+    aspectRatio: size.editorialPhotoAspect,
+    overflow: 'hidden',
+    borderRadius: radius.md,
+  },
+  image: { width: '100%', height: '100%' },
+  caption: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
   group: { gap: space.md },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
 });
