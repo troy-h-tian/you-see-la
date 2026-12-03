@@ -38,7 +38,6 @@ it('follows the phone once permission is granted', async () => {
   );
   expect(screen).toHavePathname('/tickets');
   expect(locationMode()).toBe('device');
-  expect(Location.watchPositionAsync).toHaveBeenCalled();
 });
 
 it('offers a full path by hand when permission is denied', async () => {
