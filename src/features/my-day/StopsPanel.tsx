@@ -6,12 +6,11 @@ import type { Shop } from '@/domain/types';
 import { useShopImage } from '@/features/shop/useShopImage';
 import { formatTime } from '@/i18n/format';
 import { selectLocale, useAppStore } from '@/state/store';
-import { MarkerBadge } from './MarkerBadge';
 import { StopControls } from './StopControls';
 import type { DayView } from './useMyDay';
 import type { usePlanActions } from './usePlanActions';
 
-/** The Stops sheet: the shop picked on the map, the legend, planned stops and shops to add. */
+/** The Stops sheet: the shop picked on the map, planned stops and shops to add. */
 export function StopsPanel({
   view,
   actions,
@@ -84,25 +83,6 @@ export function StopsPanel({
         </View>
       ) : null}
 
-      <View style={styles.legend}>
-        <View style={styles.legendItem}>
-          <MarkerBadge kind="start" />
-          <Text variant="caption">{t('map.start')}</Text>
-        </View>
-        <View style={styles.legendItem}>
-          <MarkerBadge kind="venue" />
-          <Text variant="caption">{t('map.venue')}</Text>
-        </View>
-        <View style={styles.legendItem}>
-          <MarkerBadge kind="stop" number={1} />
-          <Text variant="caption">{t('map.planned')}</Text>
-        </View>
-        <View style={styles.legendItem}>
-          <MarkerBadge kind="suggestion" />
-          <Text variant="caption">{t('map.suggested')}</Text>
-        </View>
-      </View>
-
       {view.stops.length > 0 ? (
         <View style={styles.list}>
           <Text variant="heading">{t('myDay.stopsTitle')}</Text>
@@ -168,8 +148,6 @@ export function StopsPanel({
 }
 
 const styles = StyleSheet.create({
-  legend: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   list: { gap: space.md },
   callout: { gap: space.sm },
   selection: {

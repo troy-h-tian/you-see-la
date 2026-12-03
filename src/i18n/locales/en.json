@@ -119,9 +119,6 @@
     "stopAdded": "{{shop}} added to your route.",
     "undo": "Undo",
     "viewShop": "View shop",
-    "start": "Start",
-    "planned": "Planned",
-    "suggested": "Suggested",
     "routeA11y_one": "Map of your walk to {{venue}} with {{count}} stop",
     "routeA11y_other": "Map of your walk to {{venue}} with {{count}} stops"
   },

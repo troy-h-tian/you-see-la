@@ -125,9 +125,6 @@
     "stopAdded": "Se agregó {{shop}} a tu ruta.",
     "undo": "Deshacer",
     "viewShop": "Ver la tienda",
-    "start": "Inicio",
-    "planned": "Planeada",
-    "suggested": "Sugerida",
     "routeA11y_one": "Mapa de tu caminata a {{venue}} con {{count}} parada",
     "routeA11y_other": "Mapa de tu caminata a {{venue}} con {{count}} paradas"
   },
