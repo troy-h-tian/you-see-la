@@ -7,9 +7,10 @@ import type { Shop } from '@/domain/types';
 
 /** The shop's photo with its credit in the active language, or null for the placeholder. */
 export function useShopImage(
-  shop: Pick<Shop, 'id' | 'photo'>,
+  shop: Pick<Shop, 'id' | 'photo'> | null,
 ): ShopImage | null {
   const { t } = useTranslation();
+  if (!shop) return null;
   const image =
     shopImage(shop.photo) ?? (isDemoBuild ? demoShopPhoto(shop.id) : undefined);
   return image

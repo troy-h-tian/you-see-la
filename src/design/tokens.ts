@@ -124,6 +124,7 @@ export const size = {
   /** Side of a stop marker on the route line. */
   routeNode: 14,
   mapMarker: 32,
+  mapMarkerPhotoWidth: 56,
 } as const;
 
 /** Snap points of the sheet over the home map, measured up from the footer. */

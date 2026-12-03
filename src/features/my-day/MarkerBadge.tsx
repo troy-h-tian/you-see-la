@@ -1,11 +1,11 @@
-import { StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { Image, StyleSheet, View } from 'react-native';
 import { Icon, Text, type IconName } from '@/design/components';
 import { borderWidth, color, radius, size, space } from '@/design/tokens';
+import type { Shop } from '@/domain/types';
+import { useShopImage } from '@/features/shop/useShopImage';
 
-/**
- * Map markers tell kinds apart by glyph as well as color: a person for the start,
- * a star for the venue, the stop's number, and a plus for a shop you could add.
- */
+/** Standard map symbols, also used in the legend and when a shop has no photo. */
 export function MarkerBadge(
   props: { mapTarget?: boolean } & (
     | { kind: 'start' | 'venue' | 'suggestion' }
@@ -28,6 +28,48 @@ export function MarkerBadge(
     </View>
   ) : (
     badge
+  );
+}
+
+export function ShopMarkerBadge({
+  shop,
+  number,
+}: {
+  shop: Shop;
+  number?: number;
+}) {
+  const image = useShopImage(shop);
+  const asset = shop.photo?.asset ?? shop.id;
+  const [failedAsset, setFailedAsset] = useState<string | null>(null);
+
+  if (!image || failedAsset === asset) {
+    return number === undefined ? (
+      <MarkerBadge mapTarget kind="suggestion" />
+    ) : (
+      <MarkerBadge mapTarget kind="stop" number={number} />
+    );
+  }
+
+  return (
+    <View style={styles.target} collapsable={false}>
+      <View style={styles.photo}>
+        <Image
+          testID="shop-marker-photo"
+          source={image.source}
+          accessible={false}
+          resizeMode="cover"
+          style={styles.photoImage}
+          onError={() => setFailedAsset(asset)}
+        />
+        {number === undefined ? null : (
+          <View style={[styles.filled, styles.photoNumber]}>
+            <Text variant="label" color="onAccent">
+              {String(number)}
+            </Text>
+          </View>
+        )}
+      </View>
+    </View>
   );
 }
 
@@ -76,4 +118,22 @@ const styles = StyleSheet.create({
   venue: { backgroundColor: color.text, borderColor: color.text },
   round: { borderRadius: size.mapMarker / 2 },
   outlined: { backgroundColor: color.surface, borderColor: color.borderStrong },
+  photo: {
+    width: size.mapMarkerPhotoWidth,
+    aspectRatio: size.photoAspect,
+    borderRadius: radius.md,
+    borderWidth: borderWidth.rule,
+    borderColor: color.text,
+    backgroundColor: color.surface,
+    overflow: 'hidden',
+  },
+  photoImage: { width: '100%', height: '100%' },
+  photoNumber: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    minWidth: size.routeNode,
+    paddingHorizontal: space.xs,
+    alignItems: 'center',
+  },
 });

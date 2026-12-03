@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button, Divider, ListRow, Text } from '@/design/components';
 import { borderWidth, color, space } from '@/design/tokens';
 import type { Shop } from '@/domain/types';
+import { useShopImage } from '@/features/shop/useShopImage';
 import { formatTime } from '@/i18n/format';
 import { selectLocale, useAppStore } from '@/state/store';
 import { MarkerBadge } from './MarkerBadge';
@@ -33,6 +34,7 @@ export function StopsPanel({
 }) {
   const { t } = useTranslation();
   const locale = useAppStore(selectLocale);
+  const selectedImage = useShopImage(selection);
   const late = view.timeline.some(
     (entry) => entry.kind === 'leave' && entry.late,
   );
@@ -63,6 +65,11 @@ export function StopsPanel({
       {selection ? (
         <View style={[styles.callout, styles.selection]}>
           <Text variant="heading">{selection.name}</Text>
+          {selectedImage ? (
+            <Text variant="caption" color="textMuted">
+              {selectedImage.credit}
+            </Text>
+          ) : null}
           <Button
             label={selectedPlanned ? t('map.viewShop') : t('map.addToRoute')}
             onPress={() =>
