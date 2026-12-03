@@ -1,5 +1,25 @@
 [
   {
+    "id": "opening-ceremony-2028-07-14",
+    "name": {
+      "en": "Opening Ceremony",
+      "es": "Ceremonia de apertura"
+    },
+    "venueId": "sofi-stadium",
+    "startsAt": "2028-07-14T17:00:00-07:00",
+    "isDemo": true
+  },
+  {
+    "id": "swimming-heats-2028-07-22",
+    "name": {
+      "en": "Swimming heats, day 1",
+      "es": "Natación, eliminatorias del día 1"
+    },
+    "venueId": "sofi-stadium",
+    "startsAt": "2028-07-22T09:30:00-07:00",
+    "isDemo": true
+  },
+  {
     "id": "swimming-finals-2028-07-22",
     "name": {
       "en": "Swimming finals, day 1",
@@ -7,6 +27,56 @@
     },
     "venueId": "sofi-stadium",
     "startsAt": "2028-07-22T18:00:00-07:00",
+    "isDemo": true
+  },
+  {
+    "id": "swimming-finals-2028-07-23",
+    "name": {
+      "en": "Swimming finals, day 2",
+      "es": "Natación, finales del día 2"
+    },
+    "venueId": "sofi-stadium",
+    "startsAt": "2028-07-23T18:00:00-07:00",
+    "isDemo": true
+  },
+  {
+    "id": "swimming-finals-2028-07-24",
+    "name": {
+      "en": "Swimming finals, day 3",
+      "es": "Natación, finales del día 3"
+    },
+    "venueId": "sofi-stadium",
+    "startsAt": "2028-07-24T18:00:00-07:00",
+    "isDemo": true
+  },
+  {
+    "id": "swimming-finals-2028-07-26",
+    "name": {
+      "en": "Swimming finals, day 5",
+      "es": "Natación, finales del día 5"
+    },
+    "venueId": "sofi-stadium",
+    "startsAt": "2028-07-26T18:00:00-07:00",
+    "isDemo": true
+  },
+  {
+    "id": "swimming-finals-2028-07-29",
+    "name": {
+      "en": "Swimming finals, day 8",
+      "es": "Natación, finales del día 8"
+    },
+    "venueId": "sofi-stadium",
+    "startsAt": "2028-07-29T18:00:00-07:00",
+    "isDemo": true
+  },
+  {
+    "id": "swimming-finals-2028-07-30",
+    "name": {
+      "en": "Swimming finals, last day",
+      "es": "Natación, finales del último día"
+    },
+    "venueId": "sofi-stadium",
+    "startsAt": "2028-07-30T15:00:00-07:00",
     "isDemo": true
   }
 ]

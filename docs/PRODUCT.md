@@ -8,14 +8,13 @@ The launch corridor runs along Crenshaw and the K Line to Inglewood and SoFi Sta
 
 The iOS and Android app runs in Expo Go with local JSON, a simulated location and clock, and no backend or accounts. It supports English and Spanish. The second locale is configurable through the shared domain contract.
 
-1. Welcome and language selection.
-2. LA28 is happening near you.
-3. Add your event tickets from a demo event list.
-4. Pick interests.
-5. My Day shows the event timeline and suggested stops on the way.
-6. Map lets the visitor add a stop and updates the route.
-7. Nearby alert signals a shop close to the route. The alert is the app's one confetti moment.
-8. Shop card shows a photo with permission, the owner's pick, price range, hours, and directions when available.
+1. Welcome and language selection, then where the visitor is starting from.
+2. Add your event tickets from a demo event list.
+3. Pick interests.
+4. My Day shows the event timeline and suggested stops on the way.
+5. Map lets the visitor add a stop and updates the route.
+6. Nearby alert signals a shop close to the route. The alert is the app's one confetti moment.
+7. Shop card shows a photo with permission, the owner's pick, price range, hours, and directions when available.
 
 After onboarding, the bottom tabs are My Day, Map, and You. You lets visitors manage language, interests, and tickets.
 

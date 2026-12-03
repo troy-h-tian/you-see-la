@@ -85,9 +85,6 @@ export function TicketsScreen({ editor }: { editor?: TicketEditor } = {}) {
         <Text variant="title">
           {t(editor ? 'you.editTickets' : 'tickets.title')}
         </Text>
-        <Text variant="body" color="textMuted">
-          {t('tickets.body')}
-        </Text>
       </View>
       {data.status === 'ready' && events.length === 0 ? (
         <Text variant="body">{t('tickets.empty')}</Text>

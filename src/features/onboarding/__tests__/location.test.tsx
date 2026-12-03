@@ -36,7 +36,7 @@ it('follows the phone once permission is granted', async () => {
   await fireEvent.press(
     await screen.findByRole('button', { name: 'Use my location' }),
   );
-  expect(screen).toHavePathname('/nearby');
+  expect(screen).toHavePathname('/tickets');
   expect(locationMode()).toBe('device');
   expect(Location.watchPositionAsync).toHaveBeenCalled();
 });
@@ -57,13 +57,13 @@ it('offers a full path by hand when permission is denied', async () => {
   ).toMatchObject({ disabled: true });
   await fireEvent.press(screen.getByRole('checkbox', { name: 'Leimert Park' }));
   await fireEvent.press(screen.getByRole('button', { name: 'Continue' }));
-  expect(screen).toHavePathname('/nearby');
+  expect(screen).toHavePathname('/tickets');
   expect(locationMode()).toBe('manual');
   expect(appLocation.current()).toEqual(
     START_AREAS.find((area) => area.id === 'leimert-park')!.location,
   );
   expect(
-    await screen.findByText(/SoFi Stadium is|Kia Forum is/),
+    await screen.findByText('Add your event tickets'),
   ).toBeOnTheScreen();
 });
 
