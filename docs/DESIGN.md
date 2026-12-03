@@ -9,7 +9,7 @@ Rejected alternatives:
 - A warm paper ground with a terracotta accent and soft bordered cards (the design until P15). By 2026 cream, terracotta and rounded hairline cards were one of the most recognizable looks of generated interfaces, and every block in a box gave every block the same weight.
 - A dark "night game" theme with a bright electric accent. It read as a generic sports or ticketing app, leaned toward Olympic branding the product must avoid, and is harder to read in Southern California daylight, where people use this app on the sidewalk.
 
-On the demo route, the map keeps the same ink line and adds a labeled legend. The suggested stops are round plus signs, the venue is a dark star, and the planned stops are numbered yellow squares. Map selections open a flat panel below the route. Welcome pairs its corridor sign with a credited photograph of Leimert Plaza Park. My Day opens with the leave-by time, planned stops, and arrival. The expanded timeline adds the current time and event start. The shop thumbnail and name share one tap target. Category plates use a Feather glyph on an ink square. In the shop detail, the plate names the category and expands for large text. This keeps a shop’s hours and directions near its name until the team can add a permitted photo.
+On the demo route, the map keeps the same ink line and adds a labeled legend. The suggested stops are round plus signs, the venue is a dark star, and the planned stops are numbered yellow squares. The map fills the main screen. A white footer with an ink rule holds Schedule, Stops and You, and the picked one opens in a full-width sheet that sits on the footer: no shadow, an ink top rule, and a grip you can drag or tap. Tapping a pin opens Stops with that shop at the top. Welcome pairs its corridor sign with a credited photograph of Leimert Plaza Park. My Day opens with the leave-by time, planned stops, and arrival. The expanded timeline adds the current time and event start. The shop thumbnail and name share one tap target. Category plates use a Feather glyph on an ink square. In the shop detail, the plate names the category and expands for large text. This keeps a shop’s hours and directions near its name until the team can add a permitted photo.
 
 ## Tokens
 
@@ -52,15 +52,16 @@ Both families are free (SIL Open Font License) and load once through expo-font i
 
 ### Space, radius, size, motion
 
-| Group            | Tokens                                                                   |
-| ---------------- | ------------------------------------------------------------------------ |
-| `space`          | none 0, xs 4, sm 8, md 12, lg 16, xl 24, xxl 32, xxxl 48                 |
-| `radius`         | sm 2 (buttons, chips, markers), md 4 (photos), lg 6 (sheet corners)      |
-| `borderWidth`    | hairline 1, rule 2 (section rules, the route line, markers)              |
-| `iconSize`       | sm 16, md 20, lg 32                                                      |
-| `size`           | touchTarget 44, control 48, photoAspect 4:3, timeColumn 72, routeNode 14 |
-| `largeFontScale` | 1.5: rows stack vertically at or above this system font scale            |
-| `motion`         | quick 150 ms, standard 250 ms, celebrate 1200 ms (nearby alert only)     |
+| Group            | Tokens                                                                        |
+| ---------------- | ----------------------------------------------------------------------------- |
+| `space`          | none 0, xs 4, sm 8, md 12, lg 16, xl 24, xxl 32, xxxl 48                      |
+| `radius`         | sm 2 (buttons, chips, markers), md 4 (photos), lg 6 (sheet corners)           |
+| `borderWidth`    | hairline 1, rule 2 (section rules, the route line, markers)                   |
+| `iconSize`       | sm 16, md 20, lg 32                                                           |
+| `size`           | touchTarget 44, control 48, photoAspect 4:3, timeColumn 72, routeNode 14      |
+| `largeFontScale` | 1.5: rows stack vertically at or above this system font scale                 |
+| `motion`         | quick 150 ms, standard 250 ms, celebrate 1200 ms (nearby alert only)          |
+| `sheet`          | collapsed 44 (grip only), half 50%, grip 36 × 4; full stops at the status bar |
 
 ## Components
 
