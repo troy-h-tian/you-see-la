@@ -32,6 +32,6 @@ export function useDemoVisitor(): (() => void) | null {
         venue.location,
       );
     state.completeOnboarding();
-    router.replace('/(tabs)');
+    router.replace('/(home)');
   };
 }

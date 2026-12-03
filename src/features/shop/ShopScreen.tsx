@@ -52,7 +52,7 @@ export function ShopScreen() {
 
   const data = loaded.status === 'ready' ? loaded.data : null;
   const back = () =>
-    router.canGoBack() ? router.back() : router.replace('/(tabs)');
+    router.canGoBack() ? router.back() : router.replace('/(home)');
 
   return (
     <Screen

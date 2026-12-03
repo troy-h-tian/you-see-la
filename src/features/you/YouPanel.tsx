@@ -1,16 +1,10 @@
 import { useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { Alert, Modal, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import {
-  Button,
-  Chip,
-  Divider,
-  ListRow,
-  Screen,
-  Text,
-} from '@/design/components';
+import { Button, Chip, Divider, ListRow, Text } from '@/design/components';
 import { space } from '@/design/tokens';
+import { useReduceMotion } from '@/design/useReduceMotion';
 import { useLoaded } from '@/data/hooks';
 import {
   eventRepository,
@@ -45,13 +39,15 @@ async function loadAll() {
   return { events, venues, interests };
 }
 
-export function YouScreen() {
+/** The You sheet: language, tickets, interests and privacy. */
+export function YouPanel() {
   const { t } = useTranslation();
   const locale = useAppStore(selectLocale);
   const eventIds = useAppStore(selectEventIds);
   const chosen = useAppStore(selectInterests);
   const data = useLoaded(loadAll, []);
   const startOver = useStartOver();
+  const reduceMotion = useReduceMotion();
   const [editor, setEditor] = useState<{
     mode: 'tickets' | 'interests';
     selected: string[];
@@ -78,42 +74,35 @@ export function YouScreen() {
       { text: t('you.startOver'), style: 'destructive', onPress: startOver },
     ]);
 
-  if (editor) {
-    const props = {
-      selected: editor.selected,
-      onToggle: (id: string) =>
-        setEditor((draft) => {
-          if (!draft) return null;
-          const alreadySelected = draft.selected.includes(id);
-          if (
-            draft.mode === 'interests' &&
-            !alreadySelected &&
-            draft.selected.length >= MAX_INTERESTS
-          )
-            return draft;
-          const selected = alreadySelected
-            ? draft.selected.filter((item) => item !== id)
-            : [...draft.selected, id];
-          return { ...draft, selected };
-        }),
-      onSave: () => {
-        const state = useAppStore.getState();
-        if (editor.mode === 'tickets')
-          state.setTickets(editor.selected, appLocation.current());
-        else state.setInterests(editor.selected);
-        setEditor(null);
-      },
-      onCancel: () => setEditor(null),
-    };
-    return editor.mode === 'tickets' ? (
-      <TicketsScreen editor={props} />
-    ) : (
-      <InterestsScreen editor={props} />
-    );
-  }
+  const editorProps = editor && {
+    selected: editor.selected,
+    onToggle: (id: string) =>
+      setEditor((draft) => {
+        if (!draft) return null;
+        const alreadySelected = draft.selected.includes(id);
+        if (
+          draft.mode === 'interests' &&
+          !alreadySelected &&
+          draft.selected.length >= MAX_INTERESTS
+        )
+          return draft;
+        const selected = alreadySelected
+          ? draft.selected.filter((item) => item !== id)
+          : [...draft.selected, id];
+        return { ...draft, selected };
+      }),
+    onSave: () => {
+      const state = useAppStore.getState();
+      if (editor.mode === 'tickets')
+        state.setTickets(editor.selected, appLocation.current());
+      else state.setInterests(editor.selected);
+      setEditor(null);
+    },
+    onCancel: () => setEditor(null),
+  };
 
   return (
-    <Screen edges={['top']}>
+    <>
       <Text variant="title">{t('you.title')}</Text>
 
       <View style={styles.section}>
@@ -207,7 +196,19 @@ export function YouScreen() {
           onPress={confirmStartOver}
         />
       </View>
-    </Screen>
+
+      <Modal
+        visible={editor !== null}
+        animationType={reduceMotion ? 'none' : 'slide'}
+        onRequestClose={() => setEditor(null)}
+      >
+        {editorProps && editor?.mode === 'tickets' ? (
+          <TicketsScreen editor={editorProps} />
+        ) : editorProps ? (
+          <InterestsScreen editor={editorProps} />
+        ) : null}
+      </Modal>
+    </>
   );
 }
 

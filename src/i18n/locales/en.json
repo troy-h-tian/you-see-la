@@ -104,8 +104,7 @@
     "forEvent": "{{event}} at {{venue}}",
     "noMatches": "No stops match your interests and fit before the event.",
     "showTimeline": "Show timeline",
-    "hideTimeline": "Hide timeline",
-    "viewMap": "View map"
+    "hideTimeline": "Hide timeline"
   },
   "map": {
     "title": "Map",
@@ -239,5 +238,17 @@
     "title": "Something went wrong",
     "body": "The app hit a problem it couldn't fix on its own. Your plan is still here.",
     "retry": "Try again"
+  },
+  "nav": {
+    "schedule": "Schedule",
+    "stops": "Stops"
+  },
+  "sheet": {
+    "a11y": "{{title}} sheet",
+    "collapsed": "Closed",
+    "half": "Half open",
+    "full": "Open",
+    "expand": "Raise",
+    "collapse": "Lower"
   }
 }
