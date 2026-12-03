@@ -120,22 +120,27 @@ export function StopsPanel({
           </Text>
         ) : (
           view.suggestions.map((stop) => (
-            <ListRow
-              key={stop.shop.id}
-              title={stop.shop.name}
-              subtitle={t('myDay.detour', { count: stop.detourMinutes })}
-              accessory={
-                <Button
-                  variant="secondary"
-                  icon="plus"
-                  label={t('map.addToRoute')}
-                  accessibilityLabel={t('myDay.addStopNamed', {
+            <View key={stop.shop.id} style={styles.suggestion}>
+              <View style={styles.grow}>
+                <ListRow
+                  title={stop.shop.name}
+                  subtitle={t('myDay.detour', { count: stop.detourMinutes })}
+                  onPress={() => onOpen(stop.shop)}
+                  accessibilityLabel={t('myDay.openShop', {
                     shop: stop.shop.name,
                   })}
-                  onPress={() => onAdd(stop.shop)}
                 />
-              }
-            />
+              </View>
+              <Button
+                variant="secondary"
+                icon="plus"
+                label={t('map.addToRoute')}
+                accessibilityLabel={t('myDay.addStopNamed', {
+                  shop: stop.shop.name,
+                })}
+                onPress={() => onAdd(stop.shop)}
+              />
+            </View>
           ))
         )}
       </View>
@@ -157,4 +162,11 @@ const styles = StyleSheet.create({
     borderWidth: borderWidth.rule,
   },
   stop: { gap: space.xs },
+  suggestion: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: space.md,
+  },
+  grow: { flexGrow: 1, flexShrink: 1 },
 });

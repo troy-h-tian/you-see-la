@@ -210,6 +210,14 @@ describe('Home map and sheet', () => {
     expect(screen.getAllByTestId('leg')).toHaveLength(2);
   });
 
+  it('opens a shop from the on-your-way list in Stops', async () => {
+    await openMap();
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Open Fixture Records Co.' }),
+    );
+    expect(screen).toHavePathname('/shop/fixture-records');
+  });
+
   it('starts with the sheet collapsed and nothing selected in the footer', async () => {
     await renderRouter('./app', { initialUrl: '/' });
     await screen.findByTestId('marker-venue');
