@@ -1,5 +1,6 @@
-import { act, fireEvent } from '@testing-library/react-native';
+import { act, fireEvent, within } from '@testing-library/react-native';
 import { renderRouter, screen } from 'expo-router/testing-library';
+import * as supabase from '@/data/supabase';
 import { between, fixtureShop, SOFI } from '@/domain/__testutils__/helpers';
 import type { Shop } from '@/domain/types';
 import { DEMO_ORIGIN, resetDemoSession } from '@/location/session';
@@ -116,6 +117,52 @@ describe('Home map and sheet', () => {
     expect(screen.getByTestId('marker-stop-fixture-records')).toHaveTextContent(
       '1',
     );
+  });
+
+  it('shows a shop photo, credits it on selection, and keeps its stop number', async () => {
+    const photoShop = mockShops[0]!;
+    const path = `shop-photos/${'a'.repeat(64)}/12345678-1234-1234-1234-123456789abc.jpg`;
+    const url = 'https://fixture.example';
+    photoShop.photo = {
+      asset: `storage:${path}`,
+      credit: photoShop.name,
+      permission: 'owner-provided',
+    };
+    const config = jest
+      .spyOn(supabase, 'supabaseConfig')
+      .mockReturnValue({ url, anonKey: 'fixture-key' });
+
+    try {
+      await openMap();
+      const suggestion = screen.getByTestId(
+        'marker-suggestion-fixture-records',
+      );
+      expect(within(suggestion).getByTestId('shop-marker-photo')).toHaveProp(
+        'source',
+        {
+          uri: `${url}/storage/v1/object/public/${path}`,
+        },
+      );
+      const noPhoto = screen.getByTestId('marker-suggestion-fixture-coffee');
+      expect(within(noPhoto).queryByTestId('shop-marker-photo')).toBeNull();
+
+      await fireEvent.press(suggestion);
+      expect(screen.getByText(`Photo: ${photoShop.name}`)).toBeOnTheScreen();
+      await fireEvent.press(
+        screen.getByRole('button', { name: 'Add to route' }),
+      );
+
+      const planned = screen.getByTestId('marker-stop-fixture-records');
+      expect(planned).toHaveTextContent('1');
+      await fireEvent(
+        within(planned).getByTestId('shop-marker-photo'),
+        'error',
+      );
+      expect(within(planned).queryByTestId('shop-marker-photo')).toBeNull();
+      expect(planned).toHaveTextContent('1');
+    } finally {
+      config.mockRestore();
+    }
   });
 
   it('undoes the most recent add and expires after five seconds', async () => {

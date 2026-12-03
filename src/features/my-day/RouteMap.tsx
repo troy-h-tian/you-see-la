@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { borderWidth, color, space } from '@/design/tokens';
 import type { LatLng, Shop } from '@/domain/types';
-import { MarkerBadge } from './MarkerBadge';
+import { MarkerBadge, ShopMarkerBadge } from './MarkerBadge';
 import { regionFor } from './region';
 import { walkingRoutes } from './routes';
 import type { DayView } from './useMyDay';
@@ -123,7 +123,7 @@ export function RouteMap({
               stopPropagation
               onPress={() => onSelect(shop)}
             >
-              <MarkerBadge mapTarget kind="stop" number={index + 1} />
+              <ShopMarkerBadge shop={shop} number={index + 1} />
             </Marker>
           ))}
           {view.suggestions.map((stop) => (
@@ -138,7 +138,7 @@ export function RouteMap({
               stopPropagation
               onPress={() => onSelect(stop.shop)}
             >
-              <MarkerBadge mapTarget kind="suggestion" />
+              <ShopMarkerBadge shop={stop.shop} />
             </Marker>
           ))}
         </>
