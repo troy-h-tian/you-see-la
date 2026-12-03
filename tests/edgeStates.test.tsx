@@ -1,6 +1,6 @@
 // Edge states from the P8 polish pass: a very long shop name, at the largest text size, on every
 // screen that shows a shop name.
-import { act } from '@testing-library/react-native';
+import { act, fireEvent } from '@testing-library/react-native';
 import { Dimensions } from 'react-native';
 import { renderRouter, screen } from 'expo-router/testing-library';
 import { between, fixtureShop, SOFI } from '@/domain/__testutils__/helpers';
@@ -80,13 +80,13 @@ afterEach(() => {
 });
 
 it.each([
-  ['My Day, as a suggestion', '/', false],
-  ['My Day, as a stop', '/', true],
-  ['the map', '/map', true],
-  ['the shop card', '/shop/fixture-long', false],
+  ['Schedule, as a suggestion', '/', false, null],
+  ['Schedule, as a stop', '/', true, null],
+  ['Stops', '/', true, 'Stops'],
+  ['the shop card', '/shop/fixture-long', false, null],
 ])(
   'shows the whole long name on %s at the largest text size',
-  async (_where, url, planned) => {
+  async (_where, url, planned, tab) => {
     if (planned)
       useAppStore.getState().addStop(
         {
@@ -98,6 +98,8 @@ it.each([
       );
     const error = jest.spyOn(console, 'error').mockImplementation(() => {});
     await renderRouter('./app', { initialUrl: url });
+    if (tab)
+      await fireEvent.press(await screen.findByRole('tab', { name: tab }));
     const names = await screen.findAllByText(LONG_NAME, { exact: false });
     expect(names.length).toBeGreaterThan(0);
     for (const name of names) expect(name.props.numberOfLines).toBeUndefined();

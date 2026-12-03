@@ -1,3 +1,4 @@
+import { fireEvent } from '@testing-library/react-native';
 import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
 import { useAppStore } from '@/state/store';
 
@@ -9,14 +10,14 @@ it('opens onboarding on first launch', async () => {
   expect(screen).toHavePathname('/welcome');
 });
 
-it('opens My Day once onboarding is done, and reaches the remaining routes', async () => {
+it('opens the map home once onboarding is done, and reaches the remaining routes', async () => {
   useAppStore.getState().completeOnboarding();
   await renderRouter('./app', { initialUrl: '/' });
   expect(
     await screen.findByRole('header', { name: 'My Day' }),
   ).toBeOnTheScreen();
 
-  await testRouter.push('/you');
+  await fireEvent.press(screen.getByRole('tab', { name: 'You' }));
   expect(await screen.findByRole('header', { name: 'You' })).toBeOnTheScreen();
 
   await testRouter.push('/shop/placeholder');

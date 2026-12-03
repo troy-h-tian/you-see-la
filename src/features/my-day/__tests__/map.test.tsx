@@ -6,28 +6,6 @@ import { DEMO_ORIGIN, resetDemoSession } from '@/location/session';
 import { useAppStore } from '@/state/store';
 import { unlabeledPressables } from '../../../../tests/a11y';
 
-jest.mock('react-native-maps', () => {
-  const React = jest.requireActual('react');
-  const { View } = jest.requireActual('react-native');
-  type MockProps = Record<string, unknown> & { children?: unknown };
-  const MapView = ({ children, accessibilityLabel }: MockProps) =>
-    React.createElement(View, { testID: 'map', accessibilityLabel }, children);
-  const Marker = ({
-    children,
-    identifier,
-    accessibilityLabel,
-    onPress,
-  }: MockProps) =>
-    React.createElement(
-      View,
-      { testID: `marker-${identifier}`, accessibilityLabel, onPress },
-      children,
-    );
-  const Polyline = ({ coordinates, lineDashPattern }: MockProps) =>
-    React.createElement(View, { testID: 'leg', coordinates, lineDashPattern });
-  return { __esModule: true, default: MapView, Marker, Polyline };
-});
-
 let mockShops: Shop[] = [];
 
 jest.mock('@/data/repository', () => {
@@ -97,14 +75,18 @@ beforeEach(() => {
 });
 
 async function openMap() {
-  await renderRouter('./app', { initialUrl: '/map' });
-  await screen.findByTestId('map');
+  await renderRouter('./app', { initialUrl: '/' });
+  await screen.findByTestId('marker-venue');
+  await fireEvent.press(screen.getByRole('tab', { name: 'Stops' }));
 }
+
+const tab = (name: string) => screen.getByRole('tab', { name });
+const handle = () => screen.getByRole('adjustable');
 
 const plannedIds = () =>
   useAppStore.getState().plan?.stops.map((stop) => stop.shopId);
 
-describe('Map', () => {
+describe('Home map and sheet', () => {
   it('marks the start, the venue and each suggestion', async () => {
     await openMap();
     expect(screen.getByTestId('marker-start')).toBeOnTheScreen();
@@ -179,6 +161,52 @@ describe('Map', () => {
     );
     expect(plannedIds()).toEqual(['fixture-vintage']);
     expect(screen.getAllByTestId('leg')).toHaveLength(2);
+  });
+
+  it('starts with the sheet collapsed and nothing selected in the footer', async () => {
+    await renderRouter('./app', { initialUrl: '/' });
+    await screen.findByTestId('marker-venue');
+    for (const name of ['Schedule', 'Stops', 'You'])
+      expect(tab(name)).not.toBeSelected();
+    expect(handle()).toHaveAccessibilityValue({ text: 'Closed' });
+  });
+
+  it('opens a panel from the footer and closes it with a second tap', async () => {
+    await openMap();
+    expect(tab('Stops')).toBeSelected();
+    expect(handle()).toHaveAccessibilityValue({ text: 'Half open' });
+    expect(handle()).toHaveProp('accessibilityLabel', 'Stops sheet');
+    expect(screen.getByRole('header', { name: 'Stops' })).toBeOnTheScreen();
+    await fireEvent.press(tab('Stops'));
+    expect(tab('Stops')).not.toBeSelected();
+    expect(handle()).toHaveAccessibilityValue({ text: 'Closed' });
+  });
+
+  it('raises and lowers the sheet from the handle', async () => {
+    await openMap();
+    await fireEvent(handle(), 'accessibilityAction', {
+      nativeEvent: { actionName: 'increment' },
+    });
+    expect(handle()).toHaveAccessibilityValue({ text: 'Open' });
+    await fireEvent(handle(), 'accessibilityAction', {
+      nativeEvent: { actionName: 'decrement' },
+    });
+    await fireEvent(handle(), 'accessibilityAction', {
+      nativeEvent: { actionName: 'decrement' },
+    });
+    expect(handle()).toHaveAccessibilityValue({ text: 'Closed' });
+  });
+
+  it('opens Stops on the shop when its pin is tapped', async () => {
+    await renderRouter('./app', { initialUrl: '/' });
+    await screen.findByTestId('marker-venue');
+    await fireEvent.press(
+      screen.getByTestId('marker-suggestion-fixture-coffee'),
+    );
+    expect(tab('Stops')).toBeSelected();
+    expect(
+      screen.getByRole('header', { name: 'Fixture Unknown Hours Coffee' }),
+    ).toBeOnTheScreen();
   });
 
   it('labels every pressable', async () => {
