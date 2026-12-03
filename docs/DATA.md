@@ -125,7 +125,7 @@ A shop photo is allowed only when the owner provided it or the team took it with
 
 - `src/data/interests.json`: 16 interests in three groups, food, shopping and experiences, chosen to match what the corridor's OpenStreetMap tags can support. Each has English and Spanish names and a Feather icon name.
 - `src/data/venues.json`: SoFi Stadium and the Kia Forum. Checked against their OpenStreetMap ways on 2026-11-28 (SoFi Stadium 22 m from the way's center, Kia Forum 11 m). The K Line stations in `src/location/areas.ts` use their OpenStreetMap station nodes, checked the same day.
-- `src/data/events.json`: one demo event, the first night of swimming finals at SoFi Stadium (called "2028 Stadium" during the Games) on July 22, 2028 at 6 p.m. Checked on 2026-11-28 against the official LA28 competition schedule by event (la28.org, the PDF uploaded 12 November 2025): session SWM02, Saturday July 22, Final, 18:00 to 20:00 at 2028 Stadium, Inglewood.
+- `src/data/events.json`: eight demo events at SoFi Stadium (called "2028 Stadium" during the Games). The Opening Ceremony on July 14, 2028 at 17:00, and seven swimming sessions: SWM01 (heats, July 22, 9:30), SWM02 (finals, July 22, 18:00), SWM04 (July 23, 18:00), SWM06 (July 24, 18:00), SWM10 (July 26, 18:00), SWM16 (July 29, 18:00) and SWM17 (July 30, 15:00). SWM02 was checked on 2026-11-28 and the rest on 2026-12-02 against the official LA28 competition schedule (la28.org, by event, uploaded 12 November 2025, and by session, version 4.0). The demo walk uses SWM02.
 
 ## What `npm run data:check` checks
 

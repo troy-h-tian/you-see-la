@@ -30,7 +30,7 @@ export function WelcomeScreen() {
             onPress={() => {
               if (isDemoBuild) {
                 startDemoWalk();
-                router.push('/(onboarding)/nearby');
+                router.push('/(onboarding)/tickets');
               } else {
                 router.push('/(onboarding)/location');
               }

@@ -1,63 +1,30 @@
-import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Button, Icon, RouteStep, Screen, Text } from '@/design/components';
+import { Icon, RouteStep, Text } from '@/design/components';
 import { borderWidth, color, radius, size, space } from '@/design/tokens';
 import { planConfig } from '@/domain/detour';
 import type { Shop } from '@/domain/types';
-import { trackRecommended } from '@/analytics/client';
 import { formatTime, localized } from '@/i18n/format';
 import { selectLocale, useAppStore } from '@/state/store';
 import { DemoTitle } from '@/features/demo/DemoTitle';
 import { StopControls } from './StopControls';
 import { SuggestionCard } from './SuggestionCard';
 import type { TimelineEntry } from './timeline';
-import { useMyDay, type DayView } from './useMyDay';
-import { usePlanActions } from './usePlanActions';
+import type { DayView } from './useMyDay';
+import type { usePlanActions } from './usePlanActions';
 
-export function MyDayScreen() {
-  const { t } = useTranslation();
-  const state = useMyDay();
-  const view = state.status === 'ready' ? state.view : null;
-  const actions = usePlanActions(view);
-  // Shop ids never contain a comma, so the joined list is a stable key.
-  const suggested =
-    view?.suggestions.map((stop) => stop.shop.id).join(',') ?? '';
-  useEffect(() => {
-    if (suggested) trackRecommended(suggested.split(','));
-  }, [suggested]);
-
-  if (state.status === 'loading' || state.status === 'error') {
-    return (
-      <Screen edges={['top']}>
-        <DemoTitle>{t('myDay.title')}</DemoTitle>
-        <Text variant="body" color="textMuted">
-          {state.status === 'loading' ? t('common.loading') : t('common.error')}
-        </Text>
-      </Screen>
-    );
-  }
-  if (state.status === 'no-event') {
-    return (
-      <Screen edges={['top']}>
-        <DemoTitle>{t('myDay.title')}</DemoTitle>
-        <Text variant="body">{t('myDay.noEvent')}</Text>
-      </Screen>
-    );
-  }
-  return <DayContent view={state.view} actions={actions} />;
-}
-
-function DayContent({
+/** The Schedule sheet: when to leave, the route to the event, and shops on the way. */
+export function SchedulePanel({
   view,
   actions,
+  onOpen: open,
 }: {
   view: DayView;
   actions: ReturnType<typeof usePlanActions>;
+  onOpen: (shop: Shop) => void;
 }) {
   const { t } = useTranslation();
-  const router = useRouter();
   const locale = useAppStore(selectLocale);
   const [showTimeline, setShowTimeline] = useState(false);
   const late = view.timeline.some(
@@ -72,11 +39,8 @@ function DayContent({
   const timelineLabel = t(
     showTimeline ? 'myDay.hideTimeline' : 'myDay.showTimeline',
   );
-  const open = (shop: Shop) =>
-    router.push({ pathname: '/shop/[id]', params: { id: shop.id } });
-
   return (
-    <Screen edges={['top']}>
+    <>
       <View style={styles.header}>
         <DemoTitle>{t('myDay.title')}</DemoTitle>
         <Text variant="body" color="textMuted">
@@ -130,14 +94,6 @@ function DayContent({
             />
             <Text variant="label">{timelineLabel}</Text>
           </Pressable>
-          {view.stops.length ? (
-            <Button
-              variant="quiet"
-              icon="map"
-              label={t('myDay.viewMap')}
-              onPress={() => router.navigate('/(tabs)/map')}
-            />
-          ) : null}
         </View>
       </View>
 
@@ -170,7 +126,7 @@ function DayContent({
           {t('common.dataCredit')}
         </Text>
       </View>
-    </Screen>
+    </>
   );
 }
 

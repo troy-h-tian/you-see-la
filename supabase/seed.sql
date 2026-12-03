@@ -6,7 +6,14 @@ insert into public.venues (id, name, lat, lng) values
   ('kia-forum', 'Kia Forum', 33.9583, -118.3419)
 on conflict (id) do update set name = excluded.name, lat = excluded.lat, lng = excluded.lng;
 insert into public.events (id, name, venue_id, starts_at, is_demo) values
-  ('swimming-finals-2028-07-22', '{"en":"Swimming finals, day 1","es":"Natación, finales del día 1"}'::jsonb, 'sofi-stadium', '2028-07-22T18:00:00-07:00'::timestamptz, true)
+  ('opening-ceremony-2028-07-14', '{"en":"Opening Ceremony","es":"Ceremonia de apertura"}'::jsonb, 'sofi-stadium', '2028-07-14T17:00:00-07:00'::timestamptz, true),
+  ('swimming-heats-2028-07-22', '{"en":"Swimming heats, day 1","es":"Natación, eliminatorias del día 1"}'::jsonb, 'sofi-stadium', '2028-07-22T09:30:00-07:00'::timestamptz, true),
+  ('swimming-finals-2028-07-22', '{"en":"Swimming finals, day 1","es":"Natación, finales del día 1"}'::jsonb, 'sofi-stadium', '2028-07-22T18:00:00-07:00'::timestamptz, true),
+  ('swimming-finals-2028-07-23', '{"en":"Swimming finals, day 2","es":"Natación, finales del día 2"}'::jsonb, 'sofi-stadium', '2028-07-23T18:00:00-07:00'::timestamptz, true),
+  ('swimming-finals-2028-07-24', '{"en":"Swimming finals, day 3","es":"Natación, finales del día 3"}'::jsonb, 'sofi-stadium', '2028-07-24T18:00:00-07:00'::timestamptz, true),
+  ('swimming-finals-2028-07-26', '{"en":"Swimming finals, day 5","es":"Natación, finales del día 5"}'::jsonb, 'sofi-stadium', '2028-07-26T18:00:00-07:00'::timestamptz, true),
+  ('swimming-finals-2028-07-29', '{"en":"Swimming finals, day 8","es":"Natación, finales del día 8"}'::jsonb, 'sofi-stadium', '2028-07-29T18:00:00-07:00'::timestamptz, true),
+  ('swimming-finals-2028-07-30', '{"en":"Swimming finals, last day","es":"Natación, finales del último día"}'::jsonb, 'sofi-stadium', '2028-07-30T15:00:00-07:00'::timestamptz, true)
 on conflict (id) do update set name = excluded.name, venue_id = excluded.venue_id, starts_at = excluded.starts_at, is_demo = excluded.is_demo;
 update public.ranking_weights set quality_tag = 0.5, boost_weight = 0.4;
 select public.import_shop('{"id":"1st-wok-n1957070761","name":"1st Wok","neighborhood":"Westchester","address":"5565 West Manchester Avenue","location":{"lat":33.96036,"lng":-118.378225},"category":"local-eats","interests":["local-eats"],"tags":[],"priceLevel":null,"hours":null,"ownersPick":null,"languagesSpoken":[],"website":null,"photo":null,"source":{"osmId":"node/1957070761","retrievedOn":"2026-11-28"},"reviewed":{"by":"auto-pipeline","on":"2026-11-28"},"communityBoost":0.6}'::jsonb, 'seed');

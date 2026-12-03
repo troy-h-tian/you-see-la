@@ -54,19 +54,8 @@
     "blocked": "La ubicación está desactivada para esta app. Puedes activarla en Ajustes o elegir la estación más cercana.",
     "pickFirst": "Elige una estación para continuar."
   },
-  "nearby": {
-    "title": "LA28 está pasando cerca de ti",
-    "body": "SoFi Stadium y el Kia Forum están cerca del extremo sur de la línea K. Crenshaw, Leimert Park e Inglewood quedan de camino.",
-    "plan": "Dinos a qué eventos vas y qué te gusta, y te sugerimos comercios que puedes visitar antes de tomar tu asiento.",
-    "nearestVenue": "{{venue}} está a {{distance}} km de ti",
-    "shopCount_one": "{{count}} comercio local en el corredor",
-    "shopCount_many": "{{count}} comercios locales en el corredor",
-    "shopCount_other": "{{count}} comercios locales en el corredor",
-    "noShops": "La lista de comercios del corredor todavía no está cargada."
-  },
   "tickets": {
     "title": "Agrega tus boletos",
-    "body": "Elige los eventos a los que vas. Es una lista de demostración, no venta de boletos real.",
     "eventAt": "{{venue}}, {{time}}",
     "empty": "No hay eventos de demostración por ahora.",
     "selected_one": "{{count}} evento agregado",
@@ -120,8 +109,7 @@
     "forEvent": "{{event}} en {{venue}}",
     "noMatches": "No hay paradas que encajen con tus intereses y el horario del evento.",
     "showTimeline": "Ver horarios",
-    "hideTimeline": "Ocultar horarios",
-    "viewMap": "Ver mapa"
+    "hideTimeline": "Ocultar horarios"
   },
   "map": {
     "title": "Mapa",
@@ -257,5 +245,17 @@
     "title": "Algo salió mal",
     "body": "La app tuvo un problema que no pudo resolver sola. Tu plan sigue aquí.",
     "retry": "Intentar de nuevo"
+  },
+  "nav": {
+    "schedule": "Horario",
+    "stops": "Paradas"
+  },
+  "sheet": {
+    "a11y": "Panel de {{title}}",
+    "collapsed": "Cerrado",
+    "half": "Medio abierto",
+    "full": "Abierto",
+    "expand": "Subir",
+    "collapse": "Bajar"
   }
 }

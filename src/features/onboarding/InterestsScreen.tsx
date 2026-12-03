@@ -64,7 +64,7 @@ export function InterestsScreen({ editor }: { editor?: InterestEditor } = {}) {
       state.startPlan(firstEvent, appLocation.current());
     state.completeOnboarding();
     // Replace, not push, so Back from My Day can't return to onboarding.
-    router.replace('/(tabs)');
+    router.replace('/(home)');
   };
 
   return (

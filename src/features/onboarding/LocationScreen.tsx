@@ -32,7 +32,7 @@ export function LocationScreen({
   const router = useRouter();
   const [step, setStep] = useState<Step>({ kind: 'ask', asking: false });
   const [areaId, setAreaId] = useState<string | null>(null);
-  const next = () => router.push('/(onboarding)/nearby');
+  const next = () => router.push('/(onboarding)/tickets');
 
   const allow = async () => {
     setStep({ kind: 'ask', asking: true });

@@ -126,6 +126,15 @@ export const size = {
   mapMarker: 32,
 } as const;
 
+/** Snap points of the sheet over the home map, measured up from the footer. */
+export const sheet = {
+  /** Dragged all the way down: only the handle shows. */
+  collapsed: size.touchTarget,
+  half: '50%',
+  handleWidth: 36,
+  handleHeight: 4,
+} as const;
+
 /** System font scale at which rows stack their content vertically. */
 export const largeFontScale = 1.5;
 

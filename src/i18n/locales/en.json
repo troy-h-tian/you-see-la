@@ -53,18 +53,8 @@
     "blocked": "Location is off for this app. You can turn it on in Settings, or pick the station nearest you.",
     "pickFirst": "Pick a station to continue."
   },
-  "nearby": {
-    "title": "LA28 is happening near you",
-    "body": "SoFi Stadium and the Kia Forum sit near the south end of the K Line. Crenshaw, Leimert Park and Inglewood are on the way.",
-    "plan": "Tell us your events and what you like, and we'll suggest shops you can visit before you need to be in your seat.",
-    "nearestVenue": "{{venue}} is {{distance}} km from you",
-    "shopCount_one": "{{count}} local shop on the corridor",
-    "shopCount_other": "{{count}} local shops on the corridor",
-    "noShops": "The shop list for the corridor isn't loaded yet."
-  },
   "tickets": {
     "title": "Add your event tickets",
-    "body": "Pick the events you're going to. This is a demo list, not real ticketing.",
     "eventAt": "{{venue}}, {{time}}",
     "empty": "No demo events right now.",
     "selected_one": "{{count}} event added",
@@ -114,8 +104,7 @@
     "forEvent": "{{event}} at {{venue}}",
     "noMatches": "No stops match your interests and fit before the event.",
     "showTimeline": "Show timeline",
-    "hideTimeline": "Hide timeline",
-    "viewMap": "View map"
+    "hideTimeline": "Hide timeline"
   },
   "map": {
     "title": "Map",
@@ -249,5 +238,17 @@
     "title": "Something went wrong",
     "body": "The app hit a problem it couldn't fix on its own. Your plan is still here.",
     "retry": "Try again"
+  },
+  "nav": {
+    "schedule": "Schedule",
+    "stops": "Stops"
+  },
+  "sheet": {
+    "a11y": "{{title}} sheet",
+    "collapsed": "Closed",
+    "half": "Half open",
+    "full": "Open",
+    "expand": "Raise",
+    "collapse": "Lower"
   }
 }

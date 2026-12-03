@@ -16,13 +16,12 @@ A Maestro flow wasn't added: Maestro drives a simulator or a USB phone, and the 
 | ---- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | --- | ------- |
 | 1.1  | Open the app                                                                       | Welcome, with English and Español. No sign-in.                                                           | ☐   | ☐       |
 | 1.2  | Tap **Español**, then **English**                                                  | Every word on the screen switches at once, both ways.                                                    | ☐   | ☐       |
-| 1.3  | **Get started**, then **Use the demo walk**                                        | LA28 is happening near you: nearest venue with its distance, and the shop count.                         | ☐   | ☐       |
+| 1.3  | **Get started**, then **Use the demo walk**                                        | Tickets. Continue is disabled, and the reason shows above it.                                            | ☐   | ☐       |
 | 1.4  | **Back**, then **Get started** again                                               | Back returns to Welcome.                                                                                 | ☐   | ☐       |
-| 1.5  | **Continue**                                                                       | Tickets. Continue is disabled, and the reason shows above it.                                            | ☐   | ☐       |
-| 1.6  | Pick **Swimming finals, day 1**, **Continue**                                      | Interests, with "0 picked".                                                                              | ☐   | ☐       |
-| 1.7  | Pick five interests, then try a sixth                                              | The sixth won't select, and the limit note shows.                                                        | ☐   | ☐       |
-| 1.8  | Unpick down to the interest the demo controls name, plus one more. **Show my day** | My Day: now, leave by, arrive by, event start, and suggestions with reasons.                             | ☐   | ☐       |
-| 1.9  | Swipe back, or press Android Back                                                  | Stays in the app's tabs. Onboarding never comes back.                                                    | ☐   | ☐       |
+| 1.5  | Pick **Swimming finals, day 1**, **Continue**                                      | Interests, with "0 picked".                                                                              | ☐   | ☐       |
+| 1.6  | Pick five interests, then try a sixth                                              | The sixth won't select, and the limit note shows.                                                        | ☐   | ☐       |
+| 1.7  | Unpick down to the interest the demo controls name, plus one more. **Show my day** | My Day: now, leave by, arrive by, event start, and suggestions with reasons.                             | ☐   | ☐       |
+| 1.8  | Swipe back, or press Android Back                                                  | Stays in the app's tabs. Onboarding never comes back.                                                    | ☐   | ☐       |
 | 1.10 | **Add stop** on a suggestion                                                       | The stop appears and leave-by moves earlier. No bar or message shows.                                    | ☐   | ☐       |
 | 1.11 | **Remove** on the stop you just added                                              | The plan is exactly as before.                                                                           | ☐   | ☐       |
 | 1.12 | Add two stops, then **Earlier**, **Later** and **Remove**                          | Order and leave-by update each time.                                                                     | ☐   | ☐       |
@@ -71,7 +70,7 @@ Run these on a phone outside the demo walk, after **Get started**.
 
 | #   | Step                                                                  | Expected                                                                                              | iOS | Android |
 | --- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --- | ------- |
-| 4.1 | **Use my location**, then **Allow** on the phone's prompt             | LA28 is happening near you, with the venue nearest where you stand.                                   | ☐   | ☐       |
+| 4.1 | **Use my location**, then **Allow** on the phone's prompt             | Tickets, with the event list.                                                                         | ☐   | ☐       |
 | 4.2 | Reset, **Use my location**, then **Don't allow**                      | The station list, with "No problem. Pick the station nearest you instead." Continue waits for a pick. | ☐   | ☐       |
 | 4.3 | Pick a station, finish onboarding                                     | My Day and Map work from that station. The app never asks for location again in this session.         | ☐   | ☐       |
 | 4.4 | Turn location off for Expo Go in Settings, reset, **Use my location** | The station list says location is off and how to turn it on.                                          | ☐   | ☐       |

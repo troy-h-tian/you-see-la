@@ -6,6 +6,11 @@ import { DEMO_ORIGIN, resetDemoSession } from '@/location/session';
 import { useAppStore } from '@/state/store';
 import { unlabeledPressables } from '../../../../tests/a11y';
 
+async function openYou() {
+  await renderRouter('./app', { initialUrl: '/' });
+  await fireEvent.press(await screen.findByRole('tab', { name: 'You' }));
+}
+
 jest.mock('@/data/repository', () => {
   const actual = jest.requireActual('@/data/repository');
   const schema = jest.requireActual('@/data/schema');
@@ -39,7 +44,7 @@ afterEach(async () => {
 });
 
 it('shows the picked tickets and interests', async () => {
-  await renderRouter('./app', { initialUrl: '/you' });
+  await openYou();
   expect(
     await screen.findByText('Fixture demo event, afternoon'),
   ).toBeOnTheScreen();
@@ -51,12 +56,12 @@ it('shows the picked tickets and interests', async () => {
 
 it('says so when no ticket is picked', async () => {
   useAppStore.getState().toggleEvent('fixture-demo-afternoon');
-  await renderRouter('./app', { initialUrl: '/you' });
+  await openYou();
   expect(await screen.findByText('No tickets added')).toBeOnTheScreen();
 });
 
 it('switches the language from the You tab', async () => {
-  await renderRouter('./app', { initialUrl: '/you' });
+  await openYou();
   await fireEvent.press(
     await screen.findByRole('checkbox', { name: 'Español' }),
   );
@@ -66,7 +71,7 @@ it('switches the language from the You tab', async () => {
 
 it('starts over only after the visitor confirms', async () => {
   const alert = jest.spyOn(Alert, 'alert');
-  await renderRouter('./app', { initialUrl: '/you' });
+  await openYou();
   await fireEvent.press(
     await screen.findByRole('button', { name: 'Start over' }),
   );
@@ -88,7 +93,7 @@ it('holds its layout at the largest text size', async () => {
     screen: { ...initialScreen, fontScale: 3.1 },
   });
   const error = jest.spyOn(console, 'error').mockImplementation(() => {});
-  await renderRouter('./app', { initialUrl: '/you' });
+  await openYou();
   expect(
     await screen.findByRole('button', { name: 'Start over' }),
   ).toBeOnTheScreen();
@@ -96,7 +101,7 @@ it('holds its layout at the largest text size', async () => {
 });
 
 it('edits interests as a draft and applies only the saved choices', async () => {
-  await renderRouter('./app', { initialUrl: '/you' });
+  await openYou();
   const edit = () =>
     fireEvent.press(screen.getByRole('button', { name: 'Edit interests' }));
   await edit();
@@ -129,7 +134,7 @@ it('clears the route when the last ticket is removed and creates a fresh route w
     },
     DEMO_ORIGIN,
   );
-  await renderRouter('./app', { initialUrl: '/you' });
+  await openYou();
   const edit = () =>
     fireEvent.press(screen.getByRole('button', { name: 'Edit tickets' }));
   const select = async () =>

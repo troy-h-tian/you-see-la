@@ -5,6 +5,11 @@ import { DEMO_ORIGIN, resetDemoSession } from '@/location/session';
 import { useAppStore } from '@/state/store';
 import { unlabeledPressables } from '../../../../tests/a11y';
 
+async function openYou() {
+  await renderRouter('./app', { initialUrl: '/' });
+  await fireEvent.press(await screen.findByRole('tab', { name: 'You' }));
+}
+
 beforeEach(() => {
   const store = useAppStore.getState();
   store.reset();
@@ -18,7 +23,7 @@ afterEach(async () => {
 });
 
 it('opens from the You tab and covers location, check-ins, counts and keeping', async () => {
-  await renderRouter('./app', { initialUrl: '/you' });
+  await openYou();
   await fireEvent.press(
     await screen.findByRole('button', { name: /^Privacy/ }),
   );

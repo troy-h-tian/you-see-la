@@ -61,18 +61,6 @@ describe('Welcome', () => {
   });
 });
 
-describe('LA28 near you', () => {
-  it('shows the nearest venue and counts shops from the data', async () => {
-    await renderRouter('./app', { initialUrl: '/nearby' });
-    expect(
-      await screen.findByText('Kia Forum is 7.1 km from you'),
-    ).toBeOnTheScreen();
-    expect(
-      await screen.findByText('6 local shops on the corridor'),
-    ).toBeOnTheScreen();
-  });
-});
-
 describe('Tickets', () => {
   it('keeps Continue disabled, with a reason, until an event is picked', async () => {
     await renderRouter('./app', { initialUrl: '/tickets' });
@@ -171,7 +159,7 @@ describe('the whole flow', () => {
 });
 
 describe('accessibility', () => {
-  it.each(['/', '/location', '/nearby', '/tickets', '/interests'])(
+  it.each(['/', '/location', '/tickets', '/interests'])(
     'labels every pressable on %s',
     async (url) => {
       await renderRouter('./app', { initialUrl: url });
@@ -180,7 +168,7 @@ describe('accessibility', () => {
     },
   );
 
-  it.each(['/', '/location', '/nearby', '/tickets', '/interests'])(
+  it.each(['/', '/location', '/tickets', '/interests'])(
     'renders %s at the largest text size',
     async (url) => {
       Dimensions.set({
