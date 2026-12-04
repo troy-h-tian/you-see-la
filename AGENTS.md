@@ -4,14 +4,17 @@ Read docs/PRODUCT.md and docs/CONVENTIONS.md before changing anything. If a task
 
 ## How we work
 - Work autonomously. Never stop to ask questions or wait for approval. When something is unclear, choose what best fits PRODUCT.md and this file, and log it with a one-line reason under "Decisions I made" in the PR.
-- One prompt = one branch = one PR, merged by you through the Git workflow below. Stay inside the files the task lists; if you truly must touch another file, keep the change minimal and list it in the PR.
+- Work on the current branch by default. Create a task branch or PR only when the user asks for one. Stay inside the files the task lists; if you truly must touch another file, keep the change minimal and mention it when reporting the work.
 - Small commits whose messages say why.
 - Run `npm run check` before saying you're done, and paste the output. Never say a check passed without running it.
 - Add a dependency only when it clearly earns its place, and give a one-line reason for it in the PR.
 - Zero budget: only free tools and free tiers. Never add a service, API or package that needs a credit card, a paid plan or paid API usage. If you're unsure whether something is free, don't use it.
 - The app must keep running in Expo Go. Don't add native modules Expo Go doesn't include.
 
-## Git workflow (every prompt; never skip a step)
+## Git workflow
+For local work, stay on the current branch and run `npm run check` before reporting completion. Use the publishing workflow below only when requested.
+
+### Task branches and PRs
 Start: `npm run task:start -- <P#> <branch> --needs <P#,...>`
 1. Stop if the working tree has uncommitted or untracked changes.
 2. `git fetch origin --prune`, check out main, `git pull --ff-only origin main`. If it can't fast-forward, stop: never reset, rebase or force main.
