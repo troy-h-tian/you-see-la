@@ -88,6 +88,7 @@ const plannedIds = () =>
   useAppStore.getState().plan?.stops.map((stop) => stop.shopId);
 
 describe('Home map and sheet', () => {
+  // The first render loads the Expo route tree with a cold Jest transform cache.
   it('marks the start, the venue and each suggestion', async () => {
     await openMap();
     expect(screen.getByTestId('marker-start')).toBeOnTheScreen();
@@ -97,7 +98,7 @@ describe('Home map and sheet', () => {
         screen.getByTestId(`marker-suggestion-${shop.id}`),
       ).toBeOnTheScreen();
     expect(screen.getAllByTestId('leg')).toHaveLength(1);
-  });
+  }, 30_000);
 
   it('adds a stop from a marker callout, numbered, with a dashed leg each side', async () => {
     await openMap();
@@ -114,9 +115,9 @@ describe('Home map and sheet', () => {
     const legs = screen.getAllByTestId('leg');
     expect(legs).toHaveLength(2);
     for (const leg of legs) expect(leg.props.lineDashPattern).toHaveLength(2);
-    expect(screen.getByTestId('marker-stop-fixture-records')).toHaveTextContent(
-      '1',
-    );
+    expect(
+      within(screen.getByTestId('marker-stop-fixture-records')).getByText('1'),
+    ).toBeOnTheScreen();
   });
 
   it('shows a shop photo, credits it on selection, and keeps its stop number', async () => {
@@ -145,21 +146,46 @@ describe('Home map and sheet', () => {
       );
       const noPhoto = screen.getByTestId('marker-suggestion-fixture-coffee');
       expect(within(noPhoto).queryByTestId('shop-marker-photo')).toBeNull();
+      expect(
+        within(noPhoto).getByTestId('shop-marker-icon-coffee'),
+      ).toBeOnTheScreen();
+
+      const photoRow = screen.getByRole('button', {
+        name: 'Open Fixture Records Co.',
+      });
+      const rowPhoto = within(photoRow).getByTestId('shop-photo');
+      expect(rowPhoto).toHaveProp('source', {
+        uri: `${url}/storage/v1/object/public/${path}`,
+      });
+      expect(
+        within(photoRow).getByText(`Photo: ${photoShop.name}`),
+      ).toBeOnTheScreen();
+      await fireEvent(rowPhoto, 'error');
+      expect(within(photoRow).queryByTestId('shop-photo')).toBeNull();
+      expect(
+        within(photoRow).getByRole('image', { name: photoShop.name }),
+      ).toBeOnTheScreen();
 
       await fireEvent.press(suggestion);
+      expect(screen.getByTestId('shop-photo')).toHaveProp('source', {
+        uri: `${url}/storage/v1/object/public/${path}`,
+      });
       expect(screen.getByText(`Photo: ${photoShop.name}`)).toBeOnTheScreen();
       await fireEvent.press(
         screen.getByRole('button', { name: 'Add to route' }),
       );
 
       const planned = screen.getByTestId('marker-stop-fixture-records');
-      expect(planned).toHaveTextContent('1');
+      expect(within(planned).getByText('1')).toBeOnTheScreen();
       await fireEvent(
         within(planned).getByTestId('shop-marker-photo'),
         'error',
       );
       expect(within(planned).queryByTestId('shop-marker-photo')).toBeNull();
-      expect(planned).toHaveTextContent('1');
+      expect(
+        within(planned).getByTestId('shop-marker-icon-disc'),
+      ).toBeOnTheScreen();
+      expect(within(planned).getByText('1')).toBeOnTheScreen();
     } finally {
       config.mockRestore();
     }

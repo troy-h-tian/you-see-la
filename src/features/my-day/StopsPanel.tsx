@@ -1,11 +1,18 @@
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Button, Divider, ListRow, Text } from '@/design/components';
-import { borderWidth, color, space } from '@/design/tokens';
-import type { Shop } from '@/domain/types';
+import {
+  Button,
+  Divider,
+  ListRow,
+  PhotoOrPlaceholder,
+  Text,
+} from '@/design/components';
+import { borderWidth, color, size, space } from '@/design/tokens';
+import type { Interest, Shop } from '@/domain/types';
 import { useShopImage } from '@/features/shop/useShopImage';
 import { formatTime } from '@/i18n/format';
 import { selectLocale, useAppStore } from '@/state/store';
+import { interestIcon } from './icons';
 import { StopControls } from './StopControls';
 import type { DayView } from './useMyDay';
 import type { usePlanActions } from './usePlanActions';
@@ -33,7 +40,6 @@ export function StopsPanel({
 }) {
   const { t } = useTranslation();
   const locale = useAppStore(selectLocale);
-  const selectedImage = useShopImage(selection);
   const late = view.timeline.some(
     (entry) => entry.kind === 'leave' && entry.late,
   );
@@ -63,12 +69,12 @@ export function StopsPanel({
 
       {selection ? (
         <View style={[styles.callout, styles.selection]}>
-          <Text variant="heading">{selection.name}</Text>
-          {selectedImage ? (
-            <Text variant="caption" color="textMuted">
-              {selectedImage.credit}
-            </Text>
-          ) : null}
+          <View style={styles.selectionHeader}>
+            <ShopArtwork shop={selection} interests={view.interests} />
+            <View style={styles.selectionTitle}>
+              <Text variant="heading">{selection.name}</Text>
+            </View>
+          </View>
           {selectedPlanned ? null : (
             <Button
               label={t('map.addToRoute')}
@@ -96,6 +102,7 @@ export function StopsPanel({
               <ListRow
                 title={shop.name}
                 subtitle={t('map.stop', { number: index + 1 })}
+                leading={<ShopArtwork shop={shop} interests={view.interests} />}
                 onPress={() => onOpen(shop)}
                 accessibilityLabel={t('myDay.openShop', { shop: shop.name })}
               />
@@ -130,6 +137,9 @@ export function StopsPanel({
                 <ListRow
                   title={stop.shop.name}
                   subtitle={t('myDay.detour', { count: stop.detourMinutes })}
+                  leading={
+                    <ShopArtwork shop={stop.shop} interests={view.interests} />
+                  }
                   onPress={() => onOpen(stop.shop)}
                   accessibilityLabel={t('myDay.openShop', {
                     shop: stop.shop.name,
@@ -157,6 +167,26 @@ export function StopsPanel({
   );
 }
 
+function ShopArtwork({
+  shop,
+  interests,
+}: {
+  shop: Shop;
+  interests: readonly Interest[];
+}) {
+  const image = useShopImage(shop);
+  return (
+    <View style={styles.thumbnail}>
+      <PhotoOrPlaceholder
+        compact
+        image={image}
+        icon={interestIcon(interests, shop.category)}
+        accessibilityLabel={shop.name}
+      />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   list: { gap: space.md },
   callout: { gap: space.sm },
@@ -166,6 +196,13 @@ const styles = StyleSheet.create({
     borderColor: color.text,
     borderWidth: borderWidth.rule,
   },
+  selectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+  },
+  selectionTitle: { flex: 1 },
+  thumbnail: { width: size.shopThumbnailWidth },
   stop: { gap: space.xs },
   suggestion: {
     flexDirection: 'row',

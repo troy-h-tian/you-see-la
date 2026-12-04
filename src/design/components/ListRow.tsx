@@ -8,6 +8,7 @@ export interface ListRowProps {
   title: string;
   subtitle?: string;
   icon?: IconName;
+  leading?: ReactNode;
   /** Short value on the trailing side, such as "about 6 min". */
   detail?: string;
   /** A trailing control, such as a Button. Not combined with onPress. */
@@ -21,6 +22,7 @@ export function ListRow({
   title,
   subtitle,
   icon,
+  leading,
   detail,
   accessory,
   onPress,
@@ -30,7 +32,7 @@ export function ListRow({
   const stacked = fontScale >= largeFontScale;
   const content = (
     <View style={[styles.row, stacked && styles.stacked]}>
-      {icon ? <Icon name={icon} color="textMuted" /> : null}
+      {leading ?? (icon ? <Icon name={icon} color="textMuted" /> : null)}
       <View style={styles.body}>
         <Text variant="label">{title}</Text>
         {subtitle ? (

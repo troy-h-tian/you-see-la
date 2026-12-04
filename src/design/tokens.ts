@@ -118,6 +118,7 @@ export const size = {
   photoAspect: 4 / 3,
   editorialPhotoAspect: 2,
   shopPlate: 104,
+  shopThumbnailWidth: 72,
   tabGlyphWidth: 56,
   /** Width of the time column on the My Day route. */
   timeColumn: 72,
