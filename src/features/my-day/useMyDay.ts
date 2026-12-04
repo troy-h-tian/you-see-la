@@ -2,6 +2,7 @@
 import { useMemo } from 'react';
 import {
   eventRepository,
+  interestRepository,
   shopRepository,
   venueRepository,
 } from '@/data/repository';
@@ -10,6 +11,7 @@ import { leaveBy } from '@/domain/detour';
 import { openStatusAt } from '@/domain/hours';
 import { rankStops } from '@/domain/ranking';
 import type {
+  Interest,
   LA28Event,
   LatLng,
   RecommendedStop,
@@ -41,6 +43,7 @@ export interface DayView {
   shopCount: number;
   allShopsClosed: boolean;
   shopsById: ReadonlyMap<string, Shop>;
+  interests: Interest[];
 }
 
 export type MyDayState =
@@ -50,12 +53,13 @@ export type MyDayState =
   | { status: 'ready'; view: DayView };
 
 async function loadAll() {
-  const [shops, events, venues] = await Promise.all([
+  const [shops, events, venues, interests] = await Promise.all([
     shopRepository.getAll(),
     eventRepository.getAll(),
     venueRepository.getAll(),
+    interestRepository.getAll(),
   ]);
-  return { shops, events, venues };
+  return { shops, events, venues, interests };
 }
 
 export function useMyDay(): MyDayState {
@@ -68,7 +72,7 @@ export function useMyDay(): MyDayState {
   return useMemo((): MyDayState => {
     if (loaded.status === 'loading') return { status: 'loading' };
     if (loaded.status === 'error') return { status: 'error' };
-    const { shops, events, venues } = loaded.data;
+    const { shops, events, venues, interests } = loaded.data;
     const eventId = plan?.eventId ?? eventIds[0];
     const event = events.find((candidate) => candidate.id === eventId);
     const venue = venues.find((candidate) => candidate.id === event?.venueId);
@@ -115,6 +119,7 @@ export function useMyDay(): MyDayState {
           shops.length > 0 &&
           shops.every((shop) => openStatusAt(shop.hours, now) === 'closed'),
         shopsById: byId,
+        interests,
       },
     };
   }, [loaded, plan, chosen, eventIds, now]);
