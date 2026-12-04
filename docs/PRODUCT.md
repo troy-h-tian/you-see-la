@@ -11,8 +11,8 @@ The iOS and Android app runs in Expo Go with local JSON, a simulated location an
 1. Welcome and language selection, then where the visitor is starting from.
 2. Add your event tickets from a demo event list.
 3. Pick interests.
-4. Schedule shows the event timeline and suggested stops on the way.
-5. Stops lets the visitor add a stop, from the list or a pin, and updates the route.
+4. Schedule shows the event timeline, including planned stops.
+5. Stops shows suggested shops and lets the visitor add a stop from the list or a pin, updating the route.
 6. Nearby alert signals a shop close to the route. The alert is the app's one confetti moment.
 7. Shop card shows a photo with permission, the owner's pick, price range, hours, and directions when available.
 

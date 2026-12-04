@@ -9,12 +9,11 @@ import { formatTime, localized } from '@/i18n/format';
 import { selectLocale, useAppStore } from '@/state/store';
 import { DemoTitle } from '@/features/demo/DemoTitle';
 import { StopControls } from './StopControls';
-import { SuggestionCard } from './SuggestionCard';
 import type { TimelineEntry } from './timeline';
 import type { DayView } from './useMyDay';
 import type { usePlanActions } from './usePlanActions';
 
-/** The Schedule sheet: when to leave, the route to the event, and shops on the way. */
+/** The Schedule sheet: when to leave and the planned timeline to the event. */
 export function SchedulePanel({
   view,
   actions,
@@ -95,30 +94,6 @@ export function SchedulePanel({
             <Text variant="label">{timelineLabel}</Text>
           </Pressable>
         </View>
-      </View>
-
-      <View style={styles.section}>
-        <Text variant="title">{t('myDay.suggestedTitle')}</Text>
-        {view.suggestions.length === 0 ? (
-          <Text variant="body">
-            {view.shopCount === 0
-              ? t('myDay.noShopData')
-              : view.allShopsClosed
-                ? t('myDay.nothingOpen')
-                : t('myDay.noMatches')}
-          </Text>
-        ) : (
-          view.suggestions.map((stop, index) => (
-            <SuggestionCard
-              key={stop.shop.id}
-              stop={stop}
-              interests={view.interests}
-              featured={index === 0}
-              onAdd={() => actions.add(stop.shop)}
-              onOpen={() => open(stop.shop)}
-            />
-          ))
-        )}
       </View>
 
       <View style={styles.notes}>
@@ -205,7 +180,6 @@ function TimelineRow({
 
 const styles = StyleSheet.create({
   header: { gap: space.xs },
-  section: { gap: space.md },
   ticket: {
     backgroundColor: color.surface,
     borderWidth: borderWidth.hairline,
