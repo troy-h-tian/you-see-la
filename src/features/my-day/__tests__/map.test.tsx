@@ -88,6 +88,7 @@ const plannedIds = () =>
   useAppStore.getState().plan?.stops.map((stop) => stop.shopId);
 
 describe('Home map and sheet', () => {
+  // The first render loads the Expo route tree with a cold Jest transform cache.
   it('marks the start, the venue and each suggestion', async () => {
     await openMap();
     expect(screen.getByTestId('marker-start')).toBeOnTheScreen();
@@ -97,7 +98,7 @@ describe('Home map and sheet', () => {
         screen.getByTestId(`marker-suggestion-${shop.id}`),
       ).toBeOnTheScreen();
     expect(screen.getAllByTestId('leg')).toHaveLength(1);
-  });
+  }, 30_000);
 
   it('adds a stop from a marker callout, numbered, with a dashed leg each side', async () => {
     await openMap();
