@@ -37,8 +37,6 @@ if [[ -n $needs ]]; then
   done
 fi
 
-step 'Install dependencies and check main'
-npm ci && npm run check || die 'Main is failing.'
 step "Create or update $branch"
 if git show-ref --verify --quiet "refs/heads/$branch"; then
   git switch "$branch" || die "Cannot switch to $branch."

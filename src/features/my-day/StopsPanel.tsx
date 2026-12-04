@@ -69,17 +69,22 @@ export function StopsPanel({
 
       {selection ? (
         <View style={[styles.callout, styles.selection]}>
-          <View style={styles.selectionHeader}>
-            <ShopArtwork shop={selection} interests={view.interests} />
-            <View style={styles.selectionTitle}>
-              <Text variant="heading">{selection.name}</Text>
-            </View>
-          </View>
+          <Text variant="heading">{selection.name}</Text>
+          {selectedImage ? (
+            <Text variant="caption" color="textMuted">
+              {selectedImage.credit}
+            </Text>
+          ) : null}
+          {selectedPlanned ? null : (
+            <Button
+              label={t('map.addToRoute')}
+              onPress={() => onAdd(selection)}
+            />
+          )}
           <Button
-            label={selectedPlanned ? t('map.viewShop') : t('map.addToRoute')}
-            onPress={() =>
-              selectedPlanned ? onOpen(selection) : onAdd(selection)
-            }
+            variant={selectedPlanned ? 'primary' : 'secondary'}
+            label={t('map.viewShop')}
+            onPress={() => onOpen(selection)}
           />
           <Button
             variant="quiet"

@@ -274,7 +274,7 @@ describe('Home map and sheet', () => {
     expect(handle()).toHaveAccessibilityValue({ text: 'Closed' });
   });
 
-  it('opens Stops on the shop when its pin is tapped', async () => {
+  it('offers shop details from a suggested pin without adding the stop', async () => {
     await renderRouter('./app', { initialUrl: '/' });
     await screen.findByTestId('marker-venue');
     await fireEvent.press(
@@ -284,6 +284,14 @@ describe('Home map and sheet', () => {
     expect(
       screen.getByRole('header', { name: 'Fixture Unknown Hours Coffee' }),
     ).toBeOnTheScreen();
+
+    expect(
+      screen.getByRole('button', { name: 'Add to route' }),
+    ).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Close' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'View details' }));
+    expect(screen).toHavePathname('/shop/fixture-coffee');
+    expect(plannedIds()).toEqual([]);
   });
 
   it('labels every pressable', async () => {
