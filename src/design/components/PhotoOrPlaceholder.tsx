@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Image,
   StyleSheet,
@@ -21,6 +22,7 @@ export interface PhotoOrPlaceholderProps {
   icon: IconName;
   /** Describes the photo, or names the shop for the placeholder. */
   accessibilityLabel: string;
+  compact?: boolean;
   widePlaceholder?: boolean;
   categoryLabel?: string;
 }
@@ -30,10 +32,14 @@ export function PhotoOrPlaceholder({
   image,
   icon,
   accessibilityLabel,
+  compact = false,
   widePlaceholder = false,
   categoryLabel,
 }: PhotoOrPlaceholderProps) {
-  if (image === null) {
+  const sourceKey = image ? JSON.stringify(image.source) : null;
+  const [failedSource, setFailedSource] = useState<string | null>(null);
+
+  if (image === null || failedSource === sourceKey) {
     return (
       <View
         accessible
@@ -43,9 +49,10 @@ export function PhotoOrPlaceholder({
           styles.frame,
           styles.placeholder,
           widePlaceholder ? styles.wide : styles.photoAspect,
+          compact && styles.compact,
         ]}
       >
-        {categoryLabel ? null : <View style={styles.rule} />}
+        {categoryLabel || compact ? null : <View style={styles.rule} />}
         <View style={styles.sign}>
           <Icon
             name={icon}
@@ -58,7 +65,7 @@ export function PhotoOrPlaceholder({
             <Text variant="heading">{categoryLabel}</Text>
           </View>
         ) : null}
-        <View style={styles.rule} />
+        {compact ? null : <View style={styles.rule} />}
       </View>
     );
   }
@@ -74,10 +81,12 @@ export function PhotoOrPlaceholder({
         ]}
       >
         <Image
+          testID="shop-photo"
           source={image.source}
           accessible={false}
           resizeMode="cover"
           style={styles.image}
+          onError={() => setFailedSource(sourceKey)}
         />
       </View>
       <Text variant="caption" color="textMuted">
@@ -107,6 +116,7 @@ const styles = StyleSheet.create({
     borderWidth: borderWidth.hairline,
     borderColor: color.border,
   },
+  compact: { padding: space.xs },
   wide: {
     minHeight: size.shopPlate,
     gap: space.md,

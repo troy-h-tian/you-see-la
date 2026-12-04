@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { borderWidth, color, space } from '@/design/tokens';
 import type { LatLng, Shop } from '@/domain/types';
+import { interestIcon } from './icons';
 import { MarkerBadge, ShopMarkerBadge } from './MarkerBadge';
 import { regionFor } from './region';
 import { walkingRoutes } from './routes';
@@ -105,14 +106,14 @@ export function RouteMap({
             coordinate={coordinate(view.origin)}
             accessibilityLabel={t('map.you')}
           >
-            <MarkerBadge mapTarget kind="start" />
+            <MarkerBadge kind="start" />
           </Marker>
           <Marker
             identifier="venue"
             coordinate={coordinate(view.venue.location)}
             accessibilityLabel={`${t('map.venue')}: ${view.venue.name}`}
           >
-            <MarkerBadge mapTarget kind="venue" />
+            <MarkerBadge kind="venue" />
           </Marker>
           {view.stops.map((shop, index) => (
             <Marker
@@ -123,7 +124,11 @@ export function RouteMap({
               stopPropagation
               onPress={() => onSelect(shop)}
             >
-              <ShopMarkerBadge shop={shop} number={index + 1} />
+              <ShopMarkerBadge
+                shop={shop}
+                icon={interestIcon(view.interests, shop.category)}
+                number={index + 1}
+              />
             </Marker>
           ))}
           {view.suggestions.map((stop) => (
@@ -138,7 +143,10 @@ export function RouteMap({
               stopPropagation
               onPress={() => onSelect(stop.shop)}
             >
-              <ShopMarkerBadge shop={stop.shop} />
+              <ShopMarkerBadge
+                shop={stop.shop}
+                icon={interestIcon(view.interests, stop.shop.category)}
+              />
             </Marker>
           ))}
         </>
