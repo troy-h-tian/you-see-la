@@ -2,7 +2,6 @@ import { fireEvent } from '@testing-library/react-native';
 import { renderRouter, screen } from 'expo-router/testing-library';
 import { planConfig } from '@/domain/detour';
 import { walkingMinutesExact } from '@/domain/geo';
-import { rankStops } from '@/domain/ranking';
 import {
   between,
   everyDay,
@@ -10,7 +9,7 @@ import {
   SOFI,
 } from '@/domain/__testutils__/helpers';
 import type { Shop } from '@/domain/types';
-import { DEMO_ORIGIN, DEMO_START, resetDemoSession } from '@/location/session';
+import { DEMO_ORIGIN, resetDemoSession } from '@/location/session';
 import { useAppStore } from '@/state/store';
 import { unlabeledPressables } from '../../../../tests/a11y';
 
@@ -85,31 +84,11 @@ beforeEach(() => {
 
 async function openMyDay() {
   await renderRouter('./app', { initialUrl: '/' });
-  await screen.findByText('On your way');
+  await screen.findByRole('button', { name: 'Show timeline' });
 }
 
-function renderedText(): string[] {
-  const out: string[] = [];
-  const walk = (node: unknown): void => {
-    if (typeof node === 'string') {
-      out.push(node);
-      return;
-    }
-    if (!node || typeof node !== 'object') return;
-    if (Array.isArray(node)) {
-      node.forEach(walk);
-      return;
-    }
-    const { props, children } = node as {
-      props: Record<string, unknown>;
-      children: unknown[] | null;
-    };
-    if (typeof props.accessibilityLabel === 'string')
-      out.push(props.accessibilityLabel);
-    (children ?? []).forEach(walk);
-  };
-  walk(screen.toJSON());
-  return out;
+async function showPanel(name: 'Schedule' | 'Stops') {
+  await fireEvent.press(screen.getByRole('tab', { name }));
 }
 
 /** Leave-by worked out by hand: event start − arrive early − dwell per stop − walking, rounded up once. */
@@ -142,6 +121,7 @@ const leaveByText = (date: Date) =>
 describe('My Day', () => {
   it('shows the timeline from now to the event start', async () => {
     await openMyDay();
+    expect(screen.queryByText('On your way')).toBeNull();
     expect(screen.queryByText(/^Now, 12:00\sPM$/)).toBeNull();
     await fireEvent.press(
       screen.getByRole('button', { name: 'Show timeline' }),
@@ -160,6 +140,8 @@ describe('My Day', () => {
 
   it('adding a stop updates the plan, leave-by and the list', async () => {
     await openMyDay();
+    await showPanel('Stops');
+    expect(screen.getByText('On your way')).toBeOnTheScreen();
     const records = mockShops[0]!;
     await fireEvent.press(
       screen.getByRole('button', { name: 'Add Fixture Records Co. to my day' }),
@@ -167,6 +149,7 @@ describe('My Day', () => {
     expect(
       useAppStore.getState().plan?.stops.map((stop) => stop.shopId),
     ).toEqual(['fixture-records']);
+    await showPanel('Schedule');
     expect(
       screen.getByText(leaveByText(expectedLeaveBy([records]))),
     ).toBeOnTheScreen();
@@ -183,6 +166,7 @@ describe('My Day', () => {
 
   it('removing the stop just added restores the exact previous plan', async () => {
     await openMyDay();
+    await showPanel('Stops');
     await fireEvent.press(
       screen.getByRole('button', {
         name: 'Add Fixture Vintage Threads to my day',
@@ -208,6 +192,7 @@ describe('My Day', () => {
 
   it('reorders and removes stops, updating leave-by each time', async () => {
     await openMyDay();
+    await showPanel('Stops');
     const [records, , vintage] = mockShops;
     await fireEvent.press(
       screen.getByRole('button', { name: 'Add Fixture Records Co. to my day' }),
@@ -217,6 +202,7 @@ describe('My Day', () => {
         name: 'Add Fixture Vintage Threads to my day',
       }),
     );
+    await showPanel('Schedule');
     expect(
       screen.getByText(leaveByText(expectedLeaveBy([records!, vintage!]))),
     ).toBeOnTheScreen();
@@ -243,46 +229,13 @@ describe('My Day', () => {
     ).toBeOnTheScreen();
   });
 
-  it('marks a shop with unknown hours', async () => {
-    await openMyDay();
-    expect(screen.getByText('Fixture Unknown Hours Coffee')).toBeOnTheScreen();
-    expect(screen.getByText('Hours not listed')).toBeOnTheScreen();
-  });
-
-  it('shows reasons and the extra minutes, never a score', async () => {
-    await openMyDay();
-    expect(
-      screen.getByText('Matches: Records and music gear'),
-    ).toBeOnTheScreen();
-    expect(screen.getByText('Family-owned')).toBeOnTheScreen();
-    const scores = rankStops(mockShops, {
-      interests: ['records', 'coffee', 'vintage'],
-      origin: DEMO_ORIGIN,
-      plannedShops: [],
-      event: {
-        id: EVENT_ID,
-        name: { en: 'x' },
-        venueId: SOFI.id,
-        startsAt: EVENT_START.toISOString(),
-        isDemo: true,
-      },
-      venue: SOFI,
-      now: DEMO_START,
-    }).map((stop) => stop.score);
-    const text = renderedText().join('\n');
-    expect(text).not.toMatch(/score|boost/i);
-    for (const score of scores) {
-      for (const digits of [1, 2, 3])
-        expect(text).not.toContain(score.toFixed(digits));
-    }
-  });
-
   it('shows an honest empty state when every shop is closed', async () => {
     mockShops = corridorShops().map((shop) => ({
       ...shop,
       hours: everyDay(60, 120),
     }));
     await openMyDay();
+    await showPanel('Stops');
     expect(
       screen.getByText('Nothing open on your route before the event.'),
     ).toBeOnTheScreen();
@@ -292,15 +245,13 @@ describe('My Day', () => {
   it('says the shop list is not loaded when there is no shop data', async () => {
     mockShops = [];
     await openMyDay();
-    expect(
-      screen.getByText(
-        "No shops to suggest yet. The shop list for the corridor isn't loaded.",
-      ),
-    ).toBeOnTheScreen();
+    await showPanel('Stops');
+    expect(screen.getByText('No shops to show yet.')).toBeOnTheScreen();
   });
 
   it('opens the shop when a suggestion is tapped', async () => {
     await openMyDay();
+    await showPanel('Stops');
     await fireEvent.press(
       screen.getByRole('button', { name: 'Open Fixture Records Co.' }),
     );

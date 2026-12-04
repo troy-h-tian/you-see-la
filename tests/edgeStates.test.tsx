@@ -80,9 +80,9 @@ afterEach(() => {
 });
 
 it.each([
-  ['Schedule, as a suggestion', '/', false, null],
+  ['Stops, as a suggestion', '/', false, 'Stops'],
   ['Schedule, as a stop', '/', true, null],
-  ['Stops', '/', true, 'Stops'],
+  ['Stops, as a planned stop', '/', true, 'Stops'],
   ['the shop card', '/shop/fixture-long', false, null],
 ])(
   'shows the whole long name on %s at the largest text size',
@@ -98,8 +98,10 @@ it.each([
       );
     const error = jest.spyOn(console, 'error').mockImplementation(() => {});
     await renderRouter('./app', { initialUrl: url });
-    if (tab)
-      await fireEvent.press(await screen.findByRole('tab', { name: tab }));
+    if (tab) {
+      await screen.findByRole('button', { name: 'Show timeline' });
+      await fireEvent.press(screen.getByRole('tab', { name: tab }));
+    }
     const names = await screen.findAllByText(LONG_NAME, { exact: false });
     expect(names.length).toBeGreaterThan(0);
     for (const name of names) expect(name.props.numberOfLines).toBeUndefined();

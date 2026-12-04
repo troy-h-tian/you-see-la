@@ -88,7 +88,7 @@ afterEach(() => jest.restoreAllMocks());
 
 async function openApp() {
   await renderRouter('./app', { initialUrl: '/' });
-  await screen.findByText('On your way');
+  await screen.findByRole('button', { name: 'Show timeline' });
 }
 
 describe('nearby alert', () => {

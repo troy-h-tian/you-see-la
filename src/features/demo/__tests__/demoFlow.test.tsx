@@ -112,7 +112,9 @@ async function openControls() {
 
 it('runs the whole demo from first launch to the alert and back', async () => {
   await onboard();
+  await fireEvent.press(await screen.findByRole('tab', { name: 'Stops' }));
   expect(await screen.findByText('Fixture Corner Coffee')).toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole('tab', { name: 'Schedule' }));
 
   await openControls();
   expect(
