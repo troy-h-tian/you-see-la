@@ -6,9 +6,10 @@ import { isDemoBuild } from '@/features/demo/flag';
 import { Button, Text } from '@/design/components';
 import { space } from '@/design/tokens';
 import { supabaseConfig } from '@/data/supabase';
+import { systemClock } from '@/domain/clock';
 import { distanceMeters } from '@/domain/geo';
 import type { Shop } from '@/domain/types';
-import { appClock, useCurrentLocation } from '@/location/session';
+import { useCurrentLocation } from '@/location/session';
 import {
   CHECKIN_RADIUS_METERS,
   type CheckinResult,
@@ -44,7 +45,11 @@ export function CheckinButton({ shop }: { shop: Shop }) {
         disabled={!near || sending || finished}
         onPress={async () => {
           setSending(true);
-          const outcome = await recordCheckin(shop.id, appClock.now(), config);
+          const outcome = await recordCheckin(
+            shop.id,
+            systemClock.now(),
+            config,
+          );
           if (outcome === 'recorded')
             void track({ name: 'checkin', shopId: shop.id });
           setResult(outcome);

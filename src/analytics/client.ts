@@ -1,9 +1,9 @@
 // Sends an event to our own Supabase project's record_event function. It is fire and forget:
 // a failed request is dropped, never retried or stored, and never shown to the visitor.
 import { supabaseConfig, type SupabaseConfig } from '@/data/supabase';
+import { systemClock } from '@/domain/clock';
 import { demoEnabled } from '@/features/demo/flag';
 import { dailyInstallHash } from '@/features/shop/checkin';
-import { appClock } from '@/location/session';
 import { eventPayload, type AppEvent } from './events';
 
 interface TrackerOptions {
@@ -21,7 +21,7 @@ export function createTracker({
   config,
   enabled,
   installHash = dailyInstallHash,
-  now = () => appClock.now(),
+  now = () => systemClock.now(),
   fetchImpl = fetch,
 }: TrackerOptions): Track {
   return async (event) => {

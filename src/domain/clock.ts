@@ -1,4 +1,4 @@
-/** The source of "now". Demo mode swaps the system clock for a simulated one. */
+/** The source of "now" for either real activity or the simulated day plan. */
 export interface Clock {
   now(): Date;
 }
@@ -8,6 +8,8 @@ export class SystemClock implements Clock {
     return new Date();
   }
 }
+
+export const systemClock: Clock = new SystemClock();
 
 /** A clock that only moves when told to, so the demo can jump to event day. */
 export class SimulatedClock implements Clock {

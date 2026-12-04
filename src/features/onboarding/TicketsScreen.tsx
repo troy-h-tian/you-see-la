@@ -7,13 +7,14 @@ import { useLoaded } from '@/data/hooks';
 import { eventRepository, venueRepository } from '@/data/repository';
 import type { LA28Event } from '@/domain/types';
 import { formatDay, formatTime, localized } from '@/i18n/format';
+import { setPlanningDate } from '@/location/session';
 import { selectEventIds, selectLocale, useAppStore } from '@/state/store';
 import { BackButton } from './BackButton';
 
 interface TicketEditor {
   selected: readonly string[];
   onToggle: (id: string) => void;
-  onSave: () => void;
+  onSave: (events: readonly LA28Event[]) => void;
   onCancel: () => void;
 }
 
@@ -40,7 +41,8 @@ export function TicketsScreen({ editor }: { editor?: TicketEditor } = {}) {
           a.startsAt.localeCompare(b.startsAt),
         )
       : [];
-  const ready = editor ? data.status === 'ready' : eventIds.length > 0;
+  const activeTicket = events.find((event) => event.id === eventIds[0]);
+  const ready = editor ? data.status === 'ready' : Boolean(activeTicket);
 
   return (
     <Screen
@@ -62,9 +64,14 @@ export function TicketsScreen({ editor }: { editor?: TicketEditor } = {}) {
             accessibilityHint={
               ready || editor ? undefined : t('tickets.needOne')
             }
-            onPress={
-              editor?.onSave ?? (() => router.push('/(onboarding)/interests'))
-            }
+            onPress={() => {
+              if (editor) {
+                editor.onSave(events);
+              } else if (activeTicket) {
+                setPlanningDate(activeTicket.startsAt);
+                router.push('/(onboarding)/interests');
+              }
+            }}
           />
         </>
       }

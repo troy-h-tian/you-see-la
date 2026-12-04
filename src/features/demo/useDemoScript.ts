@@ -6,8 +6,9 @@ import {
   shopRepository,
   venueRepository,
 } from '@/data/repository';
+import { noonInLosAngeles } from '@/domain/hours';
 import type { Interest, LA28Event, Shop, Venue } from '@/domain/types';
-import { DEMO_ORIGIN, DEMO_START, demoLocation } from '@/location/session';
+import { DEMO_ORIGIN, demoLocation } from '@/location/session';
 import {
   DEMO_EVENT_ID,
   demoScript,
@@ -66,12 +67,8 @@ function build(
     (candidate) => candidate.id === event?.venueId,
   );
   if (!event || !venue) return null;
-  const script = demoScript(
-    data.shops,
-    DEMO_ORIGIN,
-    venue.location,
-    DEMO_START,
-  );
+  const now = noonInLosAngeles(new Date(event.startsAt));
+  const script = demoScript(data.shops, DEMO_ORIGIN, venue.location, now);
   return {
     ...script,
     interest: interestFor(script.alertShop, data.interests),
@@ -80,7 +77,7 @@ function build(
         origin: DEMO_ORIGIN,
         event,
         venue,
-        now: DEMO_START,
+        now,
       }),
       event,
       venue,

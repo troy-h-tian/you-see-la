@@ -8,7 +8,9 @@ import {
   demoLocation,
   locationMode,
   resetDemoSession,
+  setDemoTime,
   setManualLocation,
+  setPlanningDate,
   startDemoWalk,
   startDeviceLocation,
 } from '../session';
@@ -52,9 +54,18 @@ it('moves listeners from source to source as the mode changes', () => {
   stop();
 });
 
-it('uses the real clock outside demo mode', () => {
+it('shares the event clock across location sources and resets it with the session', () => {
   setManualLocation(leimert);
-  expect(Math.abs(appClock.now().getTime() - Date.now())).toBeLessThan(1000);
+  setPlanningDate('2028-07-24T01:00:00Z');
+  const noon = new Date('2028-07-23T12:00:00-07:00');
+  expect(appClock.now()).toEqual(noon);
+
+  startDeviceLocation(phone);
+  expect(appClock.now()).toEqual(noon);
+  setDemoTime(new Date('2028-07-23T15:00:00-07:00'));
+  startDemoWalk();
+  expect(appClock.now()).toEqual(new Date('2028-07-23T15:00:00-07:00'));
+
   resetDemoSession();
   expect(appClock.now()).toEqual(DEMO_START);
 });

@@ -11,9 +11,9 @@ import {
   interestRepository,
   venueRepository,
 } from '@/data/repository';
-import type { LocaleCode } from '@/domain/types';
+import type { LA28Event, LocaleCode } from '@/domain/types';
 import { setLocale } from '@/i18n';
-import { appLocation } from '@/location/session';
+import { appLocation, setPlanningDate } from '@/location/session';
 import {
   InterestsScreen,
   MAX_INTERESTS,
@@ -91,11 +91,19 @@ export function YouPanel() {
           : [...draft.selected, id];
         return { ...draft, selected };
       }),
-    onSave: () => {
+    onSave: (availableEvents: readonly LA28Event[] = []) => {
       const state = useAppStore.getState();
-      if (editor.mode === 'tickets')
+      if (editor.mode === 'tickets') {
         state.setTickets(editor.selected, appLocation.current());
-      else state.setInterests(editor.selected);
+        const eventId = useAppStore.getState().plan?.eventId;
+        if (eventId !== state.plan?.eventId) {
+          setPlanningDate(
+            availableEvents.find((event) => event.id === eventId)?.startsAt,
+          );
+        }
+      } else {
+        state.setInterests(editor.selected);
+      }
       setEditor(null);
     },
     onCancel: () => setEditor(null),

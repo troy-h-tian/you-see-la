@@ -1,11 +1,9 @@
-// Where the visitor is and what time it is, shared by every screen. Three modes:
-// - demo: the simulated walk and clock (the default, and what the demo controls drive)
-// - device: the phone's location, foreground only, and the real clock
-// - manual: an area the visitor picked, and the real clock
-// Screens read them through useNow() and useCurrentLocation() so they re-render when either moves.
-// Nothing here is stored: the mode and any position last only while the app runs.
+// The visitor's location source and simulated planning clock, shared by every screen.
+// Picking a station or using GPS changes the location, not the clock.
+// Neither is persisted between launches.
 import { useSyncExternalStore } from 'react';
-import { type Clock, SimulatedClock, SystemClock } from '../domain/clock';
+import { type Clock, SimulatedClock } from '../domain/clock';
+import { noonInLosAngeles } from '../domain/hours';
 import type { LatLng } from '../domain/types';
 import {
   DeviceLocationSource,
@@ -24,6 +22,7 @@ const DEMO_DESTINATION: LatLng = { lat: 33.9535, lng: -118.3392 };
 export const DEMO_PATH = walkPath([DEMO_ORIGIN, DEMO_DESTINATION]);
 
 export const demoClock = new SimulatedClock(DEMO_START);
+export const appClock: Clock = demoClock;
 export const demoLocation = new SimulatedLocationSource(DEMO_PATH);
 
 export type LocationMode = 'demo' | 'device' | 'manual';
@@ -31,7 +30,7 @@ export type LocationMode = 'demo' | 'device' | 'manual';
 let mode: LocationMode = 'demo';
 let device: DeviceLocationSource | null = null;
 const manual = new ManualLocationSource(DEMO_ORIGIN);
-const systemClock = new SystemClock();
+let defaultTime = DEMO_START;
 const modeListeners = new Set<() => void>();
 const clockListeners = new Set<() => void>();
 
@@ -44,7 +43,6 @@ function activeSource(): LocationSource {
 function setMode(next: LocationMode) {
   mode = next;
   for (const listener of [...modeListeners]) listener();
-  notifyClock();
 }
 
 /** Follows the phone's location. Until the first fix it reports `fallback`. */
@@ -62,7 +60,7 @@ export function setManualLocation(position: LatLng): void {
   setMode('manual');
 }
 
-/** Back to the simulated walk and clock, for the demo. */
+/** Back to the simulated walk, without changing the clock. */
 export function startDemoWalk(): void {
   if (mode !== 'demo') setMode('demo');
 }
@@ -89,10 +87,15 @@ export const appLocation: LocationSource = {
   },
 };
 
-/** The demo clock in demo mode, the real one otherwise. */
-export const appClock: Clock = {
-  now: () => (mode === 'demo' ? demoClock.now() : systemClock.now()),
-};
+/** Starts a new ticket at noon, or restores the rehearsal date without a ticket. */
+export function setPlanningDate(startsAt?: string): void {
+  defaultTime = startsAt ? noonInLosAngeles(new Date(startsAt)) : DEMO_START;
+  setDemoTime(defaultTime);
+}
+
+export function planningNoon(): Date {
+  return new Date(defaultTime.getTime());
+}
 
 function notifyClock() {
   for (const listener of clockListeners) listener();
@@ -113,32 +116,17 @@ export function resetDemoSession(): void {
   demoLocation.reset();
   device = null;
   setMode('demo');
-  setDemoTime(DEMO_START);
+  setPlanningDate();
 }
-
-/** How often screens see the real clock move. */
-const TICK_MS = 30_000;
-let ticker: ReturnType<typeof setInterval> | null = null;
 
 function subscribeClock(listener: () => void) {
   clockListeners.add(listener);
-  ticker ??= setInterval(notifyClock, TICK_MS);
-  return () => {
-    clockListeners.delete(listener);
-    if (clockListeners.size === 0 && ticker) {
-      clearInterval(ticker);
-      ticker = null;
-    }
-  };
+  return () => clockListeners.delete(listener);
 }
 
-/** The demo time, or the real time to the minute, so a render sees one stable value. */
-const readClock = () =>
-  mode === 'demo'
-    ? demoClock.now().getTime()
-    : Math.floor(systemClock.now().getTime() / 60_000) * 60_000;
+const readClock = () => appClock.now().getTime();
 
-/** The current time, re-rendering when the demo moves it or the real minute changes. */
+/** The planning time, re-rendering when the simulated clock moves. */
 export function useNow(): Date {
   return new Date(useSyncExternalStore(subscribeClock, readClock, readClock));
 }

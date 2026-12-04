@@ -2,7 +2,7 @@ import { act, fireEvent } from '@testing-library/react-native';
 import { Dimensions } from 'react-native';
 import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
 import { setLocale } from '@/i18n';
-import { resetDemoSession } from '@/location/session';
+import { appClock, locationMode, resetDemoSession } from '@/location/session';
 import { useAppStore } from '@/state/store';
 import { unlabeledPressables } from '../../../../tests/a11y';
 
@@ -130,7 +130,7 @@ describe('Interests', () => {
 });
 
 describe('the whole flow', () => {
-  it('walks from Welcome to My Day, and Back cannot return to onboarding', async () => {
+  it('plans from noon on the ticket date after picking a station, and Back cannot return', async () => {
     await renderRouter('./app', { initialUrl: '/' });
     await fireEvent.press(
       await screen.findByRole('button', { name: 'Get started' }),
@@ -145,7 +145,7 @@ describe('the whole flow', () => {
     );
     await fireEvent.press(
       await screen.findByRole('checkbox', {
-        name: 'Fixture demo event, afternoon',
+        name: 'Fixture demo event, morning',
       }),
     );
     await fireEvent.press(screen.getByRole('button', { name: 'Continue' }));
@@ -155,6 +155,21 @@ describe('the whole flow', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Show my day' }));
     expect(screen).toHavePathname('/');
     expect(testRouter.canGoBack()).toBe(false);
+    expect(appClock.now()).toEqual(new Date('2028-07-23T12:00:00-07:00'));
+
+    await fireEvent(
+      await screen.findByRole('header', { name: 'My Day' }),
+      'longPress',
+    );
+    await fireEvent.press(
+      await screen.findByRole('checkbox', { name: '3:00 PM' }),
+    );
+    expect(appClock.now()).toEqual(new Date('2028-07-23T15:00:00-07:00'));
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Set demo clock to noon' }),
+    );
+    expect(appClock.now()).toEqual(new Date('2028-07-23T12:00:00-07:00'));
+    expect(locationMode()).toBe('manual');
   });
 });
 

@@ -1,6 +1,11 @@
 import { useRouter } from 'expo-router';
 import { setLocale } from '@/i18n';
-import { DEMO_ORIGIN, DEMO_START, resetDemoSession } from '@/location/session';
+import {
+  appClock,
+  DEMO_ORIGIN,
+  resetDemoSession,
+  setPlanningDate,
+} from '@/location/session';
 import { useAppStore } from '@/state/store';
 import { useDemoScript } from './useDemoScript';
 
@@ -17,6 +22,7 @@ export function useDemoVisitor(): (() => void) | null {
     const { locale } = useAppStore.getState();
     useAppStore.getState().reset();
     resetDemoSession();
+    setPlanningDate(event.startsAt);
     setLocale(locale);
     const state = useAppStore.getState();
     state.toggleEvent(event.id);
@@ -27,7 +33,7 @@ export function useDemoVisitor(): (() => void) | null {
         {
           shopId: stop.id,
           location: stop.location,
-          addedAt: DEMO_START.toISOString(),
+          addedAt: appClock.now().toISOString(),
         },
         venue.location,
       );

@@ -8,6 +8,7 @@ import { LOCALES } from '@/i18n/config';
 import { formatTime, localized } from '@/i18n/format';
 import {
   demoLocation,
+  planningNoon,
   setDemoTime,
   startDemoWalk,
   useCurrentLocation,
@@ -17,7 +18,7 @@ import {
 import { useStartOver } from '@/state/startOver';
 import { selectLocale, useAppStore } from '@/state/store';
 import { previewDemoAlert } from './alertPreview';
-import { CLOCK_PRESETS, DEMO_START } from './script';
+import { clockPresets } from './script';
 import { useDemoScript } from './useDemoScript';
 import { useDemoVisitor } from './useDemoVisitor';
 
@@ -37,6 +38,7 @@ export function DemoPanel({
   const startOver = useStartOver();
   const loadVisitor = useDemoVisitor();
   const now = useNow();
+  const noon = planningNoon();
   const mode = useLocationMode();
   // Re-renders on every step, so the step count stays current.
   useCurrentLocation();
@@ -106,21 +108,15 @@ export function DemoPanel({
           <Button
             variant="secondary"
             label={t('demo.setClock')}
-            onPress={() => {
-              startDemoWalk();
-              setDemoTime(DEMO_START);
-            }}
+            onPress={() => setDemoTime(noon)}
           />
           <View style={styles.chips}>
-            {CLOCK_PRESETS.map((preset) => (
+            {clockPresets(noon).map((preset) => (
               <Chip
                 key={preset.getTime()}
                 label={formatTime(preset, locale)}
                 selected={preset.getTime() === now.getTime()}
-                onToggle={() => {
-                  startDemoWalk();
-                  setDemoTime(preset);
-                }}
+                onToggle={() => setDemoTime(preset)}
               />
             ))}
           </View>

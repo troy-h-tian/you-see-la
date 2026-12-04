@@ -2,7 +2,13 @@ import { act, fireEvent } from '@testing-library/react-native';
 import { Alert, Dimensions, type AlertButton } from 'react-native';
 import { renderRouter, screen } from 'expo-router/testing-library';
 import { setLocale } from '@/i18n';
-import { DEMO_ORIGIN, resetDemoSession } from '@/location/session';
+import {
+  appClock,
+  DEMO_ORIGIN,
+  DEMO_START,
+  resetDemoSession,
+  setDemoTime,
+} from '@/location/session';
 import { useAppStore } from '@/state/store';
 import { unlabeledPressables } from '../../../../tests/a11y';
 
@@ -124,7 +130,7 @@ it('edits interests as a draft and applies only the saved choices', async () => 
   ]);
 });
 
-it('clears the route when the last ticket is removed and creates a fresh route when it returns', async () => {
+it('keeps the clock for an unchanged ticket and starts a new ticket at noon', async () => {
   const state = useAppStore.getState();
   state.addStop(
     {
@@ -134,14 +140,14 @@ it('clears the route when the last ticket is removed and creates a fresh route w
     },
     DEMO_ORIGIN,
   );
+  const afternoon = new Date('2028-07-22T15:00:00-07:00');
+  setDemoTime(afternoon);
   await openYou();
   const edit = () =>
     fireEvent.press(screen.getByRole('button', { name: 'Edit tickets' }));
-  const select = async () =>
+  const select = async (name: string) =>
     fireEvent.press(
-      await screen.findByRole('checkbox', {
-        name: 'Fixture demo event, afternoon',
-      }),
+      await screen.findByRole('checkbox', { name }),
     );
   const save = () =>
     fireEvent.press(screen.getByRole('button', { name: 'Save changes' }));
@@ -149,16 +155,19 @@ it('clears the route when the last ticket is removed and creates a fresh route w
   await edit();
   await save();
   expect(useAppStore.getState().plan?.stops).toHaveLength(1);
+  expect(appClock.now()).toEqual(afternoon);
   await edit();
-  await select();
+  await select('Fixture demo event, afternoon');
   await save();
   expect(useAppStore.getState().plan).toBeNull();
   expect(await screen.findByText('No tickets added')).toBeOnTheScreen();
+  expect(appClock.now()).toEqual(DEMO_START);
 
   await edit();
-  await select();
+  await select('Fixture demo event, morning');
   await save();
   expect(useAppStore.getState().plan?.stops).toEqual([]);
-  expect(useAppStore.getState().plan?.eventId).toBe('fixture-demo-afternoon');
+  expect(useAppStore.getState().plan?.eventId).toBe('fixture-demo-morning');
   expect(useAppStore.getState().onboardingComplete).toBe(true);
+  expect(appClock.now()).toEqual(new Date('2028-07-23T12:00:00-07:00'));
 });

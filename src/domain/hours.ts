@@ -78,6 +78,12 @@ function instantAt(
   return new Date(guess);
 }
 
+/** Noon on the Los Angeles calendar day containing `date`. */
+export function noonInLosAngeles(date: Date): Date {
+  const { year, month, day } = localTime(date);
+  return instantAt(year, month, day, MINUTES_PER_DAY / 2);
+}
+
 interface Window {
   /** Day offset from today of the day the period belongs to (-1 is yesterday). */
   dayOffset: number;

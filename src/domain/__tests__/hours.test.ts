@@ -1,4 +1,4 @@
-import { closesAt, openStatusAt, opensNext } from '../hours';
+import { closesAt, noonInLosAngeles, openStatusAt, opensNext } from '../hours';
 import type { WeeklyHours } from '../types';
 import { everyDay } from '../__testutils__/helpers';
 
@@ -14,6 +14,13 @@ const hours: WeeklyHours = {
   5: [{ open: 1080, close: 1560 }],
   6: [{ open: 1080, close: 1560 }],
 };
+
+it.each([
+  ['2028-07-23T01:00:00Z', '2028-07-22T19:00:00.000Z'],
+  ['2026-11-01T08:30:00Z', '2026-11-01T20:00:00.000Z'],
+])('finds LA noon on the local date of %s', (event, noon) => {
+  expect(noonInLosAngeles(new Date(event)).toISOString()).toBe(noon);
+});
 
 describe('openStatusAt', () => {
   it('is unknown when hours are not listed', () => {

@@ -18,10 +18,10 @@ const SCRIPTED_INTERESTS = ['bakeries-sweets', 'local-eats', 'books'] as const;
 /** Spacing of walk steps. Under the alert radius, so a step can't jump past the alert shop. */
 export const STEP_METERS = alertConfig.radiusMeters - 20;
 
-/** Clock presets in the demo panel: noon, 3 PM and 5 PM on the demo day, Los Angeles time. */
-export const CLOCK_PRESETS: readonly Date[] = [0, 3, 5].map(
-  (hours) => new Date(DEMO_START.getTime() + hours * 3_600_000),
-);
+/** Clock presets in the demo panel: noon, 3 PM and 5 PM on the selected day. */
+export function clockPresets(noon: Date): Date[] {
+  return [0, 3, 5].map((hours) => new Date(noon.getTime() + hours * 3_600_000));
+}
 
 /** How long the title is held to open the demo controls. */
 export const HOLD_TO_OPEN_MS = 2000;
