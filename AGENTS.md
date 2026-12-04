@@ -16,8 +16,7 @@ Start: `npm run task:start -- <P#> <branch> --needs <P#,...>`
 1. Stop if the working tree has uncommitted or untracked changes.
 2. `git fetch origin --prune`, check out main, `git pull --ff-only origin main`. If it can't fast-forward, stop: never reset, rebase or force main.
 3. For each prompt in --needs, confirm origin/main has a commit whose subject starts with "[P#]". If one is missing, stop and name it.
-4. `npm ci` and `npm run check` on main. If main is already failing, stop: don't build on a broken main.
-5. Create <branch> from main. If it already exists (a rerun), check it out and rebase it onto main instead.
+4. Create <branch> from main. If it already exists (a rerun), check it out and rebase it onto main instead. Startup does not install dependencies or run checks; install dependencies as needed after switching to the task branch.
 
 While working
 - Commit messages start with "[P#] ". Small commits.

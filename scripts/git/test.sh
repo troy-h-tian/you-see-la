@@ -93,6 +93,8 @@ git add src/i18n/locales/en.json
 git commit -qm '[P2] Add locale key'
 before_rebase=$(git rev-parse HEAD)
 
+[[ ! -s "$WORKFLOW_TEST_LOG" ]] || { printf 'FAIL: task:start ran npm.\n' >&2; exit 1; }
+
 (cd "$sandbox/first" && bash scripts/git/finish.sh P1)
 bash scripts/git/finish.sh P2
 
