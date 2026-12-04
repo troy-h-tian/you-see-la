@@ -8,7 +8,17 @@ import { shouldAlert } from '@/domain/alerts';
 import { leaveBy } from '@/domain/detour';
 import { openStatusAt } from '@/domain/hours';
 import { rankStops } from '@/domain/ranking';
+import type { InterestId } from '@/domain/types';
 import { walkingRoutes } from '@/features/my-day/routes';
+import { SUGGESTION_LIMIT } from '@/features/my-day/useMyDay';
+import { START_AREAS } from '@/location/areas';
+import {
+  appClock,
+  appLocation,
+  resetDemoSession,
+  setManualLocation,
+  setPlanningDate,
+} from '@/location/session';
 import {
   DEMO_EVENT_ID,
   DEMO_ORIGIN,
@@ -89,4 +99,53 @@ it('rehearses the exact bundled ticket, recommendations, and ordinary proximity 
       alertContext,
     )?.id,
   ).toBe(alert.id);
+});
+
+it('keeps Expo/Crenshaw suggestions stable with Dulan’s planned, even at night on the phone', async () => {
+  const [ticket, shops] = await Promise.all([
+    eventRepository.getById(DEMO_EVENT_ID),
+    shopRepository.getAll(),
+  ]);
+  const event = ticket!;
+  const venue = (await venueRepository.getById(event.venueId))!;
+  const planned = shops.find(
+    ({ id }) => id === 'dulans-on-crenshaw-n3591058883',
+  )!;
+  const station = START_AREAS.find(({ id }) => id === 'expo-crenshaw')!;
+  const picks: InterestId[][] = [
+    ['local-eats', 'coffee'],
+    ['local-eats', 'coffee', 'bakeries-sweets'],
+  ];
+  const suggestionsAt = (phoneTime: string) => {
+    jest.setSystemTime(new Date(phoneTime));
+    resetDemoSession();
+    setManualLocation(station.location);
+    setPlanningDate(event.startsAt);
+
+    return picks.map((interests) =>
+      rankStops(shops, {
+        event,
+        venue,
+        interests,
+        origin: appLocation.current(),
+        plannedShops: [planned],
+        now: appClock.now(),
+      })
+        .slice(0, SUGGESTION_LIMIT)
+        .map(({ shop }) => shop.id),
+    );
+  };
+
+  jest.useFakeTimers();
+  try {
+    const midday = suggestionsAt('2026-12-03T12:00:00-08:00');
+    expect(suggestionsAt('2026-12-03T21:00:00-08:00')).toEqual(midday);
+    for (const suggestions of midday) {
+      expect(suggestions).toHaveLength(5);
+      expect(suggestions).not.toContain(planned.id);
+    }
+  } finally {
+    resetDemoSession();
+    jest.useRealTimers();
+  }
 });
