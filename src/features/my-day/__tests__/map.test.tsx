@@ -166,6 +166,9 @@ describe('Home map and sheet', () => {
       ).toBeOnTheScreen();
 
       await fireEvent.press(suggestion);
+      expect(screen.getByTestId('shop-photo')).toHaveProp('source', {
+        uri: `${url}/storage/v1/object/public/${path}`,
+      });
       expect(screen.getByText(`Photo: ${photoShop.name}`)).toBeOnTheScreen();
       await fireEvent.press(
         screen.getByRole('button', { name: 'Add to route' }),
